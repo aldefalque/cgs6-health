@@ -293,7 +293,7 @@ button{
 
     <strong>SIMD deprivation hotspots</strong><br>
 
-    <label><input type="radio" name="hotspot" value="none" checked> Allotments</label><br>
+    <label><input type="radio" name="hotspot" value="allotments" checked> Allotments</label><br>
     <label><input type="radio" name="hotspot" value="health"> Health</label><br>
     <label><input type="radio" name="hotspot" value="income"> Income</label><br>
     <label><input type="radio" name="hotspot" value="employment"> Employment</label>
@@ -565,7 +565,7 @@ const MARKER_STYLE = {
 // Create the empty markers group and populate it with each built polygon
 const markers = L.layerGroup();
 
-fetch ('GEOJSON/allotments.geojson')
+fetch ('GEOJSON/allotments.geojson', { cache: 'no-store' })
 .then(r => r.json())
 .then(allotments => {
 
