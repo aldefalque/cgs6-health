@@ -351,6 +351,8 @@ const allotments = {"type":"FeatureCollection","features":[{"type":"Feature","pr
 const OUTLINE_ZOOM = 14;
 const $ = selector => document.querySelector(selector);
 
+// ---------- HTML helpers ----------
+
 // tab functionality from W3 schools  & edited with Claude Sonnet 5.5
 function openPage(pageName, elmnt) {
   var i, tabcontent, tablinks;
@@ -368,9 +370,6 @@ function openPage(pageName, elmnt) {
 // Get the element with id="defaultOpen" and click on it
 document.getElementById("defaultOpen").click();
 
-// ---------- HTML helpers ----------
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 // embedding txt files 
 // citations.txt //
@@ -385,6 +384,9 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&
     .then(text => { document.getElementById("intro").textContent = text; })
     .catch(() => { document.getElementById("intro").textContent = "Could not load file."; });
 
+
+// AL JAVASCRIPT //
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 function escapeHTML(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ESCAPES[c]);
@@ -419,8 +421,8 @@ function pendingList(items) {
 }
 
 function popupHTML(p, { withHint = false } = {}) {
-  return `<b>${escapeHTML(p.name)}</b><br>
-          ${escapeHTML(p.neighbourhood)}<br>
+  return `<b>${escapeHTML(p.NAME)}</b><br>
+          ${escapeHTML(p.NP_Name)}<br>
           Centre: ${escapeHTML(p.lat)}, ${escapeHTML(p.lon)}
           ${withHint ? '<br><small>See site details on the right.</small>' : ''}`;
 }
@@ -429,14 +431,14 @@ function popupHTML(p, { withHint = false } = {}) {
 
 function showSite(p) {
   $('#details').style.display = 'block';
-  $('#sitename').textContent = p.name;
+  $('#sitename').textContent = p.NAME;
 
   const sections = [
     section('Allotment information',
-      line('Neighbourhood', p.neighbourhood) +
+      line('Neighbourhood', p.NP_Name) +
       line('Site centre', `${p.lat}, ${p.lon}`) +
-      line('Area', `${p.area_ha} ha`) +
-      line('Plots', p.plots),
+      line('Area', `${p.Area_ha} ha`) +
+      line('Plots', p.Comments),
       true),
 
     section('Fieldwork observations',
@@ -555,6 +557,7 @@ document.querySelectorAll('input[name="hotspot"]').forEach(button => {
 const BASE_STYLE  = { color: '#ffcf65', weight: 3, fillColor: '#f7a930', fillOpacity: 0.3 };
 const HOVER_STYLE = { weight: 5, fillOpacity: 0.52 };
 
+
 const MARKER_STYLE = {
   radius: 11, color: '#fff', weight: 3, fillColor: '#ec7e35', fillOpacity: 0.98,
 };
@@ -562,26 +565,33 @@ const MARKER_STYLE = {
 // Create the empty markers group and populate it with each built polygon
 const markers = L.layerGroup();
 
+fetch ('GEOJSON/allotments.geojson')
+.then(r => r.json())
+.then(allotments => {
+
 const layer = L.geoJSON(allotments, {
   style: BASE_STYLE,
+
   onEachFeature: (feature, l) => {
     const p = feature.properties || {};
+
+    const center = l.getBounds().getCenter();
+
+    p.lat = center.lat.toFixed(6);
+    p.lon = center.lng.toFixed(6);
     
-    // 1. Setup polygon popup & hover events
+    // polygon popup & hover events
     l.bindPopup(popupHTML(p, { withHint: true }));
+
     l.on({
       click:     () => showSite(p),
       mouseover: () => l.setStyle(HOVER_STYLE),
       mouseout:  () => layer.resetStyle(l),
     });
 
-    // 2. Automatically find the center of the polygon
-    const center = (p.lat != null && p.lon != null) 
-      ? [p.lat, p.lon] 
-      : l.getBounds().getCenter();
 
     L.circleMarker(center, MARKER_STYLE)
-      .bindTooltip(p.name || 'Allotment', { direction: 'top', offset: [0, -10] })
+      .bindTooltip(p.NAME || 'Allotment', { direction: 'top', offset: [0, -10] })
       .bindPopup(popupHTML(p))
       .on('click', () => showSite(p))
       .addTo(markers);
@@ -608,7 +618,7 @@ function updateSiteDisplay() {
 }
 
 map.on('zoomend', updateSiteDisplay);
-//updateSiteDisplay();
+updateSiteDisplay();
 
 $('#close').addEventListener('click', () => {
   $('#details').style.display = 'none';
@@ -617,5 +627,8 @@ $('#close').addEventListener('click', () => {
 // ---------- Initial view ----------
 
 //map.fitBounds(layer.getBounds().pad(0.12));
+}).catch(e => console.error(e));
 
-</script></body></html>
+</script>
+</body>
+</html>
