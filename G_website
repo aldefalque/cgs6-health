@@ -293,7 +293,7 @@ button{
 
     <strong>SIMD deprivation hotspots</strong><br>
 
-    <label><input type="radio" name="hotspot" value="none" checked> None</label><br>
+    <label><input type="radio" name="hotspot" value="none" checked> Allotments</label><br>
     <label><input type="radio" name="hotspot" value="health"> Health</label><br>
     <label><input type="radio" name="hotspot" value="income"> Income</label><br>
     <label><input type="radio" name="hotspot" value="employment"> Employment</label>
