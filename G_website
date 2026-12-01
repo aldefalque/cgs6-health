@@ -104,7 +104,7 @@ h3{font-size:16px;
 /* Style the tab content (and add height:100% for full page content) */
 .tabcontent {
   display: none;
-  padding: 75px 20px;
+  padding: 20px 20px;
   height: 100%;
 }
 
@@ -252,22 +252,96 @@ button{
   }
 
 
+/* top bar styling from Claude */
+/* Title + tabs on one line, one color */
+#top_bar{
+  display:flex;
+  align-items:center;
+  gap:0;
+  padding:0 20px;
+  background:#14590f;       /* one color for the whole bar */
+  border-bottom:none;
+  position:relative;
+  z-index:900;
+}
+
+#top_bar header{
+  background:transparent;   /* removes the white box behind the title */
+  margin-right:auto;
+  padding:10px 0;
+  border-bottom:none;
+  text-align:left;
+}
+
+#top_bar header h1{
+  color:white;
+  font-size:clamp(18px,2vw,26px);
+  text-align:left;
+  margin:0;
+  white-space:nowrap;
+}
+
+#top_bar header p{
+  color:#d5e6d3;
+  margin:2px 0 0;
+  font-size:13px;
+  text-align:left;
+}
+
+#top_bar .tablink{
+  float:none;
+  width:auto;
+  background:transparent;   /* same color as the bar, so no boxes */
+  border-radius:0;
+  font-size:16px;
+  padding:18px 20px;
+  white-space:nowrap;
+  border-bottom:3px solid transparent;
+}
+
+#top_bar .tablink:hover{
+  background:rgba(255,255,255,.12);
+}
+
+/* Active tab gets a white underline instead of a different box color */
+#top_bar .tablink.active{
+  background:transparent;
+  border-bottom:3px solid white;
+}
+
+@media(max-width:900px){
+  #top_bar{flex-wrap:wrap;padding:8px 12px}
+  #top_bar header{flex:1 0 100%}
+  #top_bar .tablink{padding:12px 14px}
+}
+
+
 </style></head><body>
 <!-- Main header for the website-->
+<div id="top_bar">
 <header><h1>GREENSPACES, HEALTH, & ALLOTMENTS</h1><p text-align:center>Edinburgh | GIS & Earth Observation | Group 6</p></header>
 
 <button class="tablink" onclick="openPage('Map', this)" id="defaultOpen">MAP</button>
 <button class="tablink" onclick="openPage('Methods', this)">METHODS</button>
 <button class="tablink" onclick="openPage('Findings', this)">FINDINGS</button>
-<button class="tablink" onclick="openPage('Query', this)">QUERY</button>
+<button class="tablink" onclick="openPage('Query', this)">SEARCH</button>
 <button class="tablink" onclick="openPage('Citations', this)">FURTHER READING</button>
+</div>
 
 <!-- Opening Content Tab -->
 <div id="Map" class="tabcontent">
+     <h2> According to the Cultivating Communities Report (2017-2027), 
+      <em>"At the time of writing, there are 2,510 people on the 
+        Council’s allotment plot waiting list. The turnover for allotments is currently 8% per year"</em>
+     </h2> 
+
+     <h2> How do allotments relate to the Scottish Index of Multiple Deprivation in Edinburgh? 
+      In what ways can this inform the City of Edinburgh Council for future allotment planning and decisions? </h2>
+
 <header><h1>Allotments & SIMD Deprivation Hotspots in Edinburgh</h1>
   <p>Explore the allotments of Edinburgh and their surrounding deprivation hotspots.</p></header>
-<!-- putting the intro.txt file in-->
-  <pre class="textfile" id="intro">Loading…</pre>
+<!-- COMMENTED OUT FOR NOW, TRYING SOMETHING --- putting the intro.txt file in-->
+  <!-- <pre class="textfile" id="intro">Loading…</pre> -->
 
 <!-- map header & map container-->
 <div id="mapwrap">
@@ -332,7 +406,7 @@ button{
 </div>
 
 <div id="Query" class="tabcontent">
-  <header><h1>Query our database</h1></header>
+  <header><h1>Search our database</h1></header>
   <p>Who we are and what we do.</p>
 </div>
 
@@ -597,7 +671,6 @@ const layer = L.geoJSON(allotments, {
       .addTo(markers);
   },
 });
-
 
 // ---------- Point markers (shown when zoomed out) ----------
 
