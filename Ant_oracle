@@ -7,29 +7,25 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 CRED_PATH = os.path.join(BASE, "../../credentials.txt")
 OUT_PATH = os.path.join(BASE, "data.json")
 
-QUERY = "SELECT * FROM S3026628.WEBMAP"   # ← change to your table/query
+QUERY = "SELECT * FROM S3026628.WEBMAP"
 
-def main():
-    with open(CRED_PATH) as f:
-        credentials = f.read().strip()
+with open(CRED_PATH) as f:
+    credentials = f.read().strip()
 
-    conn = oracledb.connect(credentials, config_dir="/etc/")
-    cur = conn.cursor()
-    cur.execute(QUERY)
+conn = oracledb.connect(credentials, config_dir="/etc/")
+c = conn.cursor()
+c.execute(QUERY)
 
-    columns = [d[0] for d in cur.description]
-    rows = []
-    for row in cur:
-        rows.append({
-            col: (val.isoformat() if isinstance(val, (datetime.date, datetime.datetime)) else val)
-            for col, val in zip(columns, row)
-        })
-    conn.close()
+columns = [d[0] for d in c.description]
+rows = []
+for row in c:
+    rows.append({
+        col: (val.isoformat() if isinstance(val, (datetime.date, datetime.datetime)) else val)
+        for col, val in zip(columns, row)
+    })
+conn.close()
 
-    with open(OUT_PATH, "w") as f:
-        json.dump({"columns": columns, "rows": rows}, f, default=str, indent=1)
+with open(OUT_PATH, "w") as f:
+    json.dump({"columns": columns, "rows": rows}, f, default=str, indent=1)
 
-    print(f"Wrote {len(rows)} rows to {OUT_PATH}")
-
-if __name__ == "__main__":
-    main()
+print(f"Wrote {len(rows)} rows to {OUT_PATH}")
