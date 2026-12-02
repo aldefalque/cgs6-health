@@ -455,7 +455,7 @@ document.getElementById("defaultOpen").click();
     .then(text => { document.getElementById("citations").textContent = text; })
     .catch(() => { document.getElementById("citations").textContent = "Could not load citations."; });
 
-// Edited with Claude Sonnet 5.5
+<!-- Edited with Claude Sonnet 5.5 --!>
 fetch("data.json", { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(({ columns, rows }) => {
@@ -475,9 +475,6 @@ fetch("data.json", { cache: "no-store" })
     document.getElementById("dbsearch").addEventListener("input", e => render(e.target.value));
   })
   .catch(() => { document.getElementById("dbstatus").textContent = "Could not load database results."; });
-
-// intro.txt //
-  ...
 
 // intro.txt //
   fetch("intro.txt", { cache: "no-store" })
