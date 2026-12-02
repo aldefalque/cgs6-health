@@ -403,7 +403,7 @@ button{
   <p>RESULTS OF JENNY'S STATS TESTING</p> 
 </div>
 
-<!-- Edited with Claude Sonnet 5.5 --!>
+<!-- Edited with Claude Sonnet 5.5 -->
 <div id="Query" class="tabcontent">
   <header><h1>Search our database</h1></header>
   <p><input id="dbsearch" type="search" placeholder="Type to filter…" style="padding:8px;width:300px;margin:10px 0"></p>
@@ -455,7 +455,7 @@ document.getElementById("defaultOpen").click();
     .then(text => { document.getElementById("citations").textContent = text; })
     .catch(() => { document.getElementById("citations").textContent = "Could not load citations."; });
 
-<!-- Edited with Claude Sonnet 5.5 --!>
+<!-- Edited with Claude Sonnet 5.5 -->
 fetch("data.json", { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(({ columns, rows }) => {
