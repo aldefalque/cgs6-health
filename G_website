@@ -425,6 +425,7 @@ button{
 
 </div>
 
+
 <script>
 // Allotment boundaries and information are embedded below (from the uploaded shapefile and CSV files).
 const allotments = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Dumbryden Allotments","source_name":"Dumbryden","neighbourhood":"South West NP","datazone":"S01008463","datazone_name":"Murrayburn and Wester Hailes North"}}]}
@@ -510,44 +511,7 @@ function popupHTML(p, { withHint = false } = {}) {
 
 // ---------- Site details panel ----------
 
-function showSite(p) {
-  $('#details').style.display = 'block';
-  $('#sitename').textContent = p.NAME;
 
-  const sections = [
-    section('Allotment information',
-      line('Neighbourhood', p.NP_Name) +
-      line('Site centre', `${p.lat}, ${p.lon}`) +
-      line('Area', `${p.Area_ha} ha`) +
-      line('Plots', p.Comments),
-      true),
-
-    section('Fieldwork observations',
-      `<p>${escapeHTML(p.observations)}</p>
-       <p><b>Access and surroundings:</b> ${escapeHTML(p.access)}</p>`,
-      true),
-
-    section('Field photographs', photoGallery(p.photos)),
-
-    section('SIMD health information',
-      line('Data zone', p.datazone) +
-      line('Data-zone area', p.datazone_name) +
-      line('Health rank (Scotland)', p.health_rank?.toLocaleString('en-GB')) +
-      line('Prescribed medication', `${p.prescriptions}%`)
-      // + line('Emergency hospital ...', ...)  <- your original line was cut off here
-    ),
-
-    section('Earth observation findings', pendingList([
-      ['300 m buffers', 'planned / results pending.'],
-      ['NDVI', 'pending.'],
-      ['Land surface temperature', 'pending.'],
-      ['DEM / slope / aspect', 'pending.'],
-      ['Hotspot analysis', 'pending.'], // original text was cut off
-    ])),
-  ];
-
-  $('#sitebody').innerHTML = sections.join('');
-}
 
 // ---------- Map and basemaps ----------
 
@@ -586,13 +550,13 @@ function hotspotStyle(feature) {
   const bin = Number(feature.properties.Gi_Bin);
 
   const colours = {
-    '-3': '#2166ac',
-    '-2': '#4393c3',
-    '-1': '#92c5de',
+    '-3': '#b2182b',
+    '-2': '#d6604d',
+    '-1': '#f4a582',
     '0': '#ffffff',
-    '1': '#f4a582',
-    '2': '#d6604d',
-    '3': '#b2182b'
+    '1': '#92c5de',
+    '2': '#4393c3',
+    '3': '#2166ac'
   };
 
   return {
@@ -646,7 +610,7 @@ const MARKER_STYLE = {
 // Create the empty markers group and populate it with each built polygon
 const markers = L.layerGroup();
 
-fetch ('GEOJSON/allotments.geojson', { cache: 'no-store' })
+fetch ('GEOJSON/allotments.geojson')
 .then(r => r.json())
 .then(allotments => {
 
@@ -679,8 +643,46 @@ const layer = L.geoJSON(allotments, {
   },
 });
 
-// ---------- Point markers (shown when zoomed out) ----------
 
+// ---------- Point markers (shown when zoomed out) ----------
+function showSite(p) {
+  $('#details').style.display = 'block';
+  $('#sitename').textContent = p.NAME;
+
+  const sections = [
+    section('Allotment information',
+      line('Neighbourhood', p.NP_Name) +
+      line('Site centre', `${p.lat}, ${p.lon}`) +
+      line('Area', `${p.Area_ha} ha`) +
+      line('Plots', p.Comments),
+      true),
+
+    section('Fieldwork observations',
+      `<p>${escapeHTML(p.observations)}</p>
+       <p><b>Access and surroundings:</b> ${escapeHTML(p.access)}</p>`,
+      true),
+
+    section('Field photographs', photoGallery(p.photos)),
+
+    section('SIMD health information',
+      line('Data zone', p.datazone) +
+      line('Data-zone area', p.datazone_name) +
+      line('Health rank (Scotland)', p.health_rank?.toLocaleString('en-GB')) +
+      line('Prescribed medication', `${p.prescriptions}%`)
+      // + line('Emergency hospital ...', ...)  <- your original line was cut off here
+    ),
+
+    section('Earth observation findings', pendingList([
+      ['300 m buffers', 'planned / results pending.'],
+      ['NDVI', 'pending.'],
+      ['Land surface temperature', 'pending.'],
+      ['DEM / slope / aspect', 'pending.'],
+      ['Hotspot analysis', 'pending.'], // original text was cut off
+    ])),
+  ];
+
+  $('#sitebody').innerHTML = sections.join('');
+}
 
 // ---------- Map display ----------
 
