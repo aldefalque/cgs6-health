@@ -27,7 +27,14 @@
 *{box-sizing:border-box}
 
 /* Setting general body styling for the site, including fallback fonts */
+html, body{
+  height:100%;
+  overflow:hidden;
+}
+
 body{
+  display:flex;
+  flex-direction:column;
   margin:0;
   font:15px;
   font-family: roboto, Helvetica, Arial, sans-serif;
@@ -104,16 +111,28 @@ h3{font-size:16px;
 /* Style the tab content (and add height:100% for full page content) */
 .tabcontent {
   display: none;
-  padding: 20px 20px;
-  height: 100%;
+  padding: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* styling for the map tab specifically, so you can't scroll on that page */
+#MapTab{
+  padding:0;
+  overflow:hidden;
 }
 
 /* Styling for map & its panels */
 #mapwrap{
   position:relative;
-  margin:0 20px;
+  height:100%;
   background:white}
-#map{height:calc(100vh - 110px);min-height:430px;background:white}
+
+#map{
+  height:100%;
+  width:100%;
+  background:white}
 
 .panel{
   position:absolute;
@@ -321,7 +340,7 @@ button{
 <div id="top_bar">
 <header><h1>GREENSPACES, HEALTH, & ALLOTMENTS</h1><p text-align:center>Edinburgh | GIS & Earth Observation | Group 6</p></header>
 
-<button class="tablink" onclick="openPage('Map', this)" id="defaultOpen">MAP</button>
+<button class="tablink" onclick="openPage('MapTab', this)" id="defaultOpen">MAP</button>
 <button class="tablink" onclick="openPage('Methods', this)">METHODS</button>
 <button class="tablink" onclick="openPage('Findings', this)">FINDINGS</button>
 <button class="tablink" onclick="openPage('Query', this)">SEARCH</button>
@@ -329,19 +348,7 @@ button{
 </div>
 
 <!-- Opening Content Tab -->
-<div id="Map" class="tabcontent">
-     <h2> According to the Cultivating Communities Report (2017-2027), 
-      <em>"At the time of writing, there are 2,510 people on the 
-        Council’s allotment plot waiting list. The turnover for allotments is currently 8% per year"</em>
-     </h2> 
-
-     <h2> How do allotments relate to the Scottish Index of Multiple Deprivation in Edinburgh? 
-      In what ways can this inform the City of Edinburgh Council for future allotment planning and decisions? </h2>
-
-<header><h1>Allotments & SIMD Deprivation Hotspots in Edinburgh</h1>
-  <p>Explore the allotments of Edinburgh and their surrounding deprivation hotspots.</p></header>
-<!-- COMMENTED OUT FOR NOW, TRYING SOMETHING --- putting the intro.txt file in-->
-  <!-- <pre class="textfile" id="intro">Loading…</pre> -->
+<div id="MapTab" class="tabcontent">
 
 <!-- map header & map container-->
 <div id="mapwrap">
