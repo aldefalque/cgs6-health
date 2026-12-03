@@ -15,6 +15,9 @@ print('''<!DOCTYPE html>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+<script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
 <!-- font import from https://fonts.google.com/specimen/Roboto?query=roboto -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,6 +428,15 @@ button{
   <header><h1>Search our database</h1></header>
   <p><input id="dbsearch" type="search" placeholder="Type to filter…" style="padding:8px;width:300px;margin:10px 0"></p>
   <p class="muted" id="dbstatus">Loading…</p>
+  <details style="margin:10px 20px;padding:10px;border:1px solid #ddd;border-radius:6px">
+    <summary style="cursor:pointer;font-weight:600">Export to PDF</summary>
+    <p class="muted" style="margin:8px 0">Choose the columns to include. Only rows matching your search are exported.</p>
+    <div id="pdfcols" style="margin:8px 0;font-size:13px;line-height:2"></div>
+    <button type="button" id="pdfall" style="background:#eff2f7">Select all</button>
+    <button type="button" id="pdfnone" style="background:#eff2f7">Clear</button>
+    <button type="button" id="pdfbtn" style="background:#14590f;color:white">Download PDF</button>
+    <span class="muted" id="pdfmsg"></span>
+  </details>
 ''')
 
 
@@ -523,6 +535,55 @@ document.getElementById("defaultOpen").click();
   }
   document.getElementById("dbsearch").addEventListener("input", e => filter(e.target.value));
   filter("");
+})();
+
+// Export to PDF: users tick the columns they want, then download the rows currently shown
+(function () {
+  const table = document.getElementById("dbtable");
+  const box = document.getElementById("pdfcols");
+  const msg = document.getElementById("pdfmsg");
+  if (!table || !table.rows.length || !box) return;
+
+  // Build one checkbox per column, from the table's heading row
+  const headers = Array.from(table.rows[0].cells).map(th => th.textContent.trim());
+  headers.forEach((name, i) => {
+    const label = document.createElement("label");
+    label.style.cssText = "margin-right:14px;white-space:nowrap;display:inline-block";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = i; cb.checked = true;
+    label.append(cb, " " + name);
+    box.append(label);
+  });
+
+  const boxes = () => Array.from(box.querySelectorAll("input[type=checkbox]"));
+  document.getElementById("pdfall").addEventListener("click", () => boxes().forEach(cb => cb.checked = true));
+  document.getElementById("pdfnone").addEventListener("click", () => boxes().forEach(cb => cb.checked = false));
+
+  document.getElementById("pdfbtn").addEventListener("click", () => {
+    const chosen = boxes().filter(cb => cb.checked).map(cb => Number(cb.value));
+    if (!chosen.length) { msg.textContent = "Tick at least one column to export."; return; }
+
+    // Only the rows that match the current search are exported
+    const rows = Array.from(table.querySelectorAll("tr.datarow"))
+      .filter(tr => tr.style.display !== "none")
+      .map(tr => chosen.map(i => tr.cells[i] ? tr.cells[i].textContent : ""));
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: chosen.length > 5 ? "landscape" : "portrait" });
+    doc.setFontSize(14);
+    doc.text("Edinburgh Allotments & Health - Group 6", 14, 15);
+    doc.setFontSize(9);
+    doc.text("Exported " + new Date().toLocaleString("en-GB") + "  |  " + rows.length + " records", 14, 21);
+    doc.autoTable({
+      head: [chosen.map(i => headers[i])],
+      body: rows,
+      startY: 26,
+      styles: { fontSize: 8 },
+      headStyles: { fillColor: [20, 89, 15] }
+    });
+    doc.save("group6_search_results.pdf");
+    msg.textContent = "Downloaded " + rows.length + " records.";
+  });
 })();
 
 // intro.txt // (switched off: the intro text was removed from the MAP tab)
