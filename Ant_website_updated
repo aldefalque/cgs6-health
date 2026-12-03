@@ -1,47 +1,13 @@
 #!/usr/bin/env python3
-import sys
-import os
-import json
-import datetime
 import oracledb
+import html
 
-sys.stdout.reconfigure(encoding="utf-8")
+print("Content-Type: text/html\n")
 
-# ---------- Settings ----------
-BASE = os.path.dirname(os.path.abspath(__file__))
-CRED_PATH = os.path.join(BASE, "../../credentials.txt")
-QUERY = "SELECT * FROM S3026628.WEBMAP"
-
-# Where the images, citations.txt and GEOJSON folder are, relative to this script.
-# "../" = the folder above cgi-bin (usually public_html). Use "./" if they are inside cgi-bin.
-ASSET_BASE = "../"
-
-
-# ---------- Oracle query ----------
-def get_webmap():
-    try:
-        with open(CRED_PATH) as f:
-            credentials = f.read().strip()
-        conn = oracledb.connect(credentials, config_dir="/etc/")
-        c = conn.cursor()
-        c.execute(QUERY)
-        columns = [d[0] for d in c.description]
-        rows = []
-        for row in c:
-            rows.append({
-                col: (val.isoformat() if isinstance(val, (datetime.date, datetime.datetime)) else val)
-                for col, val in zip(columns, row)
-            })
-        conn.close()
-        return {"columns": columns, "rows": rows}
-    except Exception as e:
-        return {"columns": [], "rows": [], "error": str(e)}
-
-
-# ---------- Web page ----------
-HTML = r'''<!DOCTYPE html>
+# ---------- Page: everything before the SEARCH table ----------
+print('''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<base href="__ASSET_BASE__">
+<base href="/~s2917942/Website_Files/">
 
 <title>Edinburgh Allotments & Health | Group 6</title>
 
@@ -459,9 +425,42 @@ button{
   <header><h1>Search our database</h1></header>
   <p><input id="dbsearch" type="search" placeholder="Type to filter…" style="padding:8px;width:300px;margin:10px 0"></p>
   <p class="muted" id="dbstatus">Loading…</p>
-  <div style="overflow:auto;margin:0 20px">
-    <table id="dbtable" style="border-collapse:collapse;width:100%"></table>
-  </div>
+''')
+
+
+# ---------- Oracle query -> HTML table (Practical 4, sections 4 and 6) ----------
+print('<div style="overflow:auto;margin:0 20px">')
+print('<table id="dbtable" style="border-collapse:collapse;width:100%">')
+
+try:
+    credentials = open("../../credentials.txt").read().strip()
+    conn = oracledb.connect(credentials,config_dir="/etc/")
+    c = conn.cursor()
+    c.execute("SELECT * FROM S3026628.WEBMAP")
+
+    # Heading row: the column names, printed once (outside the loop)
+    print('<tr>')
+    for col in c.description:
+        print('<th style="border:1px solid #ddd;padding:6px 8px;text-align:left;background:#f2f2f2">' + html.escape(str(col[0])) + '</th>')
+    print('</tr>')
+
+    # One <tr> per database row (inside the loop)
+    for row in c:
+        print('<tr class="datarow">')
+        for value in row:
+            print('<td style="border:1px solid #ddd;padding:6px 8px">' + html.escape(str(value)) + '</td>')
+        print('</tr>')
+
+    conn.close()
+except Exception as e:
+    print('<tr><td>Could not load database results: ' + html.escape(str(e)) + '</td></tr>')
+
+print('</table>')
+print('</div>')
+
+
+# ---------- Page: everything after the SEARCH table ----------
+print('''
 </div>
 
 <!-- Citations tab content -->
@@ -508,29 +507,23 @@ document.getElementById("defaultOpen").click();
     .catch(() => { document.getElementById("citations").textContent = "Could not load citations."; });
 
 // Edited with Claude Sonnet 5.5
-// Database table: the Python CGI script queries S3026628.WEBMAP and puts the rows here
-const WEBMAP = __WEBMAP_DATA__;
-
-(function ({ columns, rows, error }) {
-    if (error) {
-      document.getElementById("dbstatus").textContent = "Could not load database results: " + error;
-      return;
-    }
-    const table = document.getElementById("dbtable");
-    const cell = (tag, txt) => `<${tag} style="border:1px solid #ddd;padding:6px 8px;text-align:left">${escapeHTML(txt)}</${tag}>`;
-
-    function render(filter = "") {
-      const f = filter.toLowerCase();
-      const shown = rows.filter(r => !f || columns.some(c => String(r[c] ?? "").toLowerCase().includes(f)));
-      table.innerHTML =
-        "<tr>" + columns.map(c => cell("th", c)).join("") + "</tr>" +
-        shown.map(r => "<tr>" + columns.map(c => cell("td", r[c] ?? "")).join("") + "</tr>").join("");
-      document.getElementById("dbstatus").textContent = `${shown.length} of ${rows.length} records`;
-    }
-
-    render();
-    document.getElementById("dbsearch").addEventListener("input", e => render(e.target.value));
-})(WEBMAP);
+// SEARCH tab: the Python script prints the Oracle rows into #dbtable; this filters them as you type
+(function () {
+  const rows = Array.from(document.querySelectorAll("#dbtable tr.datarow"));
+  const status = document.getElementById("dbstatus");
+  function filter(text) {
+    const f = text.toLowerCase();
+    let shown = 0;
+    rows.forEach(tr => {
+      const match = !f || tr.textContent.toLowerCase().includes(f);
+      tr.style.display = match ? "" : "none";
+      if (match) shown++;
+    });
+    if (rows.length) status.textContent = shown + " of " + rows.length + " records";
+  }
+  document.getElementById("dbsearch").addEventListener("input", e => filter(e.target.value));
+  filter("");
+})();
 
 // intro.txt // (switched off: the intro text was removed from the MAP tab)
 //  fetch("intro.txt", { cache: "no-store" })
@@ -786,13 +779,4 @@ $('#close').addEventListener('click', () => {
 </script>
 </body>
 </html>
-'''
-
-
-# ---------- Build and send the page ----------
-data = json.dumps(get_webmap(), default=str).replace("</", "<\\/")
-page = HTML.replace("__WEBMAP_DATA__", data).replace("__ASSET_BASE__", ASSET_BASE)
-
-print("Content-Type: text/html; charset=utf-8")
-print()
-print(page)
+''')
