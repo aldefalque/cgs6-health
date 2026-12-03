@@ -440,7 +440,7 @@ button{
 ''')
 
 
-# ---------- Oracle query -> HTML table (Practical 4, sections 4 and 6) ----------
+# ---------- Oracle query, Adapted from Practical 4 and edited with Claude Sonnet 5.5 ----------
 print('<div style="overflow:auto;margin:0 20px">')
 print('<table id="dbtable" style="border-collapse:collapse;width:100%">')
 
@@ -483,7 +483,6 @@ print('''
 
 </div>
 
-
 <script>
 // Allotment boundaries and information are embedded below (from the uploaded shapefile and CSV files).
 const allotments = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Dumbryden Allotments","source_name":"Dumbryden","neighbourhood":"South West NP","datazone":"S01008463","datazone_name":"Murrayburn and Wester Hailes North"}}]}
@@ -519,7 +518,7 @@ document.getElementById("defaultOpen").click();
     .catch(() => { document.getElementById("citations").textContent = "Could not load citations."; });
 
 // Edited with Claude Sonnet 5.5
-// SEARCH tab: the Python script prints the Oracle rows into #dbtable; this filters them as you type
+// The Python script filters the Oracle table for download
 (function () {
   const rows = Array.from(document.querySelectorAll("#dbtable tr.datarow"));
   const status = document.getElementById("dbstatus");
@@ -537,7 +536,7 @@ document.getElementById("defaultOpen").click();
   filter("");
 })();
 
-// Export to PDF: users tick the columns they want, then download the rows currently shown
+// Export to PDF, users tick the columns they want, then download the rows currently shown
 (function () {
   const table = document.getElementById("dbtable");
   const box = document.getElementById("pdfcols");
@@ -591,7 +590,6 @@ document.getElementById("defaultOpen").click();
 //    .then(r => r.text())
 //    .then(text => { document.getElementById("intro").textContent = text; })
 //    .catch(() => { document.getElementById("intro").textContent = "Could not load file."; });
-
 
 // AL JAVASCRIPT //
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
