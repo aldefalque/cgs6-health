@@ -313,11 +313,11 @@ button{
 <button class="tablink" onclick="openPage('Query', this)">QUERY</button>
 <button class="tablink" onclick="openPage('Citations', this)">FURTHER READING</button>
 
-<!-- Opening Content Tab -->
+<!-- Opening content tab -->
 <div id="Map" class="tabcontent">
 <header><h1>Allotments & SIMD Deprivation Hotspots in Edinburgh</h1>
   <p>Explore the allotments of Edinburgh and their surrounding deprivation hotspots.</p></header>
-<!-- putting the intro.txt file in-->
+
   <pre class="textfile" id="intro">Loading…</pre>
 
 <!-- map header & map container-->
@@ -355,7 +355,7 @@ button{
 
 </div>
 
-</div> <!-- /#Home -->
+</div> 
 
 
 <div id="Methods" class="tabcontent">
@@ -478,11 +478,8 @@ function popupHTML(p, { withHint = false } = {}) {
           ${withHint ? '<br><small>See site details on the right.</small>' : ''}`;
 }
 
-// ---------- Site details panel ----------
 
-
-
-// ---------- Map and basemaps ----------
+//  Map and basemaps 
 
 const map = L.map('map', { zoomControl: false }).setView([55.95, -3.21], 12);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -507,7 +504,7 @@ document.querySelectorAll('input[name=basemap]').forEach(input => {
   });
 });
 
-// ---------- SIMD HOTSPOT ANALYSIS ----------
+//  SIMD HOTSPOT ANALYSIS 
 
 const hotspotFiles = {
   health: 'GEOJSON/healthranks.geojson',
@@ -550,7 +547,7 @@ Object.entries(hotspotFiles).forEach(([name, file]) => {
     .catch(err => console.error(`Failed to load ${name}:`, err));
 });
 
-// ---------- HOTSPOT LEGEND ----------
+//  HOTSPOT LEGEND 
 
 const hotspotLegend = L.control({
   position: 'bottomright'
@@ -603,7 +600,7 @@ document.querySelectorAll('input[name="hotspot"]').forEach(button => {
   });
 });
 
-// ---------- Boundary polygons (shown when zoomed in) ----------
+//  Boundary polygons (shown when zoomed in) 
 
 const BASE_STYLE  = { color: '#ffcf65', weight: 3, fillColor: '#f7a930', fillOpacity: 0.3 };
 const HOVER_STYLE = { weight: 5, fillOpacity: 0.52 };
@@ -613,7 +610,6 @@ const MARKER_STYLE = {
   radius: 11, color: '#fff', weight: 3, fillColor: '#ec7e35', fillOpacity: 0.98,
 };
 
-// Create the empty markers group and populate it with each built polygon
 const markers = L.layerGroup();
 
 fetch('GEOJSON/allotments.geojson', { cache: "no-store" })
@@ -631,7 +627,7 @@ const layer = L.geoJSON(allotments, {
     p.lat = center.lat.toFixed(6);
     p.lon = center.lng.toFixed(6);
     
-    // polygon popup & hover events
+    // polygon popup + hover 
     l.bindPopup(popupHTML(p, { withHint: true }));
 
     l.on({
@@ -650,7 +646,7 @@ const layer = L.geoJSON(allotments, {
 });
 
 
-// ---------- Point markers (shown when zoomed out) ----------
+//  Point markers (shown when zoomed out) 
 function showSite(p) {
   $('#details').style.display = 'block';
   $('#sitename').textContent = p.NAME;
@@ -750,7 +746,7 @@ function showSite(p) {
   $('#sitebody').innerHTML = sections.join('');
 }
 
-// ---------- Map display ----------
+//  Map
 
 function updateSiteDisplay() {
   const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
@@ -772,9 +768,9 @@ $('#close').addEventListener('click', () => {
   $('#details').style.display = 'none';
 });
 
-// ---------- Initial view ----------
+//  Initial view 
 
-//map.fitBounds(layer.getBounds().pad(0.12));
+map.fitBounds(layer.getBounds().pad(0.12));
 }).catch(e => console.error(e));
 
 </script>
