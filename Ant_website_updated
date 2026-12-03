@@ -1,5 +1,47 @@
-<!DOCTYPE html>
+#!/usr/bin/env python3
+import sys
+import os
+import json
+import datetime
+import oracledb
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+# ---------- Settings ----------
+BASE = os.path.dirname(os.path.abspath(__file__))
+CRED_PATH = os.path.join(BASE, "../../credentials.txt")
+QUERY = "SELECT * FROM S3026628.WEBMAP"
+
+# Where the images, citations.txt and GEOJSON folder are, relative to this script.
+# "../" = the folder above cgi-bin (usually public_html). Use "./" if they are inside cgi-bin.
+ASSET_BASE = "../"
+
+
+# ---------- Oracle query ----------
+def get_webmap():
+    try:
+        with open(CRED_PATH) as f:
+            credentials = f.read().strip()
+        conn = oracledb.connect(credentials, config_dir="/etc/")
+        c = conn.cursor()
+        c.execute(QUERY)
+        columns = [d[0] for d in c.description]
+        rows = []
+        for row in c:
+            rows.append({
+                col: (val.isoformat() if isinstance(val, (datetime.date, datetime.datetime)) else val)
+                for col, val in zip(columns, row)
+            })
+        conn.close()
+        return {"columns": columns, "rows": rows}
+    except Exception as e:
+        return {"columns": [], "rows": [], "error": str(e)}
+
+
+# ---------- Web page ----------
+HTML = r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="__ASSET_BASE__">
 
 <title>Edinburgh Allotments & Health | Group 6</title>
 
@@ -465,11 +507,36 @@ document.getElementById("defaultOpen").click();
     .then(text => { document.getElementById("citations").textContent = text; })
     .catch(() => { document.getElementById("citations").textContent = "Could not load citations."; });
 
-// intro.txt //
-  fetch("intro.txt", { cache: "no-store" })
-    .then(r => r.text())
-    .then(text => { document.getElementById("intro").textContent = text; })
-    .catch(() => { document.getElementById("intro").textContent = "Could not load file."; });
+// Edited with Claude Sonnet 5.5
+// Database table: the Python CGI script queries S3026628.WEBMAP and puts the rows here
+const WEBMAP = __WEBMAP_DATA__;
+
+(function ({ columns, rows, error }) {
+    if (error) {
+      document.getElementById("dbstatus").textContent = "Could not load database results: " + error;
+      return;
+    }
+    const table = document.getElementById("dbtable");
+    const cell = (tag, txt) => `<${tag} style="border:1px solid #ddd;padding:6px 8px;text-align:left">${escapeHTML(txt)}</${tag}>`;
+
+    function render(filter = "") {
+      const f = filter.toLowerCase();
+      const shown = rows.filter(r => !f || columns.some(c => String(r[c] ?? "").toLowerCase().includes(f)));
+      table.innerHTML =
+        "<tr>" + columns.map(c => cell("th", c)).join("") + "</tr>" +
+        shown.map(r => "<tr>" + columns.map(c => cell("td", r[c] ?? "")).join("") + "</tr>").join("");
+      document.getElementById("dbstatus").textContent = `${shown.length} of ${rows.length} records`;
+    }
+
+    render();
+    document.getElementById("dbsearch").addEventListener("input", e => render(e.target.value));
+})(WEBMAP);
+
+// intro.txt // (switched off: the intro text was removed from the MAP tab)
+//  fetch("intro.txt", { cache: "no-store" })
+//    .then(r => r.text())
+//    .then(text => { document.getElementById("intro").textContent = text; })
+//    .catch(() => { document.getElementById("intro").textContent = "Could not load file."; });
 
 
 // AL JAVASCRIPT //
@@ -615,7 +682,7 @@ const MARKER_STYLE = {
 // Create the empty markers group and populate it with each built polygon
 const markers = L.layerGroup();
 
-fetch ('GEOJSON/allotments.geojson')
+fetch ('GEOJSON/allotments.geojson', { cache: 'no-store' })
 .then(r => r.json())
 .then(allotments => {
 
@@ -719,3 +786,13 @@ $('#close').addEventListener('click', () => {
 </script>
 </body>
 </html>
+'''
+
+
+# ---------- Build and send the page ----------
+data = json.dumps(get_webmap(), default=str).replace("</", "<\\/")
+page = HTML.replace("__WEBMAP_DATA__", data).replace("__ASSET_BASE__", ASSET_BASE)
+
+print("Content-Type: text/html; charset=utf-8")
+print()
+print(page)
