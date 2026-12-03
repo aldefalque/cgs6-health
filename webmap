@@ -253,8 +253,56 @@ button{
     width: 100%;
     height: auto;
   }
+/* Hotspot legend styling */
+/* Hotspot legend styling */
+.hotspot-legend {
+  background: white;
+  padding: 12px 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px #0002;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 24px;
+  color: #232c3d;
+  min-width: 220px;
+}
 
+.hotspot-legend i {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  border: 1px solid #999;
+}
 
+.leaflet-bottom.leaflet-right {
+  z-index: 850;
+}
+
+/* AL - Allotment information panel styling */
+
+#sitebody summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+#sitebody details details {
+  margin: 6px 0 6px 8px;
+  padding: 6px 8px;
+  background: #f0f3f1;
+  border-radius: 4px;
+}
+
+#sitebody .note {
+  margin: 8px 0;
+}
+
+#sitebody h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
 </style></head><body>
 <!-- Main header for the website-->
 <header><h1>GREENSPACES, HEALTH, & ALLOTMENTS</h1><p text-align:center>Edinburgh | GIS & Earth Observation | Group 6</p></header>
@@ -491,7 +539,7 @@ function hotspotStyle(feature) {
 const hotspotLayers = {};
 
 Object.entries(hotspotFiles).forEach(([name, file]) => {
-  fetch(file)
+  fetch(file, { cache: "no-store" })
     .then(r => r.json())
     .then(data => {
       // Fixed: Passed { style: hotspotStyle } INSIDE L.geoJSON()
@@ -502,11 +550,45 @@ Object.entries(hotspotFiles).forEach(([name, file]) => {
     .catch(err => console.error(`Failed to load ${name}:`, err));
 });
 
+// ---------- HOTSPOT LEGEND ----------
+
+const hotspotLegend = L.control({
+  position: 'bottomright'
+});
+
+hotspotLegend.onAdd = function () {
+  const div = L.DomUtil.create('div', 'hotspot-legend');
+  return div;
+};
+
+function updateLegend(type) {
+  hotspotLegend.remove();
+
+  if (type === 'none') return;
+
+  hotspotLegend.addTo(map);
+
+  const title = type.charAt(0).toUpperCase() + type.slice(1);
+
+  hotspotLegend.getContainer().innerHTML = `
+    <strong>SIMD ${title} Deprivation</strong><br>
+    <i style="background:#b2182b"></i> Greater deprivation (99%)<br>
+    <i style="background:#d6604d"></i> Greater deprivation (95%)<br>
+    <i style="background:#f4a582"></i> Greater deprivation (90%)<br>
+    <i style="background:#ffffff"></i> Not significant<br>
+    <i style="background:#92c5de"></i> Lower deprivation (90%)<br>
+    <i style="background:#4393c3"></i> Lower deprivation (95%)<br>
+    <i style="background:#2166ac"></i> Lower deprivation (99%)<br>
+    <small>Confidence levels – Getis-Ord Gi*</small>
+  `;
+}
+
 
 let activeHotspot = null;
 
 document.querySelectorAll('input[name="hotspot"]').forEach(button => {
   button.addEventListener('change', () => {
+
     if (activeHotspot) map.removeLayer(activeHotspot);
 
     activeHotspot = hotspotLayers[button.value] || null;
@@ -515,8 +597,11 @@ document.querySelectorAll('input[name="hotspot"]').forEach(button => {
       activeHotspot.addTo(map);
       activeBasemap.bringToBack();
     }
-  })
-})
+
+    updateLegend(button.value);
+
+  });
+});
 
 // ---------- Boundary polygons (shown when zoomed in) ----------
 
@@ -531,7 +616,7 @@ const MARKER_STYLE = {
 // Create the empty markers group and populate it with each built polygon
 const markers = L.layerGroup();
 
-fetch ('GEOJSON/allotments.geojson')
+fetch('GEOJSON/allotments.geojson', { cache: "no-store" })
 .then(r => r.json())
 .then(allotments => {
 
@@ -574,32 +659,92 @@ function showSite(p) {
     section('Allotment information',
       line('Neighbourhood', p.NP_Name) +
       line('Site centre', `${p.lat}, ${p.lon}`) +
-      line('Area', `${p.Area_ha} ha`) +
-      line('Plots', p.Comments),
-      true),
-
-    section('Fieldwork observations',
-      `<p>${escapeHTML(p.observations)}</p>
-       <p><b>Access and surroundings:</b> ${escapeHTML(p.access)}</p>`,
-      true),
-
-    section('Field photographs', photoGallery(p.photos)),
-
-    section('SIMD health information',
-      line('Data zone', p.datazone) +
-      line('Data-zone area', p.datazone_name) +
-      line('Health rank (Scotland)', p.health_rank?.toLocaleString('en-GB')) +
-      line('Prescribed medication', `${p.prescriptions}%`)
-      // + line('Emergency hospital ...', ...)  <- your original line was cut off here
+      line('Area', `${Number(p.Area_ha).toFixed(2)} ha`) +
+      (String(p.Comments ?? '').trim()
+        ? line('Site notes', p.Comments)
+        : ''),
+      true
     ),
 
-    section('Earth observation findings', pendingList([
-      ['300 m buffers', 'planned / results pending.'],
-      ['NDVI', 'pending.'],
-      ['Land surface temperature', 'pending.'],
-      ['DEM / slope / aspect', 'pending.'],
-      ['Hotspot analysis', 'pending.'], // original text was cut off
-    ])),
+    section(
+      `Fieldwork photographs (${p.photos?.length || 0})`,
+      photoGallery(p.photos)
+    ),
+
+    section('Sampled SIMD data zone',
+      line('Data zone', p.datazone) +
+      line('Data-zone name', p.datazone_name) +
+      line('Overall SIMD rank', p.simd_rank?.toLocaleString('en-GB')) +
+      line('SIMD decile', `${p.simd_decile} / 10`) +
+
+      section('Health deprivation',
+        line('Health rank', p.health_rank?.toLocaleString('en-GB')) +
+        line('Prescribed medication', `${p.prescriptions}%`) +
+        line('Emergency admissions ratio', p.emergency_admissions),
+        true
+      ) +
+
+      section('Income deprivation',
+        line('Income rank', p.income_rank?.toLocaleString('en-GB')) +
+        line('Income deprivation rate', p.income_rate)
+      ) +
+
+      section('Employment deprivation',
+        line('Employment rank', p.employment_rank?.toLocaleString('en-GB')) +
+        line('Employment deprivation rate', p.employment_rate)
+      ) +
+
+      '<p class="note">SIMD ranks range from 1 (most deprived) to 6,976 (least deprived) across Scotland. Values relate to the sampled data zone rather than the allotment itself.</p>',
+      true
+    ),
+
+    section('Earth observation findings',
+
+      '<p class="note">Topographic statistics calculated within 300 m allotment buffers using a 50 m elevation raster.</p>' +
+
+      section('Topographic characteristics',
+        line('Mean elevation', `${p.elevation_mean?.toFixed(2)} m`) +
+        line('Mean slope', `${p.slope_mean?.toFixed(2)}°`) +
+        line('Maximum slope', `${p.slope_max?.toFixed(2)}°`) +
+        line('Mean aspect', `${p.aspect_mean?.toFixed(1)}°`) +
+        line('Mean-facing direction', ({
+          N: 'North (N)',
+          NE: 'North-east (NE)',
+          E: 'East (E)',
+          SE: 'South-east (SE)',
+          S: 'South (S)',
+          SW: 'South-west (SW)',
+          W: 'West (W)',
+          NW: 'North-west (NW)'
+        })[p.aspect_direction] || 'Not recorded') +
+        line('Circular standard deviation', `${p.aspect_circular_sd?.toFixed(1)}°`) +
+
+        '<p class="note">Aspect indicates the direction of the terrain slope. Higher aspect dispersion indicates greater variation in slope orientation.</p>',
+        true
+      ) +
+
+      section('Vegetation characteristics (NDVI)',
+
+        line('Peak mean NDVI', p.ndvi_peak_mean?.toFixed(3)) +
+
+        '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
+          `<div style="background:#287448;width:${Math.max(0, p.ndvi_peak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
+        '</div>' +
+
+        line('Off-peak mean NDVI', p.ndvi_offpeak_mean?.toFixed(3)) +
+
+        '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
+          `<div style="background:#a5bd91;width:${Math.max(0, p.ndvi_offpeak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
+        '</div>' +
+
+        line('Seasonal NDVI amplitude', p.ndvi_amplitude?.toFixed(3)) +
+        line('Peak standard deviation', p.ndvi_peak_std?.toFixed(3)) +
+        line('Off-peak standard deviation', p.ndvi_offpeak_std?.toFixed(3)) +
+
+        '<p class="note">NDVI statistics calculated within 300 m allotment buffers using 10 m raster cells. Seasonal amplitude represents peak mean NDVI minus off-peak mean NDVI.</p>'
+
+      )
+    ),
   ];
 
   $('#sitebody').innerHTML = sections.join('');
