@@ -434,6 +434,7 @@ button{
     <button type="button" id="pdfall" style="background:#eff2f7">Select all</button>
     <button type="button" id="pdfnone" style="background:#eff2f7">Clear</button>
     <button type="button" id="pdfbtn" style="background:#14590f;color:white">Download PDF</button>
+    <button type="button" id="csvbtn" style="background:#14590f;color:white">Download CSV</button>
     <span class="muted" id="pdfmsg"></span>
   </details>
 ''')
@@ -580,6 +581,38 @@ document.getElementById("defaultOpen").click();
       headStyles: { fillColor: [20, 89, 15] }
     });
     doc.save("group6_search_results.pdf");
+    msg.textContent = "Downloaded " + rows.length + " records.";
+  });
+
+  // Edited with Claude Sonnet 5.5 - Export to CSV, uses the same ticked columns and the rows currently shown
+  document.getElementById("csvbtn").addEventListener("click", () => {
+    const chosen = boxes().filter(cb => cb.checked).map(cb => Number(cb.value));
+    if (!chosen.length) { msg.textContent = "Tick at least one column to export."; return; }
+
+    const rows = Array.from(table.querySelectorAll("tr.datarow"))
+      .filter(tr => tr.style.display !== "none")
+      .map(tr => chosen.map(i => tr.cells[i] ? tr.cells[i].textContent : ""));
+
+    // Wrap a value in quotes if it contains a comma, quote or line break
+    const NL = String.fromCharCode(10);
+    const csvCell = v => {
+      const t = String(v);
+      return (t.includes(",") || t.includes('"') || t.includes(NL) || t.includes(String.fromCharCode(13)))
+        ? '"' + t.replace(/"/g, '""') + '"'
+        : t;
+    };
+    const lines = [chosen.map(i => csvCell(headers[i])).join(",")]
+      .concat(rows.map(r => r.map(csvCell).join(",")));
+
+    // The first character (BOM) helps Excel read the file as UTF-8
+    const blob = new Blob([String.fromCharCode(0xFEFF) + lines.join(NL)], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "group6_search_results.csv";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
     msg.textContent = "Downloaded " + rows.length + " records.";
   });
 })();
