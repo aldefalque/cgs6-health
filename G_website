@@ -625,16 +625,16 @@ button {
   <p><input id="dbsearch" type="search" placeholder="Type to filter…" style="padding:8px;width:300px;margin:10px 0"></p>
   <p class="muted" id="dbstatus">Loading…</p>
   <details style="margin:10px 20px;padding:10px;border:1px solid #ddd;border-radius:6px">
-    <summary style="cursor:pointer;font-weight:600">Export to PDF</summary>
+    <summary style="cursor:pointer;font-weight:600">Export to PDF or CSV</summary>
     <p class="muted" style="margin:8px 0">Choose the columns to include. Only rows matching your search are exported.</p>
     <div id="pdfcols" style="margin:8px 0;font-size:13px;line-height:2"></div>
     <button type="button" id="pdfall" style="background:#eff2f7">Select all</button>
     <button type="button" id="pdfnone" style="background:#eff2f7">Clear</button>
     <button type="button" id="pdfbtn" style="background:#14590f;color:white">Download PDF</button>
+    <button type="button" id="csvbtn" style="background:#14590f;color:white">Download CSV</button>
     <span class="muted" id="pdfmsg"></span>
   </details>
 ''')
-
 
 # ---------- Oracle query, Adapted from Practical 4 and edited with Claude Sonnet 5.5 ----------
 print('<div style="overflow:auto;margin:0 20px">')
@@ -781,20 +781,26 @@ fetch("citations.txt", { cache: "no-store" })
       .filter(tr => tr.style.display !== "none")
       .map(tr => chosen.map(i => tr.cells[i] ? tr.cells[i].textContent : ""));
 
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: chosen.length > 5 ? "landscape" : "portrait" });
-    doc.setFontSize(14);
-    doc.text("Edinburgh Allotments & Health - Group 6", 14, 15);
-    doc.setFontSize(9);
-    doc.text("Exported " + new Date().toLocaleString("en-GB") + "  |  " + rows.length + " records", 14, 21);
-    doc.autoTable({
-      head: [chosen.map(i => headers[i])],
-      body: rows,
-      startY: 26,
-      styles: { fontSize: 8 },
-      headStyles: { fillColor: [20, 89, 15] }
-    });
-    doc.save("group6_search_results.pdf");
+    // Wrap a value in quotes if it contains a comma, quote or line break
+    const NL = String.fromCharCode(10);
+    const csvCell = v => {
+      const t = String(v);
+      return (t.includes(",") || t.includes('"') || t.includes(NL) || t.includes(String.fromCharCode(13)))
+        ? '"' + t.replace(/"/g, '""') + '"'
+        : t;
+    };
+    const lines = [chosen.map(i => csvCell(headers[i])).join(",")]
+      .concat(rows.map(r => r.map(csvCell).join(",")));
+
+    // The first character (BOM) helps Excel read the file as UTF-8
+    const blob = new Blob([String.fromCharCode(0xFEFF) + lines.join(NL)], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "group6_search_results.csv";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
     msg.textContent = "Downloaded " + rows.length + " records.";
   });
 })();
