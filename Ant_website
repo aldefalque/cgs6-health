@@ -428,7 +428,7 @@ button{
   <p><input id="dbsearch" type="search" placeholder="Type to filter…" style="padding:8px;width:300px;margin:10px 0"></p>
   <p class="muted" id="dbstatus">Loading…</p>
   <details style="margin:10px 20px;padding:10px;border:1px solid #ddd;border-radius:6px">
-    <summary style="cursor:pointer;font-weight:600">Export to PDF</summary>
+    <summary style="cursor:pointer;font-weight:600">Export to PDF or CSV</summary>
     <p class="muted" style="margin:8px 0">Choose the columns to include. Only rows matching your search are exported.</p>
     <div id="pdfcols" style="margin:8px 0;font-size:13px;line-height:2"></div>
     <button type="button" id="pdfall" style="background:#eff2f7">Select all</button>
