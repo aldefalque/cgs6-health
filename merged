@@ -1,0 +1,1386 @@
+#!/usr/bin/env python3
+import oracledb
+import html
+
+print("Content-Type: text/html\n")
+
+# ---------- Page: everything before the SEARCH table ----------
+print('''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/~s2917942/Website_Files/">
+
+<title>Edinburgh Allotments & Health | Group 6</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Font import -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<style>
+
+/* WEBSITE STYLING */
+
+.roboto {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 15px;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  color: #232c3d;
+  background: white;
+}
+
+header {
+  background: white;
+  color: #232c3d;
+  padding: 22px 26px;
+  position: relative;
+  text-align: center;
+  z-index: 900;
+  border-bottom: 1px solid #e0e4eb;
+}
+
+header h1 {
+  font-family: inherit;
+  font-size: clamp(25px, 3vw, 37px);
+  position: relative;
+  text-align: center;
+  letter-spacing: -.6px;
+  margin: 0 20px;
+}
+
+p {
+  font-family: inherit;
+  font-size: 14px;
+  margin: 0 20px;
+  color: #637188;
+}
+
+h1 {
+  font-size: 20px;
+  text-align: left;
+  margin: 0 20px;
+}
+
+h2 {
+  font-family: inherit;
+  font-size: 18px;
+  margin: 0 20px;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 20px;
+}
+
+.muted {
+  color: #000000;
+  font-size: 13px;
+}
+
+/* Tab styling taken and adapted from W3Schools */
+
+.tablink {
+  background-color: #14590fbc;
+  color: white;
+  float: left;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  font-size: 25px;
+  font-family: inherit;
+  font-weight: 600;
+  width: 20%;
+}
+
+.tablink:hover {
+  background-color: #14590f;
+}
+
+.tablink.active {
+  background-color: #14590f;
+}
+
+.tabcontent {
+  display: none;
+  padding: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Full-screen map tab */
+
+#MapTab {
+  padding: 0;
+  overflow: hidden;
+}
+
+#mapwrap {
+  position: relative;
+  height: 100%;
+  background: white;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+  background: white;
+}
+
+/* Map panels */
+
+.panel {
+  position: absolute;
+  z-index: 800;
+  top: 15px;
+  background: white;
+  max-height: calc(100% - 30px);
+  overflow: auto;
+  border-radius: 9px;
+  box-shadow: 0 3px 18px #0003;
+  padding: 15px;
+}
+
+#about {
+  left: 15px;
+  width: 275px;
+}
+
+#details {
+  right: 15px;
+  width: 340px;
+  display: none;
+}
+
+#layers {
+  font-family: inherit;
+  position: absolute;
+  z-index: 800;
+  bottom: 26px;
+  left: 15px;
+  background: white;
+  padding: 9px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px #0002;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 5px;
+  padding: 7px 9px;
+}
+
+#close {
+  float: right;
+  background: #eff2f7;
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf0ed;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.metric strong {
+  text-align: right;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.note {
+  background: #eff3fa;
+  border-left: 3px solid #526fa9;
+  padding: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content {
+  line-height: 1.5;
+}
+
+@media(max-width: 760px) {
+
+  #about {
+    width: 210px;
+    top: 95px;
+    max-height: 37vh;
+  }
+
+  #details {
+    top: auto;
+    bottom: 12px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 45vh;
+  }
+
+  #layers {
+    bottom: 15px;
+  }
+}
+
+/* Text files */
+
+.textfile {
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  width: fit-content;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222;
+  background: #ffffff;
+}
+
+.citations_textfile {
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222;
+  background: #ffffff;
+}
+
+/* Image styling for multiple figures */
+
+.figure-row {
+  display: flex;
+  gap: 1em;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.figure-row figure {
+  width: 25%;
+  margin: 0;
+  text-align: center;
+}
+
+.figure-row img {
+  width: 100%;
+  height: auto;
+}
+
+/* GABBY - TOP NAVIGATION BAR */
+
+#top_bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 20px;
+  background: #14590f;
+  border-bottom: none;
+  position: relative;
+  z-index: 900;
+}
+
+#top_bar header {
+  background: transparent;
+  margin-right: auto;
+  padding: 10px 0;
+  border-bottom: none;
+  text-align: left;
+}
+
+#top_bar header h1 {
+  color: white;
+  font-size: clamp(18px, 2vw, 26px);
+  text-align: left;
+  margin: 0;
+  white-space: nowrap;
+}
+
+#top_bar header p {
+  color: #d5e6d3;
+  margin: 2px 0 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+#top_bar .tablink {
+  float: none;
+  width: auto;
+  background: transparent;
+  border-radius: 0;
+  font-size: 16px;
+  padding: 18px 20px;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+
+#top_bar .tablink:hover {
+  background: rgba(255,255,255,.12);
+}
+
+#top_bar .tablink.active {
+  background: transparent;
+  border-bottom: 3px solid white;
+}
+
+@media(max-width: 900px) {
+
+  #top_bar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+  }
+
+  #top_bar header {
+    flex: 1 0 100%;
+  }
+
+  #top_bar .tablink {
+    padding: 12px 14px;
+  }
+}
+
+/* AL - HOTSPOT LEGEND */
+
+.hotspot-legend {
+  background: white;
+  padding: 12px 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px #0002;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 24px;
+  color: #232c3d;
+  min-width: 220px;
+}
+
+.hotspot-legend i {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  border: 1px solid #999;
+}
+
+.leaflet-bottom.leaflet-right {
+  z-index: 850;
+}
+
+/* AL - ALLOTMENT INFORMATION PANEL */
+
+#sitebody summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+#sitebody details details {
+  margin: 6px 0 6px 8px;
+  padding: 6px 8px;
+  background: #f0f3f1;
+  border-radius: 4px;
+}
+
+#sitebody .note {
+  margin: 8px 0;
+}
+
+#sitebody h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MAIN WEBSITE HEADER -->
+
+<div id="top_bar">
+
+  <header>
+    <h1>GREENSPACES, HEALTH, & ALLOTMENTS</h1>
+    <p>Edinburgh | GIS & Earth Observation | Group 6</p>
+  </header>
+
+  <button class="tablink"
+    onclick="openPage('MapTab', this)"
+    id="defaultOpen">MAP</button>
+
+  <button class="tablink"
+    onclick="openPage('Methods', this)">METHODS</button>
+
+  <button class="tablink"
+    onclick="openPage('Findings', this)">FINDINGS</button>
+
+  <button class="tablink"
+    onclick="openPage('Query', this)">SEARCH</button>
+
+  <button class="tablink"
+    onclick="openPage('Citations', this)">FURTHER READING</button>
+
+</div>
+
+<!-- MAP TAB -->
+
+<div id="MapTab" class="tabcontent">
+
+  <div id="mapwrap">
+
+    <div id="map"></div>
+
+    <aside id="about" class="panel">
+
+      <h2>How to use this map</h2>
+
+      <p class="muted">
+        Click an allotment marker or boundary to explore its
+        details. Zoom in to see the exact boundaries.
+      </p>
+
+    </aside>
+
+    <aside id="details" class="panel">
+
+      <button id="close" type="button">✕</button>
+
+      <h2 id="sitename"></h2>
+
+      <div id="sitebody"></div>
+
+    </aside>
+
+    <div id="layers">
+
+      <strong>Map view</strong><br>
+
+      <label>
+        <input type="radio" name="basemap"
+          value="satellite" checked>
+        Satellite
+      </label>
+
+      <label>
+        <input type="radio" name="basemap"
+          value="street">
+        Street map
+      </label>
+
+      <hr>
+
+      <strong>SIMD deprivation hotspots</strong><br>
+
+      <label>
+        <input type="radio" name="hotspot"
+          value="none" checked>
+        Allotments
+      </label><br>
+
+      <label>
+        <input type="radio" name="hotspot"
+          value="health">
+        Health
+      </label><br>
+
+      <label>
+        <input type="radio" name="hotspot"
+          value="income">
+        Income
+      </label><br>
+
+      <label>
+        <input type="radio" name="hotspot"
+          value="employment">
+        Employment
+      </label>
+
+      <div id="hotspot-status" class="muted"></div>
+
+      <div class="muted" id="zoomhint"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- METHODS TAB -->
+
+<div id="Methods" class="tabcontent">
+
+  <header>
+    <h1>Data Collection</h1>
+  </header>
+
+  <header>
+    <h1>Fieldwork</h1>
+  </header>
+
+  <h2>Example of images collected during fieldwork</h2>
+
+  <div class="figure-row">
+
+    <figure>
+
+      <img src="prestonfield_entrance.jpeg"
+        alt="Entrance pathway to Prestonfield Allotments">
+
+      <figcaption>
+        Prestonfield Allotments entrance
+      </figcaption>
+
+    </figure>
+
+    <figure>
+
+      <img src="Pilrig_Park_Pathway.jpeg"
+        alt="Pathway through gate in Pilrig Park Allotments">
+
+      <figcaption>
+        Pathway through gate in Pilrig Park Allotments
+      </figcaption>
+
+    </figure>
+
+  </div>
+
+  <header>
+    <h1>Analysis</h1>
+  </header>
+
+</div>
+
+<!-- FINDINGS TAB -->
+
+<div id="Findings" class="tabcontent">
+
+  <header>
+    <h1>Statistical Analysis</h1>
+  </header>
+
+  <p>RESULTS OF JENNY'S STATS TESTING</p>
+
+</div>
+
+<!-- SEARCH TAB -->
+
+<div id="Query" class="tabcontent">
+
+  <header>
+    <h1>Search our database</h1>
+  </header>
+
+  <p><input id="dbsearch" type="search" placeholder="Type to filter…" style="padding:8px;width:300px;margin:10px 0"></p>
+  <p class="muted" id="dbstatus">Loading…</p>
+  <details style="margin:10px 20px;padding:10px;border:1px solid #ddd;border-radius:6px">
+    <summary style="cursor:pointer;font-weight:600">Export to PDF or CSV</summary>
+    <p class="muted" style="margin:8px 0">Choose the columns to include. Only rows matching your search are exported.</p>
+    <div id="pdfcols" style="margin:8px 0;font-size:13px;line-height:2"></div>
+    <button type="button" id="pdfall" style="background:#eff2f7">Select all</button>
+    <button type="button" id="pdfnone" style="background:#eff2f7">Clear</button>
+    <button type="button" id="pdfbtn" style="background:#14590f;color:white">Download PDF</button>
+    <button type="button" id="csvbtn" style="background:#14590f;color:white">Download CSV</button>
+    <span class="muted" id="pdfmsg"></span>
+  </details>
+''')
+
+
+# ---------- Oracle query, Adapted from Practical 4 and edited with Claude Sonnet 5.5 ----------
+print('<div style="overflow:auto;margin:0 20px">')
+print('<table id="dbtable" style="border-collapse:collapse;width:100%">')
+
+try:
+    credentials = open("../../credentials.txt").read().strip()
+    conn = oracledb.connect(credentials,config_dir="/etc/")
+    c = conn.cursor()
+    c.execute("SELECT * FROM S3026628.WEBMAP")
+
+    # Heading row: the column names, printed once (outside the loop)
+    print('<tr>')
+    for col in c.description:
+        print('<th style="border:1px solid #ddd;padding:6px 8px;text-align:left;background:#f2f2f2">' + html.escape(str(col[0])) + '</th>')
+    print('</tr>')
+
+    # One <tr> per database row (inside the loop)
+    for row in c:
+        print('<tr class="datarow">')
+        for value in row:
+            print('<td style="border:1px solid #ddd;padding:6px 8px">' + html.escape(str(value)) + '</td>')
+        print('</tr>')
+
+    conn.close()
+except Exception as e:
+    print('<tr><td>Could not load database results: ' + html.escape(str(e)) + '</td></tr>')
+
+print('</table>')
+print('</div>')
+
+
+# ---------- Page: everything after the SEARCH table ----------
+print('''
+
+</div>
+
+<!-- FURTHER READING TAB -->
+
+<div id="Citations" class="tabcontent">
+
+  <header>
+    <h1>Further Reading</h1>
+  </header>
+
+  <pre class="citations_textfile"
+    id="citations">Loading…</pre>
+
+</div>
+
+<script>
+
+const OUTLINE_ZOOM = 14;
+
+const $ = selector => document.querySelector(selector);
+
+// WEBSITE TAB FUNCTIONALITY
+
+// Adapted from W3Schools and edited with Claude Sonnet 5.5
+
+function openPage(pageName, elmnt) {
+
+  var i, tabcontent, tablinks;
+
+  tabcontent = document.getElementsByClassName("tabcontent");
+
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+
+  tablinks = document.getElementsByClassName("tablink");
+
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].classList.remove("active");
+  }
+
+  document.getElementById(pageName).style.display = "block";
+
+  elmnt.classList.add("active");
+}
+
+// Open map tab by default
+
+document.getElementById("defaultOpen").click();
+
+// EMBEDDING TEXT FILES
+
+fetch("citations.txt", { cache: "no-store" })
+  .then(r => r.text())
+  .then(text => {
+    document.getElementById("citations").textContent = text;
+  })
+  .catch(() => {
+    document.getElementById("citations").textContent =
+      "Could not load citations.";
+  });
+
+// Edited with Claude Sonnet 5.5
+// The Python script filters the Oracle table for download
+(function () {
+  const rows = Array.from(document.querySelectorAll("#dbtable tr.datarow"));
+  const status = document.getElementById("dbstatus");
+  function filter(text) {
+    const f = text.toLowerCase();
+    let shown = 0;
+    rows.forEach(tr => {
+      const match = !f || tr.textContent.toLowerCase().includes(f);
+      tr.style.display = match ? "" : "none";
+      if (match) shown++;
+    });
+    if (rows.length) status.textContent = shown + " of " + rows.length + " records";
+  }
+  document.getElementById("dbsearch").addEventListener("input", e => filter(e.target.value));
+  filter("");
+})();
+
+// Export to PDF, users tick the columns they want, then download the rows currently shown
+(function () {
+  const table = document.getElementById("dbtable");
+  const box = document.getElementById("pdfcols");
+  const msg = document.getElementById("pdfmsg");
+  if (!table || !table.rows.length || !box) return;
+
+  // Build one checkbox per column, from the table's heading row
+  const headers = Array.from(table.rows[0].cells).map(th => th.textContent.trim());
+  headers.forEach((name, i) => {
+    const label = document.createElement("label");
+    label.style.cssText = "margin-right:14px;white-space:nowrap;display:inline-block";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = i; cb.checked = true;
+    label.append(cb, " " + name);
+    box.append(label);
+  });
+
+  const boxes = () => Array.from(box.querySelectorAll("input[type=checkbox]"));
+  document.getElementById("pdfall").addEventListener("click", () => boxes().forEach(cb => cb.checked = true));
+  document.getElementById("pdfnone").addEventListener("click", () => boxes().forEach(cb => cb.checked = false));
+
+  document.getElementById("pdfbtn").addEventListener("click", () => {
+    const chosen = boxes().filter(cb => cb.checked).map(cb => Number(cb.value));
+    if (!chosen.length) { msg.textContent = "Tick at least one column to export."; return; }
+
+    // Only the rows that match the current search are exported
+    const rows = Array.from(table.querySelectorAll("tr.datarow"))
+      .filter(tr => tr.style.display !== "none")
+      .map(tr => chosen.map(i => tr.cells[i] ? tr.cells[i].textContent : ""));
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: chosen.length > 5 ? "landscape" : "portrait" });
+    doc.setFontSize(14);
+    doc.text("Edinburgh Allotments & Health - Group 6", 14, 15);
+    doc.setFontSize(9);
+    doc.text("Exported " + new Date().toLocaleString("en-GB") + "  |  " + rows.length + " records", 14, 21);
+    doc.autoTable({
+      head: [chosen.map(i => headers[i])],
+      body: rows,
+      startY: 26,
+      styles: { fontSize: 8 },
+      headStyles: { fillColor: [20, 89, 15] }
+    });
+    doc.save("group6_search_results.pdf");
+    msg.textContent = "Downloaded " + rows.length + " records.";
+  });
+
+  // Edited with Claude Sonnet 5.5 - Export to CSV, uses the same ticked columns and the rows currently shown
+  document.getElementById("csvbtn").addEventListener("click", () => {
+    const chosen = boxes().filter(cb => cb.checked).map(cb => Number(cb.value));
+    if (!chosen.length) { msg.textContent = "Tick at least one column to export."; return; }
+
+    const rows = Array.from(table.querySelectorAll("tr.datarow"))
+      .filter(tr => tr.style.display !== "none")
+      .map(tr => chosen.map(i => tr.cells[i] ? tr.cells[i].textContent : ""));
+
+    // Wrap a value in quotes if it contains a comma, quote or line break
+    const NL = String.fromCharCode(10);
+    const csvCell = v => {
+      const t = String(v);
+      return (t.includes(",") || t.includes('"') || t.includes(NL) || t.includes(String.fromCharCode(13)))
+        ? '"' + t.replace(/"/g, '""') + '"'
+        : t;
+    };
+    const lines = [chosen.map(i => csvCell(headers[i])).join(",")]
+      .concat(rows.map(r => r.map(csvCell).join(",")));
+
+    // The first character (BOM) helps Excel read the file as UTF-8
+    const blob = new Blob([String.fromCharCode(0xFEFF) + lines.join(NL)], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "group6_search_results.csv";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+    msg.textContent = "Downloaded " + rows.length + " records.";
+  });
+})();
+
+// AL JAVASCRIPT
+
+const ESCAPES = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+};
+
+function escapeHTML(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ESCAPES[c]);
+}
+
+function line(label, value) {
+
+  return `<div class="metric">
+    <span>${escapeHTML(label)}</span>
+    <strong>${escapeHTML(value ?? 'Not recorded')}</strong>
+  </div>`;
+
+}
+
+function section(name, html, open = false) {
+
+  return `<details ${open ? 'open' : ''}>
+    <summary>${name}</summary>${html}
+  </details>`;
+
+}
+
+function photoGallery(photos = []) {
+
+  if (!photos.length) {
+    return '<p class="muted">Photos not available.</p>';
+  }
+
+  const links = photos.map(url => {
+
+    const href = encodeURI(url);
+
+    return `<a href="${href}" target="_blank" rel="noopener">
+      <img loading="lazy" src="${href}" alt="Field photograph">
+    </a>`;
+
+  });
+
+  return `<div class="gallery">${links.join('')}</div>`;
+
+}
+
+function pendingList(items) {
+
+  return items.map(([label, status]) =>
+    `<p><b>${label}:</b> ${status}</p>`
+  ).join('');
+
+}
+
+function popupHTML(p, { withHint = false } = {}) {
+
+  return `<b>${escapeHTML(p.NAME)}</b><br>
+    ${escapeHTML(p.NP_Name)}<br>
+    Centre: ${escapeHTML(p.lat)}, ${escapeHTML(p.lon)}
+    ${withHint
+      ? '<br><small>See site details on the right.</small>'
+      : ''}`;
+
+}
+
+// MAP AND BASEMAPS
+
+const map = L.map('map', {
+  zoomControl: false
+}).setView([55.95, -3.21], 12);
+
+L.control.zoom({
+  position: 'bottomright'
+}).addTo(map);
+
+const basemaps = {
+
+  street: L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }
+  ),
+
+  satellite: L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+      attribution: 'Imagery &copy; Esri and imagery providers',
+      maxZoom: 19
+    }
+  )
+
+};
+
+let activeBasemap = basemaps.satellite.addTo(map);
+
+document.querySelectorAll('input[name=basemap]').forEach(input => {
+
+  input.addEventListener('change', e => {
+
+    map.removeLayer(activeBasemap);
+
+    activeBasemap = basemaps[e.target.value]
+      .addTo(map)
+      .bringToBack();
+
+  });
+
+});
+
+// SIMD HOTSPOT ANALYSIS
+
+const hotspotFiles = {
+
+  health: 'GEOJSON/healthranks.geojson',
+
+  income: 'GEOJSON/incomeranks.geojson',
+
+  employment: 'GEOJSON/employmentranks.geojson'
+
+};
+
+function hotspotStyle(feature) {
+
+  const bin = Number(feature.properties.Gi_Bin);
+
+  const colours = {
+    '-3': '#b2182b',
+    '-2': '#d6604d',
+    '-1': '#f4a582',
+    '0': '#ffffff',
+    '1': '#92c5de',
+    '2': '#4393c3',
+    '3': '#2166ac'
+  };
+
+  return {
+    color: '#666666',
+    weight: 0.5,
+    fillColor: colours[bin] || '#ffffff',
+    fillOpacity: 0.7
+  };
+
+}
+
+const hotspotLayers = {};
+
+Object.entries(hotspotFiles).forEach(([name, file]) => {
+
+  fetch(file, { cache: "no-store" })
+
+    .then(r => r.json())
+
+    .then(data => {
+
+      hotspotLayers[name] = L.geoJSON(data, {
+        style: hotspotStyle
+      });
+
+    })
+
+    .catch(err => console.error(
+      `Failed to load ${name}:`, err
+    ));
+
+});
+
+// HOTSPOT LEGEND
+
+const hotspotLegend = L.control({
+  position: 'bottomright'
+});
+
+hotspotLegend.onAdd = function () {
+
+  const div = L.DomUtil.create('div', 'hotspot-legend');
+
+  return div;
+
+};
+
+function updateLegend(type) {
+
+  hotspotLegend.remove();
+
+  if (type === 'none') return;
+
+  hotspotLegend.addTo(map);
+
+  const title = type.charAt(0).toUpperCase() + type.slice(1);
+
+  hotspotLegend.getContainer().innerHTML = `
+
+    <strong>SIMD ${title} Deprivation</strong><br>
+
+    <i style="background:#b2182b"></i>
+    Greater deprivation (99%)<br>
+
+    <i style="background:#d6604d"></i>
+    Greater deprivation (95%)<br>
+
+    <i style="background:#f4a582"></i>
+    Greater deprivation (90%)<br>
+
+    <i style="background:#ffffff"></i>
+    Not significant<br>
+
+    <i style="background:#92c5de"></i>
+    Lower deprivation (90%)<br>
+
+    <i style="background:#4393c3"></i>
+    Lower deprivation (95%)<br>
+
+    <i style="background:#2166ac"></i>
+    Lower deprivation (99%)<br>
+
+    <small>Confidence levels – Getis-Ord Gi*</small>
+
+  `;
+
+}
+
+let activeHotspot = null;
+
+document.querySelectorAll('input[name="hotspot"]').forEach(button => {
+
+  button.addEventListener('change', () => {
+
+    if (activeHotspot) map.removeLayer(activeHotspot);
+
+    activeHotspot = hotspotLayers[button.value] || null;
+
+    if (activeHotspot) {
+
+      activeHotspot.addTo(map);
+
+      activeBasemap.bringToBack();
+
+    }
+
+    updateLegend(button.value);
+
+  });
+
+});
+
+// ALLOTMENT BOUNDARY POLYGONS
+
+const BASE_STYLE = {
+  color: '#ffcf65',
+  weight: 3,
+  fillColor: '#f7a930',
+  fillOpacity: 0.3
+};
+
+const HOVER_STYLE = {
+  weight: 5,
+  fillOpacity: 0.52
+};
+
+const MARKER_STYLE = {
+  radius: 11,
+  color: '#fff',
+  weight: 3,
+  fillColor: '#ec7e35',
+  fillOpacity: 0.98
+};
+
+const markers = L.layerGroup();
+
+fetch('GEOJSON/allotments.geojson', { cache: "no-store" })
+
+.then(r => r.json())
+
+.then(allotments => {
+
+const layer = L.geoJSON(allotments, {
+
+  style: BASE_STYLE,
+
+  onEachFeature: (feature, l) => {
+
+    const p = feature.properties || {};
+
+    const center = l.getBounds().getCenter();
+
+    p.lat = center.lat.toFixed(6);
+
+    p.lon = center.lng.toFixed(6);
+
+    // Polygon popup and hover events
+
+    l.bindPopup(popupHTML(p, { withHint: true }));
+
+    l.on({
+
+      click: () => showSite(p),
+
+      mouseover: () => l.setStyle(HOVER_STYLE),
+
+      mouseout: () => layer.resetStyle(l)
+
+    });
+
+    // Point markers for zoomed-out view
+
+    L.circleMarker(center, MARKER_STYLE)
+
+      .bindTooltip(p.NAME || 'Allotment', {
+        direction: 'top',
+        offset: [0, -10]
+      })
+
+      .bindPopup(popupHTML(p))
+
+      .on('click', () => showSite(p))
+
+      .addTo(markers);
+
+  }
+
+});
+
+// ALLOTMENT INFORMATION PANEL
+
+function showSite(p) {
+
+  $('#details').style.display = 'block';
+
+  $('#sitename').textContent = p.NAME;
+
+  const sections = [
+
+    section('Allotment information',
+
+      line('Neighbourhood', p.NP_Name) +
+
+      line('Site centre', `${p.lat}, ${p.lon}`) +
+
+      line('Area', `${Number(p.Area_ha).toFixed(2)} ha`) +
+
+      (String(p.Comments ?? '').trim()
+        ? line('Site notes', p.Comments)
+        : ''),
+
+      true
+
+    ),
+
+    // FIELDWORK PHOTOGRAPHS
+
+    section(
+
+      `Fieldwork photographs (${p.photos?.length || 0})`,
+
+      photoGallery(p.photos)
+
+    ),
+
+    // SIMD DATA
+
+    section('Sampled SIMD data zone',
+
+      line('Data zone', p.datazone) +
+
+      line('Data-zone name', p.datazone_name) +
+
+      line('Overall SIMD rank',
+        p.simd_rank?.toLocaleString('en-GB')) +
+
+      line('SIMD decile', `${p.simd_decile} / 10`) +
+
+      section('Health deprivation',
+
+        line('Health rank',
+          p.health_rank?.toLocaleString('en-GB')) +
+
+        line('Prescribed medication', `${p.prescriptions}%`) +
+
+        line('Emergency admissions ratio',
+          p.emergency_admissions),
+
+        true
+
+      ) +
+
+      section('Income deprivation',
+
+        line('Income rank',
+          p.income_rank?.toLocaleString('en-GB')) +
+
+        line('Income deprivation rate', p.income_rate)
+
+      ) +
+
+      section('Employment deprivation',
+
+        line('Employment rank',
+          p.employment_rank?.toLocaleString('en-GB')) +
+
+        line('Employment deprivation rate', p.employment_rate)
+
+      ) +
+
+      '<p class="note">SIMD ranks range from 1 (most deprived) to 6,976 (least deprived) across Scotland. Values relate to the sampled data zone rather than the allotment itself.</p>',
+
+      true
+
+    ),
+
+    // EARTH OBSERVATION FINDINGS
+
+    section('Earth observation findings',
+
+      '<p class="note">Topographic statistics calculated within 300 m allotment buffers using a 50 m elevation raster.</p>' +
+
+      section('Topographic characteristics',
+
+        line('Mean elevation',
+          `${p.elevation_mean?.toFixed(2)} m`) +
+
+        line('Mean slope',
+          `${p.slope_mean?.toFixed(2)}°`) +
+
+        line('Maximum slope',
+          `${p.slope_max?.toFixed(2)}°`) +
+
+        line('Mean aspect',
+          `${p.aspect_mean?.toFixed(1)}°`) +
+
+        line('Mean-facing direction', ({
+
+          N: 'North (N)',
+
+          NE: 'North-east (NE)',
+
+          E: 'East (E)',
+
+          SE: 'South-east (SE)',
+
+          S: 'South (S)',
+
+          SW: 'South-west (SW)',
+
+          W: 'West (W)',
+
+          NW: 'North-west (NW)'
+
+        })[p.aspect_direction] || 'Not recorded') +
+
+        line('Circular standard deviation',
+          `${p.aspect_circular_sd?.toFixed(1)}°`) +
+
+        '<p class="note">Aspect indicates the direction of the terrain slope. Higher aspect dispersion indicates greater variation in slope orientation.</p>',
+
+        true
+
+      ) +
+
+      // NDVI RESULTS
+
+      section('Vegetation characteristics (NDVI)',
+
+        line('Peak mean NDVI',
+          p.ndvi_peak_mean?.toFixed(3)) +
+
+        '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
+
+          `<div style="background:#287448;width:${Math.max(0, p.ndvi_peak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
+
+        '</div>' +
+
+        line('Off-peak mean NDVI',
+          p.ndvi_offpeak_mean?.toFixed(3)) +
+
+        '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
+
+          `<div style="background:#a5bd91;width:${Math.max(0, p.ndvi_offpeak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
+
+        '</div>' +
+
+        line('Seasonal NDVI amplitude',
+          p.ndvi_amplitude?.toFixed(3)) +
+
+        line('Peak standard deviation',
+          p.ndvi_peak_std?.toFixed(3)) +
+
+        line('Off-peak standard deviation',
+          p.ndvi_offpeak_std?.toFixed(3)) +
+
+        '<p class="note">NDVI statistics calculated within 300 m allotment buffers using 10 m raster cells. Seasonal amplitude represents peak mean NDVI minus off-peak mean NDVI.</p>'
+
+      )
+
+    ),
+
+  ];
+
+  $('#sitebody').innerHTML = sections.join('');
+
+}
+
+// ZOOM-DEPENDENT ALLOTMENT DISPLAY
+
+function updateSiteDisplay() {
+
+  const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
+
+  const show = zoomedOut ? markers : layer;
+
+  const hide = zoomedOut ? layer : markers;
+
+  if (map.hasLayer(hide)) map.removeLayer(hide);
+
+  if (!map.hasLayer(show)) show.addTo(map);
+
+  $('#zoomhint').textContent = zoomedOut
+    ? 'Zoom in to see allotment boundaries'
+    : 'Showing allotment boundaries';
+
+}
+
+map.on('zoomend', updateSiteDisplay);
+
+updateSiteDisplay();
+
+// CLOSE ALLOTMENT INFORMATION PANEL
+
+$('#close').addEventListener('click', () => {
+
+  $('#details').style.display = 'none';
+
+});
+
+// INITIAL MAP VIEW
+
+map.fitBounds(layer.getBounds().pad(0.12));
+
+}).catch(e => console.error(e));
+
+</script>
+
+</body>
+</html>
+''')
