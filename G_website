@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import oracledb
 import html
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
 
 print("Content-Type: text/html\n")
 
@@ -11,7 +13,8 @@ print('''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<base href="/~s2917942/Website_Files/">
+<!-- THIS IS WHERE YOU POINT THE WEBSITE TO --> 
+<base href="/~s3027948/">
 
 <title>Edinburgh Allotments & Health | Group 6</title>
 
@@ -20,7 +23,6 @@ print('''<!DOCTYPE html>
 
 <script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
-
 
 <!-- Font import -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -420,6 +422,23 @@ button {
   z-index: 850;
 }
 
+/* Shift legend and zoom buttons left while the site panel is open */
+#mapwrap.details-open .leaflet-bottom.leaflet-right {
+  margin-right: 365px;
+}
+
+@media(max-width: 760px) {
+
+  /* On phones the panel is full-width at the bottom, so let it cover the legend */
+  #mapwrap.details-open .leaflet-bottom.leaflet-right {
+    margin-right: 0;
+  }
+
+  #details {
+    z-index: 900;
+  }
+}
+
 /* AL - ALLOTMENT INFORMATION PANEL */
 
 #sitebody summary {
@@ -522,14 +541,16 @@ button {
       </label>
 
       <hr>
-
-      <strong>SIMD deprivation hotspots</strong><br>
+        <strong> Allotments</strong><br>
 
       <label>
-        <input type="radio" name="hotspot"
-          value="none" checked>
-        Allotments
-      </label><br>
+        <input type="checkbox" id="allotmentsToggle" checked>
+        <strong>Allotments</strong>
+      </label>
+
+      <hr>
+
+      <strong>SIMD deprivation hotspots</strong><br>
 
       <label>
         <input type="radio" name="hotspot"
@@ -750,7 +771,7 @@ fetch("citations.txt", { cache: "no-store" })
   filter("");
 })();
 
-// Export to PDF, users tick the columns they want, then download the rows currently shown
+// Export to PDF or CSV, users tick the columns they want, then download the rows currently shown
 (function () {
   const table = document.getElementById("dbtable");
   const box = document.getElementById("pdfcols");
@@ -772,14 +793,21 @@ fetch("citations.txt", { cache: "no-store" })
   document.getElementById("pdfall").addEventListener("click", () => boxes().forEach(cb => cb.checked = true));
   document.getElementById("pdfnone").addEventListener("click", () => boxes().forEach(cb => cb.checked = false));
 
-  document.getElementById("pdfbtn").addEventListener("click", () => {
+  // Shared helper: the chosen column numbers and the rows currently shown
+  function getSelection() {
     const chosen = boxes().filter(cb => cb.checked).map(cb => Number(cb.value));
-    if (!chosen.length) { msg.textContent = "Tick at least one column to export."; return; }
-
-    // Only the rows that match the current search are exported
+    if (!chosen.length) { msg.textContent = "Tick at least one column to export."; return null; }
     const rows = Array.from(table.querySelectorAll("tr.datarow"))
       .filter(tr => tr.style.display !== "none")
       .map(tr => chosen.map(i => tr.cells[i] ? tr.cells[i].textContent : ""));
+    return { chosen, rows };
+  }
+
+  // CSV button
+  document.getElementById("csvbtn").addEventListener("click", () => {
+    const sel = getSelection();
+    if (!sel) return;
+    const { chosen, rows } = sel;
 
     // Wrap a value in quotes if it contains a comma, quote or line break
     const NL = String.fromCharCode(10);
@@ -801,7 +829,36 @@ fetch("citations.txt", { cache: "no-store" })
     a.click();
     a.remove();
     URL.revokeObjectURL(a.href);
-    msg.textContent = "Downloaded " + rows.length + " records.";
+    msg.textContent = "Downloaded " + rows.length + " records (CSV).";
+  });
+
+  // PDF button
+  document.getElementById("pdfbtn").addEventListener("click", () => {
+    const sel = getSelection();
+    if (!sel) return;
+    const { chosen, rows } = sel;
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      msg.textContent = "PDF library did not load. Check your internet connection.";
+      return;
+    }
+
+    const doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
+    doc.setFontSize(14);
+    doc.text("Edinburgh Allotments & Health - Group 6", 40, 30);
+
+    doc.autoTable({
+      head: [chosen.map(i => headers[i])],
+      body: rows,
+      startY: 45,
+      styles: { fontSize: 7, cellPadding: 3 },
+      headStyles: { fillColor: [20, 89, 15] },
+      horizontalPageBreak: true,
+      horizontalPageBreakRepeat: 0
+    });
+
+    doc.save("group6_search_results.pdf");
+    msg.textContent = "Downloaded " + rows.length + " records (PDF).";
   });
 })();
 
@@ -885,6 +942,10 @@ L.control.zoom({
   position: 'bottomright'
 }).addTo(map);
 
+// adding pane for maps, so the hotspots are below allotments 
+map.createPane('hotspots');
+map.getPane('hotspots').style.zIndex = 350;
+
 const basemaps = {
 
   street: L.tileLayer(
@@ -967,9 +1028,9 @@ Object.entries(hotspotFiles).forEach(([name, file]) => {
     .then(data => {
 
       hotspotLayers[name] = L.geoJSON(data, {
-        style: hotspotStyle
+        style: hotspotStyle,
+        pane: 'hotspots'
       });
-
     })
 
     .catch(err => console.error(
@@ -1079,6 +1140,9 @@ const MARKER_STYLE = {
   fillOpacity: 0.98
 };
 
+// adding features to make allotments a checkbox layer //
+let allotmentsVisible = true;
+
 const markers = L.layerGroup();
 
 fetch('GEOJSON/allotments.geojson', { cache: "no-store" })
@@ -1139,7 +1203,7 @@ const layer = L.geoJSON(allotments, {
 function showSite(p) {
 
   $('#details').style.display = 'block';
-
+  $('#mapwrap').classList.add('details-open');
   $('#sitename').textContent = p.NAME;
 
   const sections = [
@@ -1313,7 +1377,7 @@ function showSite(p) {
 
 }
 
-// ZOOM-DEPENDENT ALLOTMENT DISPLAY
+// ZOOM-DEPENDENT ALLOTMENT DISPLAY // 
 
 function updateSiteDisplay() {
 
@@ -1325,6 +1389,13 @@ function updateSiteDisplay() {
 
   if (map.hasLayer(hide)) map.removeLayer(hide);
 
+  // Allotments switched off: remove whichever one is showing
+  if (!allotmentsVisible) {
+    if (map.hasLayer(show)) map.removeLayer(show);
+    $('#zoomhint').textContent = '';
+    return;
+  }
+
   if (!map.hasLayer(show)) show.addTo(map);
 
   $('#zoomhint').textContent = zoomedOut
@@ -1335,7 +1406,13 @@ function updateSiteDisplay() {
 
 map.on('zoomend', updateSiteDisplay);
 
-updateSiteDisplay();
+document.getElementById('allotmentsToggle').addEventListener('change', e => {
+
+  allotmentsVisible = e.target.checked;
+
+  updateSiteDisplay();
+
+});
 
 // CLOSE ALLOTMENT INFORMATION PANEL
 
@@ -1343,8 +1420,9 @@ $('#close').addEventListener('click', () => {
 
   $('#details').style.display = 'none';
 
-});
+  $('#mapwrap').classList.remove('details-open');
 
+});
 // INITIAL MAP VIEW
 
 map.fitBounds(layer.getBounds().pad(0.12));
