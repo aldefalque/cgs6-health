@@ -522,14 +522,12 @@ button {
 <div id="modal" class="modal-overlay">
   <div class="modal-box">
     <button id="closeBtn" class="modal-close">×</button>
-    <h3>Applying GIS to Understand Allotments and Health in Edinburgh</h3>
-    <p> This project is part of our MSc in Geographic Information Science & Earth Observation. Some of us are born and raised in Scotland, 
-    and others have just moved here. As we went around the city, we all noticed allotments and how they are used, even in the typical Edinburgh weather. 
-    We wanted to understand if there was a spatial relationship between allotments and health deprivation in Edinburgh, using the 
-    City of Edinburgh Council's Open Space Audit (2021) and the Scottish Index of Multiple Deprivation (SIMD) data. 
-    While the results did not come out as planned, our conversations with community members helped us understand that: 
+    <h3>Applying Geographical Information Systems (GIS) in understanding Allotments and its relationship with Health in the City of Edinburgh</h>
+    <p> This project is part of our MSc in Geographic Information Science & Earth Observation. Some of us are born and raised in Scotland, while>
+    We wanted to explore researching the opportunity for a spatial relationship between allotments and health deprivation in Edinburgh, using th>
+    City of Edinburgh Council's Open Space Audit (2021) and the Scottish Index of Multiple Deprivation (SIMD) data. While the results were unexp>
     </p>
-    <h3><i>Allotments are important, even if the GIS data does not show it.</i></h3>
+    <h3><i>Allotments are crucial for a public's health, even if the GIS data does not represent that.</i></h3>
   </div>
 </div>
 
