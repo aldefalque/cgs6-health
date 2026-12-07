@@ -29,6 +29,8 @@ print('''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
+<!-- for exporting the map to pdf -->
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <style>
 
 /* WEBSITE STYLING */
@@ -316,12 +318,12 @@ button {
 .figure-row {
   display: flex;
   gap: 1em;
-  justify-content: center;
-  align-items: flex-start;
+  margin:auto;
+  width: 90%;
 }
 
 .figure-row figure {
-  width: 25%;
+  width: 60%;
   margin: 0;
   text-align: center;
 }
@@ -331,7 +333,7 @@ button {
   height: auto;
 }
 
-/* GABBY - TOP NAVIGATION BAR */
+/*  TOP NAVIGATION BAR */
 
 #top_bar {
   display: flex;
@@ -524,7 +526,7 @@ button {
     <button id="closeBtn" class="modal-close">×</button>
     <h3>Applying Geographical Information Systems (GIS) in understanding Allotments and its relationship with Health in the City of Edinburgh</h>
     <p> This project is part of our MSc in Geographic Information Science & Earth Observation. Some of us are born and raised in Scotland, while>
-    We wanted to explore researching the opportunity for a spatial relationship between allotments and health deprivation in Edinburgh, using th>
+    We wanted to explore researching the opportunity for a spatial relationship between allotments and health deprivation in Edinburgh, using
     City of Edinburgh Council's Open Space Audit (2021) and the Scottish Index of Multiple Deprivation (SIMD) data. While the results were unexp>
     </p>
     <h3><i>Allotments are crucial for a public's health, even if the GIS data does not represent that.</i></h3>
@@ -542,9 +544,6 @@ button {
   <button class="tablink"
     onclick="openPage('MapTab', this)"
     id="defaultOpen">MAP</button>
-
-  <button class="tablink"
-    onclick="openPage('Methods', this)">METHODS</button>
 
   <button class="tablink"
     onclick="openPage('Findings', this)">FINDINGS</button>
@@ -668,62 +667,65 @@ button {
 
 </div>
 
-<!-- METHODS TAB -->
-
-<div id="Methods" class="tabcontent">
-
-  <header>
-    <h1>Data Collection</h1>
-  </header>
-
-  <header>
-    <h1>Fieldwork</h1>
-  </header>
-
-  <h2>Example of images collected during fieldwork</h2>
-
-  <div class="figure-row">
-
-    <figure>
-
-      <img src="prestonfield_entrance.jpeg"
-        alt="Entrance pathway to Prestonfield Allotments">
-
-      <figcaption>
-        Prestonfield Allotments entrance
-      </figcaption>
-
-    </figure>
-
-    <figure>
-
-      <img src="Pilrig_Park_Pathway.jpeg"
-        alt="Pathway through gate in Pilrig Park Allotments">
-
-      <figcaption>
-        Pathway through gate in Pilrig Park Allotments
-      </figcaption>
-
-    </figure>
-
-  </div>
-
-  <header>
-    <h1>Analysis</h1>
-  </header>
-
 </div>
 
 <!-- FINDINGS TAB -->
 
 <div id="Findings" class="tabcontent">
+    <header><h1>HOW WE DID THIS</h1></header>
 
-  <header>
-    <h1>Statistical Analysis</h1>
-  </header>
+    <br>
+    <header><h1>KEY TAKEAWAYS</h1></header>
 
-  <p>RESULTS OF JENNY'S STATS TESTING</p>
+    <header><h1>MATCHED BOXPLOT ANALYSIS</h1></header>
+    <br>
+    <div class="figure-row">
+    <figure>
+    <img src="stats_photos/mental_health_matched.png" alt="Mental Health & Allotment Boxplot Matched Analysis">
+    <figcaption>Fig.1 - Percentage of Prescribed Depression & Anxiety Medication by Allotment Prescence (Matched Sites).</figcaption>
+    </figure>
+    <figure>
+    <img src="stats_photos/Emergencies_matched.png" alt="Emergencies & Allotment Boxplot Matched Analysis">
+    <figcaption>Fig.2 - Emergency Stays in Hospital by Allotment Presence (Matched Sites).</figcaption>
+    </figure>
+    </div class="figure-row">
 
+    <br>
+    <header><h1> VIOLIN PLOTS </h1></header>
+    <br> 
+    <div class="figure-row">
+    <figure align="center">
+    <img src="stats_photos/Emp_allot_violin.jpeg" alt="Employee Allotment Violin Analysis">
+    <figcaption>Fig.3 - Employment & Allotment Violin Analysis.</figcaption>
+    </figure>
+    <figure>
+    <img src="stats_photos/Inc_allot_violin.jpeg" alt="Income Allotment Violin Analysis">
+    <figcaption>Fig.4 - Income & Allotment Violin Analysis.</figcaption>
+    </figure>
+    </div class="figure-row">
+    <br>
+    <header><h1> SPEARMAN'S RANK CORRELATIONS </h1></header>
+    <br> 
+    <div class="figure-row">
+    <figure>
+    <img src="stats_photos/Emergency_emp.jpeg" alt="Emergency & Employment Rank Correlation">
+    <figcaption>Fig.5 - Emergency Stays in Hospital & Employment Rank Spearman's Rank Correlation.</figcaption>
+    </figure>
+    <br> 
+    <figure>
+    <img src="stats_photos/Emergency_emp3.jpeg" alt="Emergency & Income Rank Correlation">
+    <figcaption>Fig.6 - Emergency Stays in Hospital & Income Rank Spearman's Rank Correlation.</figcaption>
+    </figure>
+    </div class="figure-row">
+    <br>
+    <div class="figure-row">
+    <figure>
+    <img src="stats_photos/Health_emp.jpeg" alt="Health & Employment Correlation">
+    <figcaption>Fig.7 - Depression & Anxiety Medication (%) & Employment Spearman's Rank Correlation.</figcaption>
+    </figure>
+ <!--- add one for health & income correlation -->
+    </div class="figure-row">
+    
 </div>
 
 <!-- SEARCH TAB -->
@@ -1072,7 +1074,8 @@ const basemaps = {
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
       attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19
+      maxZoom: 19, 
+      crossOrigin: true // allowing export   
     }
   ),
 
@@ -1080,7 +1083,8 @@ const basemaps = {
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     {
       attribution: 'Imagery &copy; Esri and imagery providers',
-      maxZoom: 19
+      maxZoom: 19, 
+      crossOrigin: true // allowing export   
     }
   )
 
@@ -1882,6 +1886,115 @@ function downloadSiteReport(p) {
 document.getElementById('reportbtn').addEventListener('click', () => {
   downloadSiteReport(currentSite);
 });
+
+
+// Exporting the map as png or pdf (Claude Sonnet 5.5)
+
+async function exportMap(type) {
+
+  const wrap = document.getElementById('mapwrap');
+  const detailsOpen = wrap.classList.contains('details-open');
+  const title = makeExportTitle();
+  const key = makeAllotmentKey();
+
+  // Add the extras and move the legends into the corner
+  wrap.classList.remove('details-open');
+  wrap.append(title);
+  key.addTo(map);
+  const scale = L.control.scale({ position: 'bottomright', imperial: false }).addTo(map);
+
+  try {
+
+    const w = wrap.offsetWidth;
+    const h = wrap.offsetHeight;
+
+    const url = await htmlToImage.toPng(wrap, {
+      pixelRatio: 2,
+      skipFonts: true,
+      backgroundColor: '#ffffff',
+      filter: node =>
+        !['about', 'details', 'layers'].includes(node.id) &&
+        !node.classList?.contains('leaflet-control-zoom')
+    });
+
+    if (type === 'png') {
+
+      const blob = await (await fetch(url)).blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'group6_map.png';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+
+    } else {
+
+      const doc = new window.jspdf.jsPDF({
+        orientation: w > h ? 'landscape' : 'portrait',
+        unit: 'px',
+        format: [w, h],
+        hotfixes: ['px_scaling']
+      });
+      doc.addImage(url, 'PNG', 0, 0, w, h, undefined, 'FAST');
+      doc.save('group6_map.pdf');
+
+    }
+
+  } catch (err) {
+
+    console.error('Map export failed:', err);
+    alert('Sorry, the map could not be exported.');
+
+  } finally {
+
+    // Put the screen back to normal
+    title.remove();
+    key.remove();
+    scale.remove();
+    if (detailsOpen) wrap.classList.add('details-open');
+
+  }
+
+}
+
+// EXPORT BUTTON IN THE ZOOM CONTROL
+const zoomBar = document.querySelector('.leaflet-control-zoom');
+L.DomEvent.disableClickPropagation(zoomBar);
+
+const exportBtn = L.DomUtil.create('a', '', zoomBar);
+exportBtn.href = '#';
+exportBtn.title = 'Export map';
+exportBtn.setAttribute('role', 'button');
+exportBtn.setAttribute('aria-label', 'Export map');
+exportBtn.style.cssText = 'border-bottom:none;border-radius:0 0 2px 2px';
+exportBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
+  'stroke="currentColor" stroke-width="2.5" style="vertical-align:middle">' +
+  '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>';
+
+// Small PNG / PDF menu beside the button
+const exportMenu = L.DomUtil.create('div', '', zoomBar);
+exportMenu.style.cssText = 'display:none;position:absolute;right:40px;bottom:0;' +
+  'background:white;padding:4px;border-radius:5px;box-shadow:0 2px 10px #0003;white-space:nowrap';
+
+['png', 'pdf'].forEach(type => {
+  const choice = L.DomUtil.create('button', '', exportMenu);
+  choice.type = 'button';
+  choice.textContent = type.toUpperCase();
+  choice.style.cssText = 'background:#eff2f7;margin:2px';
+  choice.addEventListener('click', () => {
+    exportMenu.style.display = 'none';
+    exportMap(type);
+  });
+});
+
+L.DomEvent.on(exportBtn, 'click', e => {
+  L.DomEvent.preventDefault(e);
+  exportMenu.style.display = exportMenu.style.display === 'none' ? 'block' : 'none';
+});
+
+// Close the menu when the map is clicked
+map.on('click', () => exportMenu.style.display = 'none');
 
 </script>
 
