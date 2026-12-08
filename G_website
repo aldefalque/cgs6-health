@@ -1383,6 +1383,11 @@ document.querySelectorAll('input[name="hotspot"]').forEach(button => {
 
 });
 
+// Start with the SIMD controls matching the map. Browsers can remember ticks
+// and radio choices after a reload without switching the layers on.
+document.getElementById('simdToggle').checked = false;
+document.querySelector('input[name="hotspot"][value="none"]').checked = true;
+
 // ALLOTMENT BOUNDARY POLYGONS
 
 const BASE_STYLE = {
