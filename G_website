@@ -35,13 +35,6 @@ print('''<!DOCTYPE html>
 
 /* WEBSITE STYLING */
 
-.roboto {
-  font-family: "Roboto", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "wdth" 100;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -56,7 +49,6 @@ body {
   flex-direction: column;
   margin: 0;
   font-size: 15px;
-  font-family: Roboto, Helvetica, Arial, sans-serif;
   color: #232c3d;
   background: white;
 }
@@ -72,8 +64,7 @@ header {
 }
 
 header h1 {
-  font-family: inherit;
-  font-size: clamp(25px, 3vw, 37px);
+  font-size: 25px;
   position: relative;
   text-align: center;
   letter-spacing: -.6px;
@@ -81,7 +72,6 @@ header h1 {
 }
 
 p {
-  font-family: inherit;
   font-size: 14px;
   margin: 0 20px;
   color: #637188;
@@ -94,7 +84,6 @@ h1 {
 }
 
 h2 {
-  font-family: inherit;
   font-size: 18px;
   margin: 0 20px;
 }
@@ -120,8 +109,7 @@ h3 {
   outline: none;
   cursor: pointer;
   padding: 14px 16px;
-  font-size: 25px;
-  font-family: inherit;
+  font-size: 30px;
   font-weight: 600;
   width: 20%;
 }
@@ -195,7 +183,6 @@ h3 {
 }
 
 #layers {
-  font-family: inherit;
   position: absolute;
   z-index: 800;
   bottom: 26px;
@@ -282,22 +269,7 @@ button {
   }
 }
 
-/* Text files */
-
-.textfile {
-  margin: 0;
-  padding: 1rem;
-  overflow: auto;
-  box-sizing: border-box;
-  white-space: pre-wrap;
-  width: fit-content;
-  font-family: inherit;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #222;
-  background: #ffffff;
-}
-
+/* Styling for citations textfile */
 .citations_textfile {
   margin: 0;
   padding: 1rem;
@@ -306,7 +278,6 @@ button {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-width: 100%;
-  font-family: inherit;
   font-size: 1rem;
   line-height: 1.6;
   color: #222;
@@ -374,8 +345,8 @@ button {
   width: auto;
   background: transparent;
   border-radius: 0;
-  font-size: 16px;
-  padding: 18px 20px;
+  font-size: 20px;
+  padding: 20px 20px;
   white-space: nowrap;
   border-bottom: 3px solid transparent;
 }
@@ -412,7 +383,6 @@ button {
   padding: 12px 15px;
   border-radius: 6px;
   box-shadow: 0 2px 10px #0002;
-  font-family: Roboto, Arial, sans-serif;
   font-size: 12px;
   line-height: 24px;
   color: #232c3d;
@@ -506,11 +476,59 @@ button {
 .modal-box h3,
 .modal-box p {
   margin: 0 0 10px;
-  font-family: inherit;
   font-size: 15px;
-  font-family: Roboto, Helvetica, Arial, sans-serif;
   color: #232c3d;
 }
+
+/* making an accordion for the stats testing results */
+/* Style the buttons that are used to open and close the accordion panel */
+.accordion {
+  background-color: #14590f;
+  color: white;
+  border-radius: 0;
+  cursor: pointer;
+  padding: 18px;
+  font-weight: 600;
+  width: 100%;
+  text-align: left;
+  font-size: 20px;
+  border: none;
+  outline: none;
+  transition: 0.4s;
+}
+
+/* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+.active, .accordion:hover {
+  background-color: #14590fbc;
+  color: white;
+}
+
+/* Style the accordion panel. Note: hidden by default */
+.accordion-panel {
+  padding: 0 18px;
+  background-color: white;
+  display: none;
+  overflow: hidden;
+}
+
+.accordion:after {
+  content: "+";
+  color: inherit;
+  font-weight: bold;
+  float: right;
+  margin-left: 5px;
+}
+
+.accordion.active:after {
+  content: "−";
+}
+
+/* setting font family for the entire website */
+*,
+.leaflet-container {
+  font-family: "Roboto", Helvetica, Arial, sans-serif;
+}
+
 </style>
 </head>
 
@@ -562,36 +580,34 @@ button {
 <!-- MAP TAB -->
 
 <div id="MapTab" class="tabcontent">
-
   <div id="mapwrap">
-
     <div id="map"></div>
+<aside id="about" class="panel">
 
-    <aside id="about" class="panel">
+  <h2>How to use this map</h2>
 
-      <h2>How to use this map</h2>
+  <p class="muted">
+    Click an orange allotment marker or boundary to explore its
+    details. Zoom in to see the exact boundaries.
+  </p>
 
-      <p class="muted">
-        Click an allotment marker or boundary to explore its
-        details. Zoom in to see the exact boundaries.
-      </p>
+</aside>
 
-    </aside>
+<aside id="details" class="panel">
 
-    <aside id="details" class="panel">
+    <button id="close" type="button">✕</button>
 
-      <button id="close" type="button">✕</button>
+    <h2 id="sitename"></h2>
 
-      <h2 id="sitename"></h2>
+    <div id="sitebody"></div>
 
-      <div id="sitebody"></div>
-
-        <button type="button" id="reportbtn"
+    <button type="button" id="reportbtn"
             style="background:#14590f;color:white;margin:8px 20px">
             Download site report (PDF)
-        </button>
+    </button>
 
-    </aside>
+</aside>
+
 
     <div id="layers">
 
@@ -630,29 +646,33 @@ button {
         <input type="checkbox" id="simdToggle">
         SIMD data zones
       </label>      
-
+ 
       <hr>
 
-      <strong>SIMD Deprivation Hotspots</strong><br>
+      <strong>SIMD</strong><br>
 
       <label>
         <input type="radio" name="hotspot"
           value="health">
-        Health
+        Health Hotspots
       </label><br>
 
       <label>
         <input type="radio" name="hotspot"
           value="income">
-        Income
+        Income Hotspots
       </label><br>
 
       <label>
         <input type="radio" name="hotspot"
           value="employment">
-        Employment
+        Employment Hotspots
       </label><br>
-      
+
+      <label> 
+        <input type="radio" name="SimdToggle">
+        Health Quintiles
+    </label><br>
       <label>
         <input type="radio" name="hotspot" value="none" checked>
         None
@@ -668,18 +688,17 @@ button {
 
 </div>
 
-</div>
-
 <!-- FINDINGS TAB -->
 
 <div id="Findings" class="tabcontent">
-    <header><h1>HOW WE DID THIS</h1></header>
-
+    <header><h1>Workflow</h1></header>
     <br>
-    <header><h1>KEY TAKEAWAYS</h1></header>
-
-    <header><h1>MATCHED BOXPLOT ANALYSIS</h1></header>
+    <header><h1>Key Takeaways</h1></header>
+    <br> 
+    <header><h1>Statistical Testing</h1></header>
     <br>
+    <button class="accordion">MATCHED BOXPLOT ANALYSIS</button>
+    <div class="accordion-panel">
     <div class="figure-row">
     <figure>
     <img src="stats_photos/mental_health_matched.png" alt="Mental Health & Allotment Boxplot Matched Analysis">
@@ -689,13 +708,13 @@ button {
     <img src="stats_photos/Emergencies_matched.png" alt="Emergencies & Allotment Boxplot Matched Analysis">
     <figcaption>Fig.2 - Emergency Stays in Hospital by Allotment Presence (Matched Sites).</figcaption>
     </figure>
-    </div class="figure-row">
+    </div>
+    </div>
 
-    <br>
-    <header><h1> VIOLIN PLOTS </h1></header>
-    <br> 
+    <button class="accordion">VIOLIN PLOTS</button>
+    <div class="accordion-panel">
     <div class="figure-row">
-    <figure align="center">
+    <figure>
     <img src="stats_photos/Emp_allot_violin.jpeg" alt="Employee Allotment Violin Analysis">
     <figcaption>Fig.3 - Employment & Allotment Violin Analysis.</figcaption>
     </figure>
@@ -703,10 +722,11 @@ button {
     <img src="stats_photos/Inc_allot_violin.jpeg" alt="Income Allotment Violin Analysis">
     <figcaption>Fig.4 - Income & Allotment Violin Analysis.</figcaption>
     </figure>
-    </div class="figure-row">
-    <br>
-    <header><h1> SPEARMAN'S RANK CORRELATIONS </h1></header>
-    <br> 
+    </div>
+    </div>
+
+    <button class="accordion">SPEARMAN'S RANK CORRELATIONS</button>
+    <div class="accordion-panel">
     <div class="figure-row">
     <figure>
     <img src="stats_photos/Emergency_emp.jpeg" alt="Emergency & Employment Rank Correlation">
@@ -717,7 +737,7 @@ button {
     <img src="stats_photos/Emergency_emp3.jpeg" alt="Emergency & Income Rank Correlation">
     <figcaption>Fig.6 - Emergency Stays in Hospital & Income Rank Spearman's Rank Correlation.</figcaption>
     </figure>
-    </div class="figure-row">
+    </div>
     <br>
     <div class="figure-row">
     <figure>
@@ -725,7 +745,8 @@ button {
     <figcaption>Fig.7 - Depression & Anxiety Medication (%) & Employment Spearman's Rank Correlation.</figcaption>
     </figure>
  <!--- add one for health & income correlation -->
-    </div class="figure-row">
+    </div>
+    </div>
     
 </div>
 
@@ -833,6 +854,28 @@ document.addEventListener("keydown", function (event) {
 });
 
 openModal();
+
+//Accordion for statistics 
+//(adapted from w3 schools code for accordions https://www.w3schools.com/howto/howto_js_accordion.asp)
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    /* Toggle between adding and removing the "active" class,
+    to highlight the button that controls the panel */
+    this.classList.toggle("active");
+
+    /* Toggle between hiding and showing the active panel */
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+
 
 // WEBSITE TAB FUNCTIONALITY
 
@@ -1113,7 +1156,6 @@ document.querySelectorAll('input[name=basemap]').forEach(input => {
 map.createPane('simdzones');
 map.getPane('simdzones').style.zIndex = 330;
 
-// CHANGE THESE two to match your data (the field name is case-sensitive, values 1 to 5)
 const SIMD_FIELD = 'Hlth_Quintile';
 const SIMD_LABEL = 'SIMD Health Quintiles';
 
@@ -1166,23 +1208,14 @@ simdLegend.onAdd = function () {
 };
 
 simdLegendHTML = buildSimdLegend();
-
 fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
-
   .then(r => r.json())
-
   .then(data => {
-
     simdLayer = L.geoJSON(data, {
-
       style: simdStyle,
-
       pane: 'simdzones',
-
       onEachFeature: (feature, l) => {
-
         const s = feature.properties || {};
-
         l.bindPopup(
         '<b>' + escapeHTML(s.DZName || 'Data zone') + '</b><br>' +
         escapeHTML(SIMD_LABEL) + ': ' + escapeHTML(s[SIMD_FIELD]) + '<br>' +
@@ -1190,28 +1223,20 @@ fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
         'Prescribed drugs for anxiety, depression or psychosis: ' + escapeHTML(s.HlthDprsPc) + '%<br>' +
         'Emergency admissions ratio: ' + escapeHTML(s.HlthEmergS)
         );
-
         l.on({
           mouseover: () => l.setStyle({ weight: 2, fillOpacity: 0.75 }),
           mouseout: () => simdLayer.resetStyle(l)
         });
-
       }
-
     });
-
-    // If the box was already ticked before the file finished loading
+// If the box was already ticked before the file finished loading
     if (document.getElementById('simdToggle').checked) {
       simdLayer.addTo(map);
       simdLegend.addTo(map);
     }
-
   })
-
   .catch(err => console.error('Failed to load SIMD layer:', err));
-
 document.getElementById('simdToggle').addEventListener('change', e => {
-
   if (e.target.checked) {
     if (simdLayer) simdLayer.addTo(map);
     simdLegend.addTo(map);
@@ -1219,25 +1244,18 @@ document.getElementById('simdToggle').addEventListener('change', e => {
     if (simdLayer) map.removeLayer(simdLayer);
     simdLegend.remove();
   }
-
 });
 
 // SIMD HOTSPOT ANALYSIS
 
 const hotspotFiles = {
-
   health: 'GEOJSON/healthranks.geojson',
-
   income: 'GEOJSON/incomeranks.geojson',
-
   employment: 'GEOJSON/employmentranks.geojson'
-
 };
 
 function hotspotStyle(feature) {
-
   const bin = Number(feature.properties.Gi_Bin);
-
   const colours = {
     '-3': '#b2182b',
     '-2': '#d6604d',
@@ -1247,14 +1265,12 @@ function hotspotStyle(feature) {
     '2': '#4393c3',
     '3': '#2166ac'
   };
-
   return {
     color: '#666666',
     weight: 0.5,
     fillColor: colours[bin] || '#ffffff',
     fillOpacity: 0.7
   };
-
 }
 
 const hotspotLayers = {};
@@ -1373,9 +1389,9 @@ const HOVER_STYLE = {
 };
 
 const MARKER_STYLE = {
-  radius: 11,
+  radius: 8,
   color: '#fff',
-  weight: 3,
+  weight: 2,
   fillColor: '#ec7e35',
   fillOpacity: 0.98
 };
@@ -1888,114 +1904,6 @@ document.getElementById('reportbtn').addEventListener('click', () => {
   downloadSiteReport(currentSite);
 });
 
-
-// Exporting the map as png or pdf (Claude Sonnet 5.5)
-
-async function exportMap(type) {
-
-  const wrap = document.getElementById('mapwrap');
-  const detailsOpen = wrap.classList.contains('details-open');
-  const title = makeExportTitle();
-  const key = makeAllotmentKey();
-
-  // Add the extras and move the legends into the corner
-  wrap.classList.remove('details-open');
-  wrap.append(title);
-  key.addTo(map);
-  const scale = L.control.scale({ position: 'bottomright', imperial: false }).addTo(map);
-
-  try {
-
-    const w = wrap.offsetWidth;
-    const h = wrap.offsetHeight;
-
-    const url = await htmlToImage.toPng(wrap, {
-      pixelRatio: 2,
-      skipFonts: true,
-      backgroundColor: '#ffffff',
-      filter: node =>
-        !['about', 'details', 'layers'].includes(node.id) &&
-        !node.classList?.contains('leaflet-control-zoom')
-    });
-
-    if (type === 'png') {
-
-      const blob = await (await fetch(url)).blob();
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'group6_map.png';
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-
-    } else {
-
-      const doc = new window.jspdf.jsPDF({
-        orientation: w > h ? 'landscape' : 'portrait',
-        unit: 'px',
-        format: [w, h],
-        hotfixes: ['px_scaling']
-      });
-      doc.addImage(url, 'PNG', 0, 0, w, h, undefined, 'FAST');
-      doc.save('group6_map.pdf');
-
-    }
-
-  } catch (err) {
-
-    console.error('Map export failed:', err);
-    alert('Sorry, the map could not be exported.');
-
-  } finally {
-
-    // Put the screen back to normal
-    title.remove();
-    key.remove();
-    scale.remove();
-    if (detailsOpen) wrap.classList.add('details-open');
-
-  }
-
-}
-
-// EXPORT BUTTON IN THE ZOOM CONTROL
-const zoomBar = document.querySelector('.leaflet-control-zoom');
-L.DomEvent.disableClickPropagation(zoomBar);
-
-const exportBtn = L.DomUtil.create('a', '', zoomBar);
-exportBtn.href = '#';
-exportBtn.title = 'Export map';
-exportBtn.setAttribute('role', 'button');
-exportBtn.setAttribute('aria-label', 'Export map');
-exportBtn.style.cssText = 'border-bottom:none;border-radius:0 0 2px 2px';
-exportBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
-  'stroke="currentColor" stroke-width="2.5" style="vertical-align:middle">' +
-  '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>';
-
-// Small PNG / PDF menu beside the button
-const exportMenu = L.DomUtil.create('div', '', zoomBar);
-exportMenu.style.cssText = 'display:none;position:absolute;right:40px;bottom:0;' +
-  'background:white;padding:4px;border-radius:5px;box-shadow:0 2px 10px #0003;white-space:nowrap';
-
-['png', 'pdf'].forEach(type => {
-  const choice = L.DomUtil.create('button', '', exportMenu);
-  choice.type = 'button';
-  choice.textContent = type.toUpperCase();
-  choice.style.cssText = 'background:#eff2f7;margin:2px';
-  choice.addEventListener('click', () => {
-    exportMenu.style.display = 'none';
-    exportMap(type);
-  });
-});
-
-L.DomEvent.on(exportBtn, 'click', e => {
-  L.DomEvent.preventDefault(e);
-  exportMenu.style.display = exportMenu.style.display === 'none' ? 'block' : 'none';
-});
-
-// Close the menu when the map is clicked
-map.on('click', () => exportMenu.style.display = 'none');
 
 </script>
 
