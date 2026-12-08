@@ -1357,6 +1357,14 @@ document.querySelectorAll('input[name="hotspot"]').forEach(button => {
       simdBox.dispatchEvent(new Event('change'));
     }
 
+    // Grey out the data zones box while a hotspot layer is on
+    const hotspotOn = button.value !== 'none';
+    simdBox.disabled = hotspotOn;
+    simdBox.parentElement.style.opacity = hotspotOn ? '0.45' : '1';
+    simdBox.parentElement.title = hotspotOn
+      ? 'Set Deprivation hotspots to None to use the data zones'
+      : '';
+
     if (activeHotspot) map.removeLayer(activeHotspot);
 
     activeHotspot = hotspotLayers[button.value] || null;
