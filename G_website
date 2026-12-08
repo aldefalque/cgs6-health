@@ -13,7 +13,7 @@ print('''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<!-- THIS IS WHERE YOU POINT THE WEBSITE TO --> 
+<!-- THIS IS WHERE YOU POINT THE WEBSITE TO -->
 <base href="/~s3027948/">
 
 <title>Edinburgh Allotments & Health | Group 6</title>
@@ -29,8 +29,6 @@ print('''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
-<!-- for exporting the map to pdf -->
-<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <style>
 
 /* WEBSITE STYLING */
@@ -92,36 +90,19 @@ h3 {
   font-size: 16px;
   margin: 0 20px;
 }
-
 .muted {
   color: #000000;
   font-size: 13px;
 }
 
 /* Tab styling taken and adapted from W3Schools */
-
 .tablink {
-  background-color: #14590fbc;
   color: white;
-  float: left;
   border: none;
-  border-radius: 0;
   outline: none;
   cursor: pointer;
-  padding: 14px 16px;
-  font-size: 30px;
   font-weight: 600;
-  width: 20%;
 }
-
-.tablink:hover {
-  background-color: #14590f;
-}
-
-.tablink.active {
-  background-color: #14590f;
-}
-
 .tabcontent {
   display: none;
   padding: 20px;
@@ -150,7 +131,6 @@ h3 {
 }
 
 /* Map panels */
-
 .panel {
   position: absolute;
   z-index: 800;
@@ -206,7 +186,6 @@ button {
   float: right;
   background: #eff2f7;
 }
-
 .metric {
   display: flex;
   justify-content: space-between;
@@ -215,18 +194,15 @@ button {
   gap: 10px;
   font-size: 13px;
 }
-
 .metric strong {
   text-align: right;
 }
-
 .gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7px;
   margin-top: 10px;
 }
-
 .gallery img {
   width: 100%;
   height: 100px;
@@ -234,7 +210,6 @@ button {
   border-radius: 5px;
   cursor: pointer;
 }
-
 .note {
   background: #eff3fa;
   border-left: 3px solid #526fa9;
@@ -242,13 +217,11 @@ button {
   font-size: 12px;
   line-height: 1.5;
 }
-
 .leaflet-popup-content {
   line-height: 1.5;
 }
 
 @media(max-width: 760px) {
-
   #about {
     width: 210px;
     top: 95px;
@@ -274,7 +247,6 @@ button {
   margin: 0;
   padding: 1rem;
   overflow: auto;
-  box-sizing: border-box;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-width: 100%;
@@ -285,20 +257,17 @@ button {
 }
 
 /* Image styling for multiple figures */
-
 .figure-row {
   display: flex;
   gap: 1em;
   margin:auto;
   width: 90%;
 }
-
 .figure-row figure {
   width: 60%;
   margin: 0;
   text-align: center;
 }
-
 .figure-row img {
   width: 100%;
   height: auto;
@@ -361,7 +330,6 @@ button {
 }
 
 @media(max-width: 900px) {
-
   #top_bar {
     flex-wrap: wrap;
     padding: 8px 12px;
@@ -377,7 +345,6 @@ button {
 }
 
 /* AL - HOTSPOT LEGEND */
-
 .hotspot-legend {
   background: white;
   padding: 12px 15px;
@@ -388,7 +355,6 @@ button {
   color: #232c3d;
   min-width: 220px;
 }
-
 .hotspot-legend i {
   width: 18px;
   height: 18px;
@@ -397,7 +363,6 @@ button {
   margin-right: 8px;
   border: 1px solid #999;
 }
-
 .leaflet-bottom.leaflet-right {
   z-index: 850;
 }
@@ -408,7 +373,6 @@ button {
 }
 
 @media(max-width: 760px) {
-
   /* On phones the panel is full-width at the bottom, so let it cover the legend */
   #mapwrap.details-open .leaflet-bottom.leaflet-right {
     margin-right: 0;
@@ -438,11 +402,6 @@ button {
   margin: 8px 0;
 }
 
-#sitebody h4 {
-  margin: 12px 0 4px;
-  font-size: 13px;
-}
-
 /* MODEL POPUP css adapted from W3 Schools https://www.w3schools.com/js/js_project_modal_popup.asp */
 .modal-overlay {
   display: none;
@@ -456,11 +415,9 @@ button {
   align-items: center;
   justify-content: center;
 }
-
 .modal-overlay.show {
   display: flex;
 }
-
 .modal-box {
   background: white;
   width: 90%;
@@ -472,7 +429,6 @@ button {
   position: relative;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 }
-
 .modal-box h3,
 .modal-box p {
   margin: 0 0 10px;
@@ -510,7 +466,6 @@ button {
   display: none;
   overflow: hidden;
 }
-
 .accordion:after {
   content: "+";
   color: inherit;
@@ -518,7 +473,6 @@ button {
   float: right;
   margin-left: 5px;
 }
-
 .accordion.active:after {
   content: "−";
 }
@@ -536,7 +490,6 @@ button {
 
 <!-- MAIN WEBSITE HEADER -->
 
-
 <!-- adding a modal popup to open the website to explain what this is, adapted from W3 Schools -->
 <!--  https://www.w3schools.com/js/js_project_modal_popup.asp -->
 <div id="modal" class="modal-overlay">
@@ -545,13 +498,12 @@ button {
     <h3>Applying Geographical Information Systems (GIS) in understanding Allotments and its relationship with Health in the City of Edinburgh</h3>
     <p> This project is part of our MSc in Geographic Information Science & Earth Observation. Some of us are born and raised in Scotland, while some of us just moved here not too long ago.
     As we explored around the city and her corners that are quietly tucked away from the busyness of the main streets, allotments stood out to us and it was intriguing to learn how they were utilised by everyday folk.
-    We wanted to explore researching the opportunity for a spatial relationship between allotments and health deprivation in Edinburgh, using the City of Edinburgh Council's Open Space Audit (2021) and the Scottish Index of Multiple Deprivation (SIMD) data. 
+    We wanted to explore researching the opportunity for a spatial relationship between allotments and health deprivation in Edinburgh, using the City of Edinburgh Council's Open Space Audit (2021) and the Scottish Index of Multiple Deprivation (SIMD) data.
     While the results were unexpected, our conversations with members of the community helped us understand that:
     </p>
     <h3><i>Allotments are crucial for a public's health, even if the GIS data does not represent that.</i></h3>
   </div>
 </div>
-
 
 <div id="top_bar">
 
@@ -608,7 +560,6 @@ button {
 
 </aside>
 
-
     <div id="layers">
 
       <strong>Map view</strong><br>
@@ -633,7 +584,7 @@ button {
         Study Allotments
       </label> <br>
 
-      <label> 
+      <label>
         <input type="checkbox" id="otherAllotmentsToggle" checked>
         Other Allotments
       </label>
@@ -660,7 +611,7 @@ button {
         Employment Hotspots
       </label><br>
 
-      <label> 
+      <label>
         <input type="radio" name="hotspot" value="quintiles">
         Health Quintiles
     </label><br>
@@ -668,8 +619,6 @@ button {
         <input type="radio" name="hotspot" value="none" checked>
         None
         </label><br>
-
-      <div id="hotspot-status" class="muted"></div>
 
       <div class="muted" id="zoomhint"></div>
 
@@ -685,7 +634,7 @@ button {
     <header><h1>Workflow</h1></header>
     <br>
     <header><h1>Key Takeaways</h1></header>
-    <br> 
+    <br>
     <header><h1>Statistical Testing</h1></header>
     <br>
     <button class="accordion">MATCHED BOXPLOT ANALYSIS</button>
@@ -723,7 +672,7 @@ button {
     <img src="stats_photos/Emergency_emp.jpeg" alt="Emergency & Employment Rank Correlation">
     <figcaption>Fig.5 - Emergency Stays in Hospital & Employment Rank Spearman's Rank Correlation.</figcaption>
     </figure>
-    <br> 
+    <br>
     <figure>
     <img src="stats_photos/Emergency_emp3.jpeg" alt="Emergency & Income Rank Correlation">
     <figcaption>Fig.6 - Emergency Stays in Hospital & Income Rank Spearman's Rank Correlation.</figcaption>
@@ -738,7 +687,7 @@ button {
  <!--- add one for health & income correlation -->
     </div>
     </div>
-    
+
 </div>
 
 <!-- SEARCH TAB -->
@@ -789,7 +738,6 @@ except Exception as e:
 
 print('</table>')
 print('</div>')
-
 
 # ---------- Page: everything after the SEARCH table ----------
 print('''
@@ -846,7 +794,7 @@ document.addEventListener("keydown", function (event) {
 
 openModal();
 
-//Accordion for statistics 
+//Accordion for statistics
 //(adapted from w3 schools code for accordions https://www.w3schools.com/howto/howto_js_accordion.asp)
 var acc = document.getElementsByClassName("accordion");
 var i;
@@ -867,13 +815,11 @@ for (i = 0; i < acc.length; i++) {
   });
 }
 
-
 // WEBSITE TAB FUNCTIONALITY
 
 // Adapted from W3Schools and edited with Claude Sonnet 5.5
 
 function openPage(pageName, elmnt) {
-
   var i, tabcontent, tablinks;
 
   tabcontent = document.getElementsByClassName("tabcontent");
@@ -1034,59 +980,41 @@ function escapeHTML(s) {
 }
 
 function line(label, value) {
-
   return `<div class="metric">
     <span>${escapeHTML(label)}</span>
     <strong>${escapeHTML(value ?? 'Not recorded')}</strong>
   </div>`;
-
 }
 
 function section(name, html, open = false) {
-
   return `<details ${open ? 'open' : ''}>
     <summary>${name}</summary>${html}
   </details>`;
-
 }
 
 function photoGallery(photos = []) {
-
   if (!photos.length) {
     return '<p class="muted">Photos not available.</p>';
   }
 
   const links = photos.map(url => {
-
     const href = encodeURI(url);
 
     return `<a href="${href}" target="_blank" rel="noopener">
       <img loading="lazy" src="${href}" alt="Field photograph">
     </a>`;
-
   });
 
   return `<div class="gallery">${links.join('')}</div>`;
-
-}
-
-function pendingList(items) {
-
-  return items.map(([label, status]) =>
-    `<p><b>${label}:</b> ${status}</p>`
-  ).join('');
-
 }
 
 function popupHTML(p, { withHint = false } = {}) {
-
   return `<b>${escapeHTML(p.NAME)}</b><br>
     ${escapeHTML(p.NP_Name)}<br>
     Centre: ${escapeHTML(p.lat)}, ${escapeHTML(p.lon)}
     ${withHint
       ? '<br><small>See site details on the right.</small>'
       : ''}`;
-
 }
 
 // MAP AND BASEMAPS
@@ -1099,48 +1027,40 @@ L.control.zoom({
   position: 'bottomright'
 }).addTo(map);
 
-// adding pane for maps, so the hotspots are below allotments 
+// adding pane for maps, so the hotspots are below allotments
 map.createPane('hotspots');
 map.getPane('hotspots').style.zIndex = 350;
 
 const basemaps = {
-
   street: L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
       attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19, 
-      crossOrigin: true // allowing export   
+      maxZoom: 19,
+      crossOrigin: true // allowing export
     }
   ),
-
   satellite: L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     {
       attribution: 'Imagery &copy; Esri and imagery providers',
-      maxZoom: 19, 
-      crossOrigin: true // allowing export   
+      maxZoom: 19,
+      crossOrigin: true // allowing export
     }
   )
-
 };
 
 let activeBasemap = basemaps.satellite.addTo(map);
 
 document.querySelectorAll('input[name=basemap]').forEach(input => {
-
   input.addEventListener('change', e => {
-
     map.removeLayer(activeBasemap);
 
     activeBasemap = basemaps[e.target.value]
       .addTo(map)
       .bringToBack();
-
   });
-
 });
-
 
 // GENERAL SIMD LAYER, CLAUDE SONNET 5.5
 
@@ -1163,7 +1083,6 @@ const SIMD_LABELS = [
 ];
 
 let simdLayer = null;
-let simdLegendHTML = '';
 
 function simdColour(v) {
   const q = Number(v);
@@ -1198,7 +1117,7 @@ simdLegend.onAdd = function () {
   return div;
 };
 
-simdLegendHTML = buildSimdLegend();
+const simdLegendHTML = buildSimdLegend();
 fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
   .then(r => r.json())
   .then(data => {
@@ -1268,23 +1187,17 @@ function hotspotStyle(feature) {
 const hotspotLayers = {};
 
 Object.entries(hotspotFiles).forEach(([name, file]) => {
-
   fetch(file, { cache: "no-store" })
-
     .then(r => r.json())
-
     .then(data => {
-
       hotspotLayers[name] = L.geoJSON(data, {
         style: hotspotStyle,
         pane: 'hotspots'
       });
     })
-
     .catch(err => console.error(
       `Failed to load ${name}:`, err
     ));
-
 });
 
 // HOTSPOT LEGEND
@@ -1294,15 +1207,12 @@ const hotspotLegend = L.control({
 });
 
 hotspotLegend.onAdd = function () {
-
   const div = L.DomUtil.create('div', 'hotspot-legend');
 
   return div;
-
 };
 
 function updateLegend(type) {
-
   hotspotLegend.remove();
 
   if (type === 'none') return;
@@ -1339,34 +1249,27 @@ function updateLegend(type) {
     <small>Confidence levels – Getis-Ord Gi*</small>
 
   `;
-
 }
 
 let activeHotspot = null;
 
 document.querySelectorAll('input[name="hotspot"]').forEach(button => {
-
   button.addEventListener('change', () => {
-
     if (activeHotspot) map.removeLayer(activeHotspot);
 
     activeHotspot = hotspotLayers[button.value] || null;
 
     if (activeHotspot) {
-
       activeHotspot.addTo(map);
 
       activeBasemap.bringToBack();
-
     }
 
     // Health Quintiles is in the same group, so it shows only when it is the one clicked
     showQuintiles(button.value === 'quintiles');
 
     updateLegend(button.value === 'quintiles' ? 'none' : button.value);
-
   });
-
 });
 
 // Start on None, so the selected button always matches the map after a reload
@@ -1400,17 +1303,11 @@ let allotmentsVisible = true;
 const markers = L.layerGroup();
 
 fetch('GEOJSON/allotments.geojson', { cache: "no-store" })
-
 .then(r => r.json())
-
 .then(allotments => {
-
 const layer = L.geoJSON(allotments, {
-
   style: BASE_STYLE,
-
   onEachFeature: (feature, l) => {
-
     const p = feature.properties || {};
 
     const center = l.getBounds().getCenter();
@@ -1424,32 +1321,22 @@ const layer = L.geoJSON(allotments, {
     l.bindPopup(popupHTML(p, { withHint: true }));
 
     l.on({
-
       click: () => showSite(p),
-
       mouseover: () => l.setStyle(HOVER_STYLE),
-
       mouseout: () => layer.resetStyle(l)
-
     });
 
     // Point markers for zoomed-out view
 
     L.circleMarker(center, MARKER_STYLE)
-
       .bindTooltip(p.NAME || 'Allotment', {
         direction: 'top',
         offset: [0, -10]
       })
-
       .bindPopup(popupHTML(p))
-
       .on('click', () => showSite(p))
-
       .addTo(markers);
-
   }
-
 });
 
 // OTHER ALLOTMENTS (non-study sites: no side panel, own checkbox)
@@ -1469,7 +1356,6 @@ let otherLayer = null;
 const otherMarkers = L.layerGroup();
 
 function updateOtherDisplay() {
-
   if (!otherLayer) return;
 
   const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
@@ -1486,21 +1372,14 @@ function updateOtherDisplay() {
   }
 
   if (!map.hasLayer(show)) show.addTo(map);
-
 }
 
 fetch('GEOJSON/other_allotments.geojson', { cache: "no-store" })
-
   .then(r => r.json())
-
   .then(data => {
-
     otherLayer = L.geoJSON(data, {
-
       style: OTHER_STYLE,
-
       onEachFeature: (feature, l) => {
-
         const p = feature.properties || {};
 
         const c = l.getBounds().getCenter();
@@ -1527,31 +1406,24 @@ fetch('GEOJSON/other_allotments.geojson', { cache: "no-store" })
           })
           .bindPopup(popup)
           .addTo(otherMarkers);
-
       }
-
     });
 
     updateOtherDisplay();
-
   })
-
   .catch(err => console.error('Failed to load other allotments:', err));
 
 map.on('zoomend', updateOtherDisplay);
 
 document.getElementById('otherAllotmentsToggle').addEventListener('change', e => {
-
   otherVisible = e.target.checked;
 
   updateOtherDisplay();
-
 });
 
 // ALLOTMENT INFORMATION PANEL
 
 function showSite(p) {
-
     currentSite = p;
 
   $('#details').style.display = 'block';
@@ -1559,180 +1431,108 @@ function showSite(p) {
   $('#sitename').textContent = p.NAME;
 
   const sections = [
-
     section('Allotment information',
-
       line('Neighbourhood', p.NP_Name) +
-
       line('Site centre', `${p.lat}, ${p.lon}`) +
-
       line('Area', `${Number(p.Area_ha).toFixed(2)} ha`) +
-
       (String(p.Comments ?? '').trim()
         ? line('Site notes', p.Comments)
         : ''),
-
       true
-
     ),
-
     // FIELDWORK PHOTOGRAPHS
 
     section(
-
       `Fieldwork photographs (${p.photos?.length || 0})`,
-
       photoGallery(p.photos)
-
     ),
-
     // SIMD DATA
 
     section('Sampled SIMD data zone',
-
       line('Data zone', p.datazone) +
-
       line('Data-zone name', p.datazone_name) +
-
       line('Overall SIMD rank',
         p.simd_rank?.toLocaleString('en-GB')) +
-
       line('SIMD decile', `${p.simd_decile} / 10`) +
-
       section('Health deprivation',
-
         line('Health rank',
           p.health_rank?.toLocaleString('en-GB')) +
-
         line('Prescribed medication', `${p.prescriptions}%`) +
-
         line('Emergency admissions ratio',
           p.emergency_admissions),
-
         true
-
       ) +
-
       section('Income deprivation',
-
         line('Income rank',
           p.income_rank?.toLocaleString('en-GB')) +
-
         line('Income deprivation rate', p.income_rate)
-
       ) +
-
       section('Employment deprivation',
-
         line('Employment rank',
           p.employment_rank?.toLocaleString('en-GB')) +
-
         line('Employment deprivation rate', p.employment_rate)
-
       ) +
-
       '<p class="note">SIMD ranks range from 1 (most deprived) to 6,976 (least deprived) across Scotland. Values relate to the sampled data zone rather than the allotment itself.</p>',
-
       true
-
     ),
-
     // EARTH OBSERVATION FINDINGS
 
     section('Earth observation findings',
-
       '<p class="note">Topographic statistics calculated within 300 m allotment buffers using a 50 m elevation raster.</p>' +
-
       section('Topographic characteristics',
-
         line('Mean elevation',
           `${p.elevation_mean?.toFixed(2)} m`) +
-
         line('Mean slope',
           `${p.slope_mean?.toFixed(2)}°`) +
-
         line('Maximum slope',
           `${p.slope_max?.toFixed(2)}°`) +
-
         line('Mean aspect',
           `${p.aspect_mean?.toFixed(1)}°`) +
-
         line('Mean-facing direction', ({
-
           N: 'North (N)',
-
           NE: 'North-east (NE)',
-
           E: 'East (E)',
-
           SE: 'South-east (SE)',
-
           S: 'South (S)',
-
           SW: 'South-west (SW)',
-
           W: 'West (W)',
-
           NW: 'North-west (NW)'
-
         })[p.aspect_direction] || 'Not recorded') +
-
         line('Circular standard deviation',
           `${p.aspect_circular_sd?.toFixed(1)}°`) +
-
         '<p class="note">Aspect indicates the direction of the terrain slope. Higher aspect dispersion indicates greater variation in slope orientation.</p>',
-
         true
-
       ) +
-
       // NDVI RESULTS
 
       section('Vegetation characteristics (NDVI)',
-
         line('Peak mean NDVI',
           p.ndvi_peak_mean?.toFixed(3)) +
-
         '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
-
           `<div style="background:#287448;width:${Math.max(0, p.ndvi_peak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
-
         '</div>' +
-
         line('Off-peak mean NDVI',
           p.ndvi_offpeak_mean?.toFixed(3)) +
-
         '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
-
           `<div style="background:#a5bd91;width:${Math.max(0, p.ndvi_offpeak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
-
         '</div>' +
-
         line('Seasonal NDVI amplitude',
           p.ndvi_amplitude?.toFixed(3)) +
-
         line('Peak standard deviation',
           p.ndvi_peak_std?.toFixed(3)) +
-
         line('Off-peak standard deviation',
           p.ndvi_offpeak_std?.toFixed(3)) +
-
         '<p class="note">NDVI statistics calculated within 300 m allotment buffers using 10 m raster cells. Seasonal amplitude represents peak mean NDVI minus off-peak mean NDVI.</p>'
-
       )
-
     ),
-
   ];
 
   $('#sitebody').innerHTML = sections.join('');
-
 }
 
-// ZOOM-DEPENDENT ALLOTMENT DISPLAY // 
+// ZOOM-DEPENDENT ALLOTMENT DISPLAY //
 
 function updateSiteDisplay() {
-
   const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
 
   const show = zoomedOut ? markers : layer;
@@ -1753,7 +1553,6 @@ function updateSiteDisplay() {
   $('#zoomhint').textContent = zoomedOut
     ? 'Zoom in to see allotment boundaries'
     : 'Showing allotment boundaries';
-
 }
 
 map.on('zoomend', updateSiteDisplay);
@@ -1761,28 +1560,22 @@ map.on('zoomend', updateSiteDisplay);
 updateSiteDisplay();
 
 document.getElementById('allotmentsToggle').addEventListener('change', e => {
-
   allotmentsVisible = e.target.checked;
 
   updateSiteDisplay();
-
 });
 
 // CLOSE ALLOTMENT INFORMATION PANEL
 
 $('#close').addEventListener('click', () => {
-
   $('#details').style.display = 'none';
 
   $('#mapwrap').classList.remove('details-open');
-
 });
 // INITIAL MAP VIEW
 
 map.fitBounds(layer.getBounds().pad(0.12));
-
 }).catch(e => console.error(e));
-
 
 // GETTING A PDF OF THE SITE REPORT FROM THE POPUP WINDOW //
 // SITE REPORT PDF
@@ -1804,7 +1597,6 @@ function num(v, digits, suffix) {
 }
 
 function downloadSiteReport(p) {
-
   if (!p) return;
 
   if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -1901,7 +1693,6 @@ function downloadSiteReport(p) {
 document.getElementById('reportbtn').addEventListener('click', () => {
   downloadSiteReport(currentSite);
 });
-
 
 </script>
 
