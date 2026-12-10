@@ -687,15 +687,49 @@ button {
 <!-- Matched boxplot analysis accordion -->
     <button class="accordion">MATCHED BOXPLOT ANALYSIS</button>
     <div class="accordion-panel">
+    <p> These boxplots were created with the number of sites matched in each rank (e.g. number of allotment SIMD zones 
+    matched with the number of SIMD zones outside of allotment access). 
+    There was not a different found between presence of allotments, nor per rank on either health indicies. 
+    Subsamples were run 1000 times.  
     <div class="figure-row">
     <figure>
     <img src="stats_photos/mental_health_matched.png" alt="Mental Health & Allotment Boxplot Matched Analysis">
-    <figcaption>Fig.1 - Percentage of Prescribed Depression & Anxiety Medication by Allotment Prescence (Matched Sites).</figcaption>
+    <figcaption>Fig.1 - Percentage of Prescribed Depression & Anxiety Medication by Allotment Prescence (Matched Sites).
+    Boxplots showing the median and interquartile range (IQR), 
+    overlaid with jittered points of the 
+    prescribed for zones with and without allotments per health rank. 
+    </figcaption>
     </figure>
     <figure>
     <img src="stats_photos/Emergencies_matched.png" alt="Emergencies & Allotment Boxplot Matched Analysis">
-    <figcaption>Fig.2 - Emergency Stays in Hospital by Allotment Presence (Matched Sites).</figcaption>
+    <figcaption>Fig.2 - Emergency Stays in Hospital by Allotment Presence (Matched Sites): 
+    Boxplots showing the median and interquartile range (IQR), 
+    overlaid with jittered points of the emergencies for 
+    zones with and without allotments per health rank.
+</figcaption>
     </figure>
+    <p> The results from running subsamples 1000 times: 
+    18 and 23% of subsamples have a significant p value < 0.05, 
+    indicating no consistent difference between SIMD datazones with and without allotments. 
+    <table> 
+    <tr>
+    <th>Metric</th>
+    <th>Median P</th>
+    <th>% subsamples p<0.05</th>
+    <th>95% range of P</th>
+    </tr>
+    <tr>
+    <td>HLTHDPRSPC</td>
+    <td>0.143</td>
+    <td>18</td>
+    <td>0.009 - 0.743</td>
+    </tr>
+    <tr>
+    <td>HLTHEMERGS</td>
+    <td>0.128</td>
+    <td>23.1</td>
+    <td>0.009 - 0.674</td>
+    </tr>
     </div>
     </div>
 
@@ -717,6 +751,17 @@ button {
 <!-- Spearman's Rank Accordion -->
     <button class="accordion">SPEARMAN'S RANK CORRELATIONS</button>
     <div class="accordion-panel">
+    <p> Significance of the 
+    emergencies by employment rank (Figure 5), emergencies by income rank (Figure 6)), 
+    prescription percentages by employment rank (Figure 7), 
+    and prescripton percentages by income rank (Figure 8). 
+    The blue represents individual points and the solid red line represents a 
+    LOESS (locally estimated scatterplot smoothing) 
+    trend curve, with the shaded band indicating the 
+    95% confidence interval.
+    <br> 
+    Overall, there is a negative relationshio shown between the health metrics of emergencies and prescription percentages.
+    Income and employment are strongly correlated with each health indicies. 
     <div class="figure-row">
     <figure>
     <img src="stats_photos/Emergency_emp.jpeg" alt="Emergency & Employment Rank Correlation">
@@ -734,10 +779,11 @@ button {
     <img src="stats_photos/Health_emp.jpeg" alt="Health & Employment Correlation">
     <figcaption>Fig.7 - Depression & Anxiety Medication (%) & Employment Spearman's Rank Correlation.</figcaption>
     </figure>
- <!--- add one for health & income correlation -->
+    <img src="stats_photos/Health_inctry.jpeg" alt="Emergency & Employment Rank Correlation">
+    <figcaption>Fig.8 - Emergency Stays in Hospital & Employment Rank Spearman's Rank Correlation.</figcaption>
+    </figure>
     </div>
     </div>
-
 </div>
 
 <!-- SEARCH TAB -->
@@ -1373,7 +1419,6 @@ function showQuintiles(on) {
 }
 
 // SIMD hotspot analysis layer loading
-
 // creating a variable with all hotspot files in one  
 const hotspotFiles = {
   health: 'GEOJSON/healthranks.geojson',
