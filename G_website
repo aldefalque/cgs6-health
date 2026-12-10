@@ -911,8 +911,9 @@ button {
   <div>
   <br>
     <h1>WORKFLOW</h1> 
-    <figure> 
-    <img src="photos/workflow.png" alt="Project workflow diagram" style="width:90%; align: center;">
+    <figure style="margin-left: auto;margin-right: auto;"> 
+    <img src="photos/workflow.png" alt="Project workflow diagram" style="width:90%;">
+    </figure>
     <br> 
     <p style="line-height:1.5">
     This is our workflow that we followed throughout our project. Each member took on different tasks and followed our project
