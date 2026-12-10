@@ -61,25 +61,20 @@ header {
   border-bottom: 1px solid #e0e4eb;
 }
 
-header h1 {
-  font-size: 25px;
+h1 {
+  font-size: 30px;
   position: relative;
   text-align: center;
-  letter-spacing: -.6px;
   margin: 0 20px;
 }
 
 p {
-  font-size: 14px;
+  font-size: 20px;
   margin: 0 20px;
-  color: #637188;
+  color: black;
+  padding: 5px;
 }
 
-h1 {
-  font-size: 20px;
-  text-align: left;
-  margin: 0 20px;
-}
 
 h2 {
   font-size: 18px;
@@ -274,7 +269,6 @@ button {
 }
 
 /*  TOP NAVIGATION BAR */
-
 #top_bar {
   display: flex;
   align-items: center;
@@ -329,20 +323,6 @@ button {
   border-bottom: 3px solid white;
 }
 
-@media(max-width: 900px) {
-  #top_bar {
-    flex-wrap: wrap;
-    padding: 8px 12px;
-  }
-
-  #top_bar header {
-    flex: 1 0 100%;
-  }
-
-  #top_bar .tablink {
-    padding: 12px 14px;
-  }
-}
 
 /* AL - HOTSPOT LEGEND */
 .hotspot-legend {
@@ -428,6 +408,7 @@ button {
   border-radius: 5px;
   position: relative;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  line-height: 125%;
 }
 .modal-box h3,
 .modal-box p {
@@ -488,111 +469,100 @@ button {
 
 <body>
 
-<!-- MAIN WEBSITE HEADER -->
-
-<!-- adding a modal popup to open the website to explain what this is, adapted from W3 Schools -->
+<!-- adding a modal popup to open the website to explain what it is, adapted from W3 Schools -->
 <!--  https://www.w3schools.com/js/js_project_modal_popup.asp -->
 <div id="modal" class="modal-overlay">
   <div class="modal-box">
     <button id="closeBtn" class="modal-close">×</button>
-    <h3>Applying Geographical Information Systems (GIS) in understanding Allotments and its relationship with Health in the City of Edinburgh</h3>
-    <p> This project is part of our MSc in Geographic Information Science & Earth Observation. Some of us are born and raised in Scotland, while some of us just moved here not too long ago.
-    As we explored around the city and her corners that are quietly tucked away from the busyness of the main streets, allotments stood out to us and it was intriguing to learn how they were utilised by everyday folk.
-    We wanted to explore researching the opportunity for a spatial relationship between allotments and health deprivation in Edinburgh, using the City of Edinburgh Council's Open Space Audit (2021) and the Scottish Index of Multiple Deprivation (SIMD) data.
-    While the results were unexpected, our conversations with members of the community helped us understand that:
-    </p>
-    <h3><i>Allotments are crucial for a public's health, even if the GIS data does not represent that.</i></h3>
+    <h3>Applying Geographical Information Systems (GIS) to Allotments in Edinburgh</h3>
+    <p> As MSc Student in GIS and Earth Observation, we conducted a GIS study of allotments in relation to the Scottish Index of Multiple Deprivation (SIMD), primarily focusing on health. 
+    <br> <strong> Explore our website to find:</strong></p>
+    <ul>
+         <li> An <strong>interactive map</strong> showing City of Edinburgh Council owned allotments & SIMD data analysis. </li>
+         <li> Our <strong>fieldwork results</strong>, by clicking on an orange allotment marker on the map. </li>
+         <li> Our <strong>findings</strong>, workflow, and statistical analysis. </li>
+         <li> Our <strong>database</strong>, with information on SIMD zones and allotments, which can be searched and results can be downloaded in CSV or PDF form. </li>
+         <li> <strong>Further readings</strong> on health and allotments.</li>
+    </ul>
   </div>
 </div>
 
+<!-- layout for the top bar tabs -->
 <div id="top_bar">
-
   <header>
     <h1>GREENSPACES, HEALTH, & ALLOTMENTS</h1>
     <p>Edinburgh | GIS & Earth Observation | Group 6</p>
   </header>
-
   <button class="tablink"
     onclick="openPage('MapTab', this)"
     id="defaultOpen">MAP</button>
-
   <button class="tablink"
     onclick="openPage('Findings', this)">FINDINGS</button>
-
   <button class="tablink"
     onclick="openPage('Query', this)">SEARCH</button>
-
   <button class="tablink"
     onclick="openPage('Citations', this)">FURTHER READING</button>
-
 <button class="tablink" id="openBtn" type="button">ABOUT</button>
-
 </div>
 
 <!-- MAP TAB -->
-
 <div id="MapTab" class="tabcontent">
   <div id="mapwrap">
     <div id="map"></div>
+
+<!-- Making a panel with information on how to use the map -->
 <aside id="about" class="panel">
-
   <h2>How to use this map</h2>
-
   <p class="muted">
     Click an orange allotment marker or boundary to explore its
     details. Zoom in to see the exact boundaries.
   </p>
-
 </aside>
 
+<!-- Details panel that will pop up when the studied allotments will be clicked on (orange ones) -->
 <aside id="details" class="panel">
-
     <button id="close" type="button">✕</button>
-
     <h2 id="sitename"></h2>
-
     <div id="sitebody"></div>
-
     <button type="button" id="reportbtn"
             style="background:#14590f;color:white;margin:8px 20px">
             Download site report (PDF)
     </button>
-
 </aside>
 
+<!-- adding the layers to the map, created in Javascript -->
     <div id="layers">
 
+<!-- basemap options, satellite and street -->
       <strong>Map view</strong><br>
-
       <label>
         <input type="radio" name="basemap"
           value="satellite" checked>
         Satellite
       </label>
-
       <label>
         <input type="radio" name="basemap"
           value="street">
         Street map
       </label>
 
+<!-- allotment layers, with only the study allotments checked at first -->
       <hr>
-        <strong> Allotments</strong><br>
-
+      <strong> Allotments</strong><br>
       <label>
         <input type="checkbox" id="allotmentsToggle" checked>
         Study Allotments
       </label> <br>
 
       <label>
-        <input type="checkbox" id="otherAllotmentsToggle" checked>
+        <input type="checkbox" id="otherAllotmentsToggle">
         Other Allotments
       </label>
 
+<!-- SIMD layers, added from Geojson layers processed in Javascript -->
+<!-- all SIMD layers in same section so they cannot be checked at the same time, when one is on, the others are off -->
       <hr>
-
       <strong>SIMD</strong><br>
-
       <label>
         <input type="radio" name="hotspot"
           value="health">
@@ -611,6 +581,7 @@ button {
         Employment Hotspots
       </label><br>
 
+<!-- SIMD quintile values -->
       <label>
         <input type="radio" name="hotspot" value="quintiles">
         Health Quintiles
@@ -619,24 +590,57 @@ button {
         <input type="radio" name="hotspot" value="none" checked>
         None
         </label><br>
-
       <div class="muted" id="zoomhint"></div>
-
     </div>
-
   </div>
-
 </div>
 
 <!-- FINDINGS TAB -->
-
 <div id="Findings" class="tabcontent">
-    <header><h1>Workflow</h1></header>
+    <h1>WORKFLOW</h1>
     <br>
-    <header><h1>Key Takeaways</h1></header>
+    <h1>KEY TAKEAWAYS</h1>
+    <p style="line-height:1.5">
+    In the fieldwork portion of this project, we had casual conversations with anonymous individuals, which has enlightened our research; The conversations 
+    revealed the <strong>psychological and physical health benefits</strong> they have reaped and how being able to care for an allotment has improved their lives. 
+    </p>
     <br>
-    <header><h1>Statistical Testing</h1></header>
+    <p>In conversations with anonymous individuals, we found:</p>
+    <ul style="font-size: 20px; line-height: 1.5; margin: 8px 20px; padding-left: 40px; color: black;">    
+    <li> Members use their allotment to grow food for themselves, families, and other community members. Some allotments have communal areas for leaving surplus produce. </li>
+    <li><strong>Allotments can be used to enrich social lives </strong> in times of poor mental health or sadness. </li> 
+    <li> Not all individuals live near the allotment they use. </li> 
+    </ul> 
+    <p style="line-height:1.5"> 
+    While the GIS data does not explicitly showcase these findings, it is more important to be on the ground and listen to the users because the human aspect of research comes from the roots. 
+    This is a complex issue. There are additional barriers to allotments, including cost, waitlist, accessibility, and time limiting factors. 
     <br>
+    Our data shows that having an allotment nearby, does not necessarily indicate that those who live near it use it. In some instances, SIMD zones surrounding allotments have poor health metrics. 
+    This is something that should be considered when considering <strong>how allotments are allocated, managed, and distributed throughout the city</strong>. 
+    <br> 
+    <str>Further studies could explore the domains of other specific health data that we did not have access to, such as individual health outcomes and longitudinal studies of communities.
+    </p>
+    <div style="display:flex; gap:1rem; justify-content:center; text-align:center;">    <figure style="width:30%; margin:0;">
+        <img src="photos/03_prestonfield_park/IMG_1128.jpeg" alt="Entrance at Prestonfield Park" style="width:100%; height:auto;">
+        <figcaption>Image 1: Entrance to Prestonfield Park, where members have moved planters and created a welcoming path.</figcaption>
+    </figure>
+    <figure style="width:30%; margin:0;">
+        <img src="photos//05_pilrig_park/IMG_1159.jpeg" alt="Allotment plots at Pilrig Park allotments" style="width:100%; height:auto;">
+        <figcaption>Image 2: Allotment plots at Pilrig Park.</figcaption>
+    </figure>
+        <figure style="width:30%; margin:0;">
+        <img src="photos//04_westfield_mains/IMG_1099.jpeg" alt="Gate at Westfield Mains" style="width:100%; height:auto;">
+        <figcaption>Image 3: Gated access to Westfield Mains allotments.</figcaption>
+    </figure>
+    </div>
+    <br>
+
+<!-- statistical testing section, with accordion styling to avoid overwhelming user, styled with CSS -->
+<!-- accordion adapted from W3 schools -->
+    <h1>STATISTICAL TESTING </h1>
+    <br>
+
+<!-- Matched boxplot analysis accordion -->
     <button class="accordion">MATCHED BOXPLOT ANALYSIS</button>
     <div class="accordion-panel">
     <div class="figure-row">
@@ -651,6 +655,7 @@ button {
     </div>
     </div>
 
+<!-- Violin plots accordion --> 
     <button class="accordion">VIOLIN PLOTS</button>
     <div class="accordion-panel">
     <div class="figure-row">
@@ -665,6 +670,7 @@ button {
     </div>
     </div>
 
+<!-- Spearman's Rank Accordion -->
     <button class="accordion">SPEARMAN'S RANK CORRELATIONS</button>
     <div class="accordion-panel">
     <div class="figure-row">
@@ -694,7 +700,7 @@ button {
 
 <!-- Edited with Claude Sonnet 5.5 -->
 <div id="Query" class="tabcontent">
-  <header><h1>Search our database</h1></header>
+  <h1>SEARCH OUR DATABASE</h1>
   <p><input id="dbsearch" type="search" placeholder="Type to filter…" style="padding:8px;width:300px;margin:10px 0"></p>
   <p class="muted" id="dbstatus">Loading…</p>
   <details style="margin:10px 20px;padding:10px;border:1px solid #ddd;border-radius:6px">
@@ -741,28 +747,25 @@ print('</div>')
 
 # ---------- Page: everything after the SEARCH table ----------
 print('''
-</div>
+</div> <!-- closing div for search table-->
 
 <!-- FURTHER READING TAB -->
-
 <div id="Citations" class="tabcontent">
-
-  <header>
-    <h1>Further Reading</h1>
-  </header>
-
+    <h1>FURTHER READING</h1>
+<!-- using the citations.txt loaded in Javascript, avoids having large chunks of text in code -->
   <pre class="citations_textfile"
     id="citations">Loading…</pre>
 
 </div>
 
+<!-- end of HTML -->
 <script>
 
 const OUTLINE_ZOOM = 14;
-
 const $ = selector => document.querySelector(selector);
 
-// ADDING JAVASCRIPT FOR MODAL POPUP. Adapted from w3 schools //
+
+// Javascript for the modal popup when the website opens. Adapted from W3 schools 
 const modal = document.getElementById("modal");
 const openBtn = document.getElementById("openBtn");
 const closeBtn = document.getElementById("closeBtn");
@@ -778,14 +781,14 @@ function closeModal() {
 openBtn.addEventListener("click", openModal);
 closeBtn.addEventListener("click", closeModal);
 
-/* Close when clicking outside the modal box */
+// Close the modal box when clicking outside of it 
 modal.addEventListener("click", function (event) {
   if (event.target === modal) {
     closeModal();
   }
 });
 
-/* Close when pressing Escape */
+// Can also close the modal box when clicking escape  
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") {
     closeModal();
@@ -815,8 +818,7 @@ for (i = 0; i < acc.length; i++) {
   });
 }
 
-// WEBSITE TAB FUNCTIONALITY
-
+// Website tab functionality
 // Adapted from W3Schools and edited with Claude Sonnet 5.5
 
 function openPage(pageName, elmnt) {
@@ -829,21 +831,18 @@ function openPage(pageName, elmnt) {
   }
 
   tablinks = document.getElementsByClassName("tablink");
-
   for (i = 0; i < tablinks.length; i++) {
     tablinks[i].classList.remove("active");
   }
-
   document.getElementById(pageName).style.display = "block";
 
   elmnt.classList.add("active");
 }
 
 // Open map tab by default
-
 document.getElementById("defaultOpen").click();
 
-// EMBEDDING TEXT FILES
+// Embedding the citations.txt file
 
 fetch("citations.txt", { cache: "no-store" })
   .then(r => r.text())
@@ -855,8 +854,7 @@ fetch("citations.txt", { cache: "no-store" })
       "Could not load citations.";
   });
 
-// Edited with Claude Sonnet 5.5
-// The Python script filters the Oracle table for download
+// The Python script filters the Oracle DB  for download --  Edited with Claude Sonnet 5.5
 (function () {
   const rows = Array.from(document.querySelectorAll("#dbtable tr.datarow"));
   const status = document.getElementById("dbstatus");
@@ -965,8 +963,8 @@ fetch("citations.txt", { cache: "no-store" })
   });
 })();
 
-// AL JAVASCRIPT
-
+// key for characters 
+// Setting popups up 
 const ESCAPES = {
   '&': '&amp;',
   '<': '&lt;',
@@ -1017,12 +1015,14 @@ function popupHTML(p, { withHint = false } = {}) {
       : ''}`;
 }
 
-// MAP AND BASEMAPS
+// Loading basemap & map layers
 
+// setting initial map view
 const map = L.map('map', {
   zoomControl: false
 }).setView([55.95, -3.21], 12);
 
+// adding zoom control 
 L.control.zoom({
   position: 'bottomright'
 }).addTo(map);
@@ -1031,6 +1031,7 @@ L.control.zoom({
 map.createPane('hotspots');
 map.getPane('hotspots').style.zIndex = 350;
 
+// loading basemaps, adding attributions to appear 
 const basemaps = {
   street: L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -1062,7 +1063,7 @@ document.querySelectorAll('input[name=basemap]').forEach(input => {
   });
 });
 
-// GENERAL SIMD LAYER, CLAUDE SONNET 5.5
+// General SIMD Layer, edited with Claude Sonnet 5.5
 
 map.createPane('simdzones');
 map.getPane('simdzones').style.zIndex = 330;
@@ -1074,6 +1075,7 @@ const SIMD_LABEL = 'SIMD Health Quintiles';
 // used https://colorbrewer2.org/#type=sequential&scheme=GnBu&n=5 to help select colour gradient for SIMD layer and have a colourblind friendly palette
 const SIMD_COLOURS = ['#810f7c', '#8856a7', '#8c96c6', '#b3cde3', '#edf8fb'];
 
+// creating constant for legend values 
 const SIMD_LABELS = [
   '1 (Most Deprived 20%)',
   '2',
@@ -1099,6 +1101,7 @@ function simdStyle(feature) {
   };
 }
 
+//creating the legend for general SIMD layer 
 function buildSimdLegend() {
   let html = '<strong>' + escapeHTML(SIMD_LABEL) + '</strong><br>';
   SIMD_COLOURS.forEach((c, i) => {
@@ -1139,6 +1142,7 @@ fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
         });
       }
     });
+
 // If Health Quintiles was already chosen before the file finished loading
     if (document.querySelector('input[name="hotspot"][value="quintiles"]').checked) {
       simdLayer.addTo(map);
@@ -1157,14 +1161,16 @@ function showQuintiles(on) {
   }
 }
 
-// SIMD HOTSPOT ANALYSIS
+// SIMD hotspot analysis layer loading
 
+// creating a variable with all hotspot files in one  
 const hotspotFiles = {
   health: 'GEOJSON/healthranks.geojson',
   income: 'GEOJSON/incomeranks.geojson',
   employment: 'GEOJSON/employmentranks.geojson'
 };
 
+// styling for the hotspot layers
 function hotspotStyle(feature) {
   const bin = Number(feature.properties.Gi_Bin);
   const colours = {
@@ -1200,7 +1206,7 @@ Object.entries(hotspotFiles).forEach(([name, file]) => {
     ));
 });
 
-// HOTSPOT LEGEND
+// Legend for the hotspots
 
 const hotspotLegend = L.control({
   position: 'bottomright'
@@ -1275,8 +1281,7 @@ document.querySelectorAll('input[name="hotspot"]').forEach(button => {
 // Start on None, so the selected button always matches the map after a reload
 document.querySelector('input[name="hotspot"][value="none"]').checked = true;
 
-// ALLOTMENT BOUNDARY POLYGONS
-
+// Study allotment base styling
 const BASE_STYLE = {
   color: '#ffcf65',
   weight: 3,
@@ -1297,7 +1302,7 @@ const MARKER_STYLE = {
   fillOpacity: 0.98
 };
 
-// adding features to make allotments a checkbox layer //
+// adding features to make allotments a checkbox layer 
 let allotmentsVisible = true;
 
 const markers = L.layerGroup();
@@ -1339,7 +1344,8 @@ const layer = L.geoJSON(allotments, {
   }
 });
 
-// OTHER ALLOTMENTS (non-study sites: no side panel, own checkbox)
+// Other allotments, non-study sites, with a pop up, but no side panel, and different styling
+// both allotment layers can be shown at once
 
 const OTHER_STYLE = { color: '#7fb3d5', weight: 3, fillColor: '#5499c7', fillOpacity: 0.3 };
 
@@ -1351,7 +1357,7 @@ const OTHER_MARKER_STYLE = {
   fillOpacity: 0.95
 };
 
-let otherVisible = true;
+let otherVisible = false;
 let otherLayer = null;
 const otherMarkers = L.layerGroup();
 
@@ -1421,8 +1427,7 @@ document.getElementById('otherAllotmentsToggle').addEventListener('change', e =>
   updateOtherDisplay();
 });
 
-// ALLOTMENT INFORMATION PANEL
-
+// Study allotment information panel that appears on click (of the orange allotments)
 function showSite(p) {
     currentSite = p;
 
@@ -1530,7 +1535,7 @@ function showSite(p) {
   $('#sitebody').innerHTML = sections.join('');
 }
 
-// ZOOM-DEPENDENT ALLOTMENT DISPLAY //
+// Zoom dependent allotment display
 
 function updateSiteDisplay() {
   const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
@@ -1565,21 +1570,19 @@ document.getElementById('allotmentsToggle').addEventListener('change', e => {
   updateSiteDisplay();
 });
 
-// CLOSE ALLOTMENT INFORMATION PANEL
+// Closing the allotment information panel
 
 $('#close').addEventListener('click', () => {
   $('#details').style.display = 'none';
 
   $('#mapwrap').classList.remove('details-open');
 });
-// INITIAL MAP VIEW
 
+// Initial map view
 map.fitBounds(layer.getBounds().pad(0.12));
 }).catch(e => console.error(e));
 
-// GETTING A PDF OF THE SITE REPORT FROM THE POPUP WINDOW //
-// SITE REPORT PDF
-
+// Getting a pdf of the sampled SIMD zone report & allotment information //
 let currentSite = null;
 
 function txt(v) {
