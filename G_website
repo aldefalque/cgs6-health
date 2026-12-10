@@ -323,7 +323,6 @@ button {
   border-bottom: 3px solid white;
 }
 
-
 /* AL - HOTSPOT LEGEND */
 .hotspot-legend {
   background: white;
@@ -464,6 +463,36 @@ button {
   font-family: "Roboto", Helvetica, Arial, sans-serif;
 }
 
+/* styling for the quintile filter panel --> Claude Sonnet 5.5 */
+.filterpanel {
+  position: absolute;
+  z-index: 850;
+  top: 15px;
+  right: 15px;
+  width: 330px;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px #0002;
+  font-size: 13px;
+  line-height: 1.4;
+  display: none;
+}
+.filterpanel label { display: block; margin-top: 8px; font-size: 12px; }
+.filterpanel select { width: 100%; margin-top: 3px; padding: 5px; font-size: 13px; }
+.filterpanel input[type=range] { width: 100%; margin: 2px 0 0; accent-color: #14590f; }
+.filterpanel .filterinfo { margin: 8px 0; }
+@media(max-width: 760px) {
+  .filterpanel { bottom: auto; top: 8px; left: 8px; right: 8px; width: auto; }
+}
+
+/* move the filter panel left while the allotment details panel is open (desktop only) */
+@media(min-width: 761px) {
+  #mapwrap.details-open .filterpanel {
+    right: 370px;
+  }
+}
+
 </style>
 </head>
 
@@ -592,6 +621,21 @@ button {
         </label><br>
       <div class="muted" id="zoomhint"></div>
     </div>
+
+  <div id="filterpanel" class="filterpanel">
+  <strong>Filter the quintile layer</strong>
+  <label>Filter by
+    <select id="filtervar"></select>
+  </label>
+  <label>From: <b id="filterlo"></b>
+    <input type="range" id="filtermin">
+  </label>
+  <label>To: <b id="filterhi"></b>
+    <input type="range" id="filtermax">
+  </label>
+  <div class="muted filterinfo" id="filtercount"></div>
+  <button type="button" id="filterreset" style="background:#eff2f7">Reset</button>
+</div>
   </div>
 </div>
 
@@ -1121,37 +1165,204 @@ simdLegend.onAdd = function () {
 };
 
 const simdLegendHTML = buildSimdLegend();
-fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
-  .then(r => r.json())
-  .then(data => {
-    simdLayer = L.geoJSON(data, {
-      style: simdStyle,
-      pane: 'simdzones',
-      onEachFeature: (feature, l) => {
-        const s = feature.properties || {};
-        l.bindPopup(
+
+// ---- Quintile layer filter: pick a variable, then filter by a dynamic slider (Claude Sonnet 5.5) ----
+// The four variables you can filter by. The key is the property name in the GeoJSON.
+const FILTER_VARS = {
+  Hlth_Quintile: 'SIMD health quintile (1 = most deprived)',
+  HlthRank: 'Health Ranking (1 = most deprived)',
+  Rankv2:        'Overall SIMD rank (1 = most deprived)',
+  HlthDprsPc:    'Prescriptions for anxiety, depression or psychosis (%)',
+  HlthEmergS:    'Emergency admissions ratio'
+};
+
+let simdData = null;
+let filterVar = 'Hlth_Quintile';   // variable currently used for filtering
+const filterRange = {};            // full min / max of each variable, worked out from the data
+const filterSel = {};              // the slider positions chosen for each variable
+
+const filterVarSelect = document.getElementById('filtervar');
+const filterMinSlider = document.getElementById('filtermin');
+const filterMaxSlider = document.getElementById('filtermax');
+
+// numeric value of a property, or NaN if missing (so empty values are not treated as 0)
+function numVal(props, field) {
+  const raw = props ? props[field] : null;
+  if (raw === null || raw === undefined) return NaN;
+  // strip %, commas and spaces so text like "12.4%" becomes 12.4
+  const cleaned = String(raw).replace(/[%, ]/g, '');
+  if (cleaned === '') return NaN;
+  return Number(cleaned);
+}
+
+
+// work out the min, max and step for every variable from the loaded data
+function computeFilterRanges(data) {
+  Object.keys(FILTER_VARS).forEach(field => {
+    let min = Infinity, max = -Infinity, allInt = true;
+    (data.features || []).forEach(f => {
+      const v = numVal(f.properties, field);
+      if (isNaN(v)) return;
+      if (v < min) min = v;
+      if (v > max) max = v;
+      if (!Number.isInteger(v)) allInt = false;
+    });
+    if (min === Infinity) {
+      console.warn('No numeric values found for ' + field + ', option disabled');
+      return;
+    }
+    const span = max - min;
+    filterRange[field] = {
+      min: min,
+      max: max,
+      step: allInt ? 1 : (span > 0 ? span / 500 : 1),
+      decimals: allInt ? 0 : (span < 10 ? 2 : 1)
+    };
+    filterSel[field] = [min, max];
+  });
+}
+
+function fmtVal(v, field) {
+  return Number(v).toLocaleString('en-GB', {
+    minimumFractionDigits: filterRange[field].decimals,
+    maximumFractionDigits: filterRange[field].decimals
+  });
+}
+
+// is this feature inside the chosen range? (everything passes when the slider is fully open)
+function passesFilter(props) {
+  const r = filterRange[filterVar];
+  if (!r) return true;
+  const sel = filterSel[filterVar];
+  const half = r.step / 2;
+  if (sel[0] <= r.min + half && sel[1] >= r.max - half) return true;
+  const v = numVal(props, filterVar);
+  return !isNaN(v) && v >= sel[0] - 1e-9 && v <= sel[1] + 1e-9;
+}
+
+// fill in the dropdown once, with only the variables that have data
+function buildFilterSelect() {
+  filterVarSelect.innerHTML = '';
+  Object.keys(FILTER_VARS).forEach(field => {
+    if (!filterRange[field]) return;
+    const opt = document.createElement('option');
+    opt.value = field;
+    opt.textContent = FILTER_VARS[field];
+    filterVarSelect.appendChild(opt);
+  });
+  if (!filterRange[filterVar]) filterVar = filterVarSelect.options.length ? filterVarSelect.options[0].value : filterVar;
+  filterVarSelect.value = filterVar;
+}
+
+// re-set the two sliders to suit the variable that was just chosen
+function updateFilterSliders() {
+  const r = filterRange[filterVar];
+  if (!r) return;
+  [filterMinSlider, filterMaxSlider].forEach(sl => {
+    sl.min = r.min;
+    sl.max = r.max;
+    sl.step = r.step;
+  });
+  filterMinSlider.value = filterSel[filterVar][0];
+  filterMaxSlider.value = filterSel[filterVar][1];
+  updateFilterText();
+}
+
+function updateFilterText() {
+  const sel = filterSel[filterVar];
+  document.getElementById('filterlo').textContent = fmtVal(sel[0], filterVar);
+  document.getElementById('filterhi').textContent = fmtVal(sel[1], filterVar);
+  if (simdData) {
+    const shown = simdData.features.filter(f => passesFilter(f.properties || {})).length;
+    document.getElementById('filtercount').textContent =
+      'Showing ' + shown + ' of ' + simdData.features.length + ' data zones';
+  }
+}
+
+let filterTimer = null;
+
+function onFilterSlide(which) {
+  let lo = Number(filterMinSlider.value);
+  let hi = Number(filterMaxSlider.value);
+  // keep the From handle below the To handle
+  if (lo > hi) {
+    if (which === 'min') { hi = lo; filterMaxSlider.value = hi; }
+    else { lo = hi; filterMinSlider.value = lo; }
+  }
+  filterSel[filterVar] = [lo, hi];
+  updateFilterText();
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(buildSimdLayer, 40);
+}
+
+filterMinSlider.addEventListener('input', () => onFilterSlide('min'));
+filterMaxSlider.addEventListener('input', () => onFilterSlide('max'));
+
+// switching variable: the slider changes to that variable's own range, and the layer re-filters
+filterVarSelect.addEventListener('change', () => {
+  filterVar = filterVarSelect.value;
+  updateFilterSliders();
+  buildSimdLayer();
+});
+
+document.getElementById('filterreset').addEventListener('click', () => {
+  const r = filterRange[filterVar];
+  if (!r) return;
+  filterSel[filterVar] = [r.min, r.max];
+  updateFilterSliders();
+  buildSimdLayer();
+});
+
+// the panel is only visible while Health Quintiles is the selected SIMD layer
+function quintilesSelected() {
+  return document.querySelector('input[name="hotspot"][value="quintiles"]').checked;
+}
+
+// (re)build the quintile layer from the loaded data, using the current filter
+function buildSimdLayer() {
+  if (!simdData) return;
+  if (simdLayer) map.removeLayer(simdLayer);
+
+  simdLayer = L.geoJSON(simdData, {
+    style: simdStyle,
+    pane: 'simdzones',
+    filter: f => passesFilter(f.properties || {}),
+    onEachFeature: (feature, l) => {
+      const s = feature.properties || {};
+      l.bindPopup(
         '<b>' + escapeHTML(s.DZName || 'Data zone') + '</b><br>' +
         escapeHTML(SIMD_LABEL) + ': ' + escapeHTML(s[SIMD_FIELD]) + '<br>' +
         'SIMD rank: ' + escapeHTML(s.Rankv2) + '<br>' +
         'Prescribed drugs for anxiety, depression or psychosis: ' + escapeHTML(s.HlthDprsPc) + '%<br>' +
         'Emergency admissions ratio: ' + escapeHTML(s.HlthEmergS)
-        );
-        l.on({
-          mouseover: () => l.setStyle({ weight: 2, fillOpacity: 0.75 }),
-          mouseout: () => simdLayer.resetStyle(l)
-        });
-      }
-    });
-
-// If Health Quintiles was already chosen before the file finished loading
-    if (document.querySelector('input[name="hotspot"][value="quintiles"]').checked) {
-      simdLayer.addTo(map);
-      simdLegend.addTo(map);
+      );
+      l.on({
+        mouseover: () => l.setStyle({ weight: 2, fillOpacity: 0.75 }),
+        mouseout: () => simdLayer.resetStyle(l)
+      });
     }
+  });
+
+  if (quintilesSelected()) simdLayer.addTo(map);
+}
+
+fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
+  .then(r => r.json())
+  .then(data => {
+    simdData = data;
+    computeFilterRanges(data);
+    buildFilterSelect();
+    updateFilterSliders();
+    buildSimdLayer();
+    // If Health Quintiles was already chosen before the file finished loading
+    if (quintilesSelected()) simdLegend.addTo(map);
   })
   .catch(err => console.error('Failed to load SIMD layer:', err));
+
+
 // Show or hide the Health Quintiles data zone layer and its legend
 function showQuintiles(on) {
+  document.getElementById('filterpanel').style.display = on ? 'block' : 'none';
   if (on) {
     if (simdLayer) simdLayer.addTo(map);
     simdLegend.addTo(map);
