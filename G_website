@@ -158,10 +158,6 @@ h3 {
 }
 
 #layers {
-  position: absolute;
-  z-index: 800;
-  bottom: 26px;
-  left: 15px;
   background: white;
   padding: 9px;
   border-radius: 6px;
@@ -180,6 +176,15 @@ button {
 #close {
   float: right;
   background: #eff2f7;
+}
+
+/* closing panel */
+.panel-x {
+  float: right;
+  background: #eff2f7;
+  padding: 2px 8px;
+  font-size: 12px;
+  margin-left: 8px;
 }
 .metric {
   display: flex;
@@ -411,9 +416,9 @@ button {
 }
 .modal-box h3,
 .modal-box p {
-  margin: 0 0 10px;
   font-size: 15px;
-  color: #232c3d;
+  color: black;
+  line-height: 1.2;
 }
 
 /* making an accordion for the stats testing results */
@@ -465,11 +470,8 @@ button {
 
 /* styling for the quintile filter panel --> Claude Sonnet 5.5 */
 .filterpanel {
-  position: absolute;
-  z-index: 850;
-  top: 15px;
-  right: 15px;
-  width: 330px;
+  width: 0;
+  min-width: 100%;
   background: white;
   padding: 10px 14px;
   border-radius: 6px;
@@ -478,20 +480,96 @@ button {
   line-height: 1.4;
   display: none;
 }
-.filterpanel label { display: block; margin-top: 8px; font-size: 12px; }
-.filterpanel select { width: 100%; margin-top: 3px; padding: 5px; font-size: 13px; }
-.filterpanel input[type=range] { width: 100%; margin: 2px 0 0; accent-color: #14590f; }
-.filterpanel .filterinfo { margin: 8px 0; }
-@media(max-width: 760px) {
-  .filterpanel { bottom: auto; top: 8px; left: 8px; right: 8px; width: auto; }
+
+#leftstack {
+  position: absolute;
+  z-index: 850;
+  bottom: 26px;
+  left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: max-content;
 }
 
-/* move the filter panel left while the allotment details panel is open (desktop only) */
-@media(min-width: 761px) {
-  #mapwrap.details-open .filterpanel {
-    right: 370px;
-  }
+.filterpanel label { display: block; margin-top: 8px; font-size: 12px; }
+.filterpanel select { width: 100%; margin-top: 3px; padding: 5px; font-size: 13px; }
+.filterpanel .range-values { margin-top: 8px; font-size: 12px; }
+
+.filterpanel .dual-range {
+  position: relative;
+  height: 24px;
+  margin: 8px 0 4px;
 }
+.dual-track, .dual-fill {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+.dual-track { left: 0; right: 0; background: #d8dde6; }
+.dual-fill  { background: #14590f; }
+
+/* both inputs sit on top of each other; only the thumbs catch the mouse */
+.filterpanel .dual-range input[type=range] {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dual-range input[type=range]::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  background: transparent;
+  height: 24px;
+}
+.dual-range input[type=range]::-moz-range-track {
+  background: transparent;
+}
+.dual-range input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 16px; height: 16px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #14590f;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px #0005;
+  cursor: pointer;
+}
+.dual-range input[type=range]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #14590f;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px #0005;
+  cursor: pointer;
+}
+
+/* Styling for the table */
+.stats-table {
+  width: 70%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.stats-table th, .stats-table td {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: center;
+  }
+.stats-table th {
+  background: #f2f2f2;
+  }
+
 
 </style>
 </head>
@@ -502,11 +580,13 @@ button {
 <!--  https://www.w3schools.com/js/js_project_modal_popup.asp -->
 <div id="modal" class="modal-overlay">
   <div class="modal-box">
-    <button id="closeBtn" class="modal-close">×</button>
-    <h3>Applying Geographical Information Systems (GIS) to Allotments in Edinburgh</h3>
-    <p> As MSc Student in GIS and Earth Observation, we conducted a GIS study of allotments in relation to the Scottish Index of Multiple Deprivation (SIMD), primarily focusing on health. 
-    <br> <strong> Explore our website to find:</strong></p>
-    <ul>
+    <button id="closeBtn" class="panel-x" type="button" aria-label="Close">✕</button>    
+    <h3 style="font-size:18px;">Applying Geographical Information Systems (GIS) to Allotments in Edinburgh</h3>
+    <p>
+    As MSc Student in GIS and Earth Observation, we conducted a GIS study of allotments in relation to the Scottish Index of 
+    Multiple Deprivation (SIMD), primarily focusing on health. 
+    <br><strong> Explore our website to find:</strong></p>
+    <ul style="line-height:1.2; padding:-1;">
          <li> An <strong>interactive map</strong> showing City of Edinburgh Council owned allotments & SIMD data analysis. </li>
          <li> Our <strong>fieldwork results</strong>, by clicking on an orange allotment marker on the map. </li>
          <li> Our <strong>findings</strong>, workflow, and statistical analysis. </li>
@@ -539,19 +619,21 @@ button {
   <div id="mapwrap">
     <div id="map"></div>
 
-<!-- Making a panel with information on how to use the map -->
+<!-- Making a panel with information on how to use this map -->
 <aside id="about" class="panel">
+  <button type="button" class="panel-x" id="aboutclose" aria-label="Close">✕</button>
   <h2>How to use this map</h2>
-  <p class="muted">
+  <p class="muted" style="font-size:14px; line-height:1.2;">
     Click an orange allotment marker or boundary to explore its
     details. Zoom in to see the exact boundaries.
   </p>
 </aside>
 
+
 <!-- Details panel that will pop up when the studied allotments will be clicked on (orange ones) -->
 <aside id="details" class="panel">
-    <button id="close" type="button">✕</button>
-    <h2 id="sitename"></h2>
+  <button id="close" class="panel-x" type="button" aria-label="Close">✕</button>    
+  <h2 id="sitename"></h2>
     <div id="sitebody"></div>
     <button type="button" id="reportbtn"
             style="background:#14590f;color:white;margin:8px 20px">
@@ -560,6 +642,27 @@ button {
 </aside>
 
 <!-- adding the layers to the map, created in Javascript -->
+<div id="leftstack">
+
+  <div id="filterpanel" class="filterpanel">
+    <button type="button" class="panel-x" id="filterclose" aria-label="Close filter">✕</button>
+    <strong>Filter by SIMD metrics</strong>
+    <label>Filter by
+      <select id="filtervar"></select>
+    </label>
+
+    <div class="range-values">From <b id="filterlo"></b> to <b id="filterhi"></b></div>
+    <div class="dual-range">
+      <div class="dual-track"></div>
+      <div class="dual-fill" id="filterfill"></div>
+      <input type="range" id="filtermin">
+      <input type="range" id="filtermax">
+    </div>
+
+    <div class="muted filterinfo" id="filtercount"></div>
+    <button type="button" id="filterreset" style="background:#eff2f7">Reset</button>
+  </div>
+
     <div id="layers">
 
 <!-- basemap options, satellite and street -->
@@ -620,33 +723,18 @@ button {
         None
         </label><br>
       <div class="muted" id="zoomhint"></div>
-    </div>
-
-  <div id="filterpanel" class="filterpanel">
-  <strong>Filter the quintile layer</strong>
-  <label>Filter by
-    <select id="filtervar"></select>
-  </label>
-  <label>From: <b id="filterlo"></b>
-    <input type="range" id="filtermin">
-  </label>
-  <label>To: <b id="filterhi"></b>
-    <input type="range" id="filtermax">
-  </label>
-  <div class="muted filterinfo" id="filtercount"></div>
-  <button type="button" id="filterreset" style="background:#eff2f7">Reset</button>
-</div>
-  </div>
-</div>
+      <button type="button" id="filterreopen" style="display:none;background:#eff2f7;margin-top:4px">Show filter</button>
+    </div>      <!-- closes #layers -->
+  </div>        <!-- closes #leftstack -->
+  </div>        <!-- closes #mapwrap -->
+</div>          <!-- closes #MapTab -->
 
 <!-- FINDINGS TAB -->
 <div id="Findings" class="tabcontent">
-    <h1>WORKFLOW</h1>
-    <br>
     <h1>KEY TAKEAWAYS</h1>
     <p style="line-height:1.5">
     In the fieldwork portion of this project, we had casual conversations with anonymous individuals, which has enlightened our research; The conversations 
-    revealed the <strong>psychological and physical health benefits</strong> they have reaped and how being able to care for an allotment has improved their lives. 
+    revealed the <strong>physical and mental health benefits</strong> they have reaped and how being able to care for an allotment has improved their lives. 
     </p>
     <br>
     <p>In conversations with anonymous individuals, we found:</p>
@@ -654,15 +742,26 @@ button {
     <li> Members use their allotment to grow food for themselves, families, and other community members. Some allotments have communal areas for leaving surplus produce. </li>
     <li><strong>Allotments can be used to enrich social lives </strong> in times of poor mental health or sadness. </li> 
     <li> Not all individuals live near the allotment they use. </li> 
+    <li> Allotments provide valuable mental and physical health benefits </li>
     </ul> 
     <p style="line-height:1.5"> 
-    While the GIS data does not explicitly showcase these findings, it is more important to be on the ground and listen to the users because the human aspect of research comes from the roots. 
-    This is a complex issue. There are additional barriers to allotments, including cost, waitlist, accessibility, and time limiting factors. 
+    While the GIS data does not explicitly showcase these findings, 
+    considering the human element of allotment-use is important. 
+    <br> Throughout our studies, we found that allotment access is a complex issue. 
+    Simply living near an allotment is likely not enough to improve your mental or physical health. 
+    It is also more complex when it considering who uses allotments, 
+    as it is not always those who are closest to them. 
+    <br>Allotment use and access is also a problem of availability, cost, waitlists, and time.
     <br>
-    Our data shows that having an allotment nearby, does not necessarily indicate that those who live near it use it. In some instances, SIMD zones surrounding allotments have poor health metrics. 
-    This is something that should be considered when considering <strong>how allotments are allocated, managed, and distributed throughout the city</strong>. 
+    In some instances, SIMD zones surrounding allotments have poor health metrics. 
+    This is something that should be considered when 
+    considering <strong>how allotments are allocated, managed, and distributed 
+    throughout the city</strong>. 
     <br> 
-    <str>Further studies could explore the domains of other specific health data that we did not have access to, such as individual health outcomes and longitudinal studies of communities.
+    <str>Further studies could explore the domains of other specific health data that 
+    we did not have access to, 
+    such as individual health outcomes and longitudinal 
+    studies of communities (relating to allotment and non-allotment holders)
     </p>
     <div style="display:flex; gap:1rem; justify-content:center; text-align:center;">    <figure style="width:30%; margin:0;">
         <img src="photos/03_prestonfield_park/IMG_1128.jpeg" alt="Entrance at Prestonfield Park" style="width:100%; height:auto;">
@@ -687,8 +786,10 @@ button {
 <!-- Matched boxplot analysis accordion -->
     <button class="accordion">MATCHED BOXPLOT ANALYSIS</button>
     <div class="accordion-panel">
-    <p> These boxplots were created with the number of sites matched in each rank (e.g. number of allotment SIMD zones 
+    <p style="line-height:1.5">
+    These boxplots were created with the number of sites matched in each rank (e.g. number of allotment SIMD zones 
     matched with the number of SIMD zones outside of allotment access). 
+    <br> <br>
     There was not a different found between presence of allotments, nor per rank on either health indicies. 
     Subsamples were run 1000 times.  
     <div class="figure-row">
@@ -708,34 +809,52 @@ button {
     zones with and without allotments per health rank.
 </figcaption>
     </figure>
-    <p> The results from running subsamples 1000 times: 
+    </div>
+    <br>
+    <p style="line-height:1.5">
+    The results from running subsamples 1000 times: 
     18 and 23% of subsamples have a significant p value < 0.05, 
     indicating no consistent difference between SIMD datazones with and without allotments. 
-    <table> 
+    </p>
+    <br>
+<table class="stats-table">
+  <thead>
     <tr>
-    <th>Metric</th>
-    <th>Median P</th>
-    <th>% subsamples p<0.05</th>
-    <th>95% range of P</th>
+      <th>Metric</th>
+      <th>Median p-value</th>
+      <th>Subsamples with p &lt; 0.05 (%)</th>
+      <th>95% range of p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>HLTHDPRSPC</td>
+      <td>0.143</td>
+      <td>18</td>
+      <td>0.009 – 0.743</td>
     </tr>
     <tr>
-    <td>HLTHDPRSPC</td>
-    <td>0.143</td>
-    <td>18</td>
-    <td>0.009 - 0.743</td>
+      <td>HLTHEMERGS</td>
+      <td>0.128</td>
+      <td>23.1</td>
+      <td>0.009 – 0.674</td>
     </tr>
-    <tr>
-    <td>HLTHEMERGS</td>
-    <td>0.128</td>
-    <td>23.1</td>
-    <td>0.009 - 0.674</td>
-    </tr>
-    </div>
+  </tbody>
+</table>
+    <br>
     </div>
 
 <!-- Violin plots accordion --> 
     <button class="accordion">VIOLIN PLOTS</button>
     <div class="accordion-panel">
+    <p style="line-height:1.5">
+    The Violin plots support hotspot analysis for income and employment ranks. 
+    They also show that allotments and non-allotments are distributed similarly in Edinburgh. 
+    Additionally, allotments are distributed relatively evenly between employment and income ranks
+    <br> <br>
+    The 10 sites we visited are evenly distributed (shown via hotspot analysis as well)
+    and the statistical tests show that this is reflective of the other 27 sites. 
+    </p>
     <div class="figure-row">
     <figure>
     <img src="stats_photos/Emp_allot_violin.jpeg" alt="Employee Allotment Violin Analysis">
@@ -746,20 +865,23 @@ button {
     <figcaption>Fig.4 - Income & Allotment Violin Analysis.</figcaption>
     </figure>
     </div>
+    <br>
     </div>
 
 <!-- Spearman's Rank Accordion -->
     <button class="accordion">SPEARMAN'S RANK CORRELATIONS</button>
     <div class="accordion-panel">
-    <p> Significance of the 
+    <p style="line-height:1.5">
+    Significance of the 
     emergencies by employment rank (Figure 5), emergencies by income rank (Figure 6)), 
     prescription percentages by employment rank (Figure 7), 
     and prescripton percentages by income rank (Figure 8). 
+    <br> <br>
     The blue represents individual points and the solid red line represents a 
     LOESS (locally estimated scatterplot smoothing) 
     trend curve, with the shaded band indicating the 
     95% confidence interval.
-    <br> 
+    <br> <br>
     Overall, there is a negative relationshio shown between the health metrics of emergencies and prescription percentages.
     Income and employment are strongly correlated with each health indicies. 
     <div class="figure-row">
@@ -779,11 +901,25 @@ button {
     <img src="stats_photos/Health_emp.jpeg" alt="Health & Employment Correlation">
     <figcaption>Fig.7 - Depression & Anxiety Medication (%) & Employment Spearman's Rank Correlation.</figcaption>
     </figure>
+    <figure>
     <img src="stats_photos/Health_inctry.jpeg" alt="Emergency & Employment Rank Correlation">
     <figcaption>Fig.8 - Emergency Stays in Hospital & Employment Rank Spearman's Rank Correlation.</figcaption>
     </figure>
     </div>
     </div>
+
+  <div>
+  <br>
+    <h1>WORKFLOW</h1> 
+    <figure> 
+    <img src="photos/workflow.png" alt="Project workflow diagram" style="width:90%; align: center;">
+    <br> 
+    <p style="line-height:1.5">
+    This is our workflow that we followed throughout our project. Each member took on different tasks and followed our project
+    management guidelines. </p>
+  </div>
+
+    
 </div>
 
 <!-- SEARCH TAB -->
@@ -1316,8 +1452,22 @@ function updateFilterSliders() {
 
 function updateFilterText() {
   const sel = filterSel[filterVar];
+  const r = filterRange[filterVar];
   document.getElementById('filterlo').textContent = fmtVal(sel[0], filterVar);
   document.getElementById('filterhi').textContent = fmtVal(sel[1], filterVar);
+
+  // draw the green bar between the two handles (8px = half the thumb width)
+  const span = (r.max - r.min) || 1;
+  const a = (sel[0] - r.min) / span;
+  const b = (sel[1] - r.min) / span;
+  const fill = document.getElementById('filterfill');
+  fill.style.left  = 'calc(8px + (100% - 16px) * ' + a + ')';
+  fill.style.right = 'calc(8px + (100% - 16px) * ' + (1 - b) + ')';
+
+  // if both handles are stacked at the right end, put the "min" one on top so it can still be dragged left
+  filterMinSlider.style.zIndex = a > 0.5 ? 3 : 1;
+  filterMaxSlider.style.zIndex = 2;
+
   if (simdData) {
     const shown = simdData.features.filter(f => passesFilter(f.properties || {})).length;
     document.getElementById('filtercount').textContent =
@@ -1406,9 +1556,11 @@ fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
   .catch(err => console.error('Failed to load SIMD layer:', err));
 
 
-// Show or hide the Health Quintiles data zone layer and its legend
+// Show or hide the Health Quintiles data zone layer and its legend (Claude Sonnet 5.5)
+// and allow users to close it by clicking 'x'
 function showQuintiles(on) {
   document.getElementById('filterpanel').style.display = on ? 'block' : 'none';
+  document.getElementById('filterreopen').style.display = 'none';
   if (on) {
     if (simdLayer) simdLayer.addTo(map);
     simdLegend.addTo(map);
@@ -1417,6 +1569,28 @@ function showQuintiles(on) {
     simdLegend.remove();
   }
 }
+
+// close the filter panel and reset every variable's filter to its full range upon close
+document.getElementById('filterclose').addEventListener('click', () => {
+  Object.keys(filterRange).forEach(field => {
+    filterSel[field] = [filterRange[field].min, filterRange[field].max];
+  });
+  updateFilterSliders();
+  buildSimdLayer();
+
+  document.getElementById('filterpanel').style.display = 'none';
+  document.getElementById('filterreopen').style.display = 'inline-block';
+});
+// bring the filter panel back
+document.getElementById('filterreopen').addEventListener('click', () => {
+  document.getElementById('filterpanel').style.display = 'block';
+  document.getElementById('filterreopen').style.display = 'none';
+});
+
+// close the "How to use this map" box
+document.getElementById('aboutclose').addEventListener('click', () => {
+  document.getElementById('about').style.display = 'none';
+});
 
 // SIMD hotspot analysis layer loading
 // creating a variable with all hotspot files in one  
