@@ -408,17 +408,33 @@ button {
   max-width: 550px;
   max-height: 85vh;
   overflow: auto;
-  padding: 20px;
+  padding: 15px;
   border-radius: 5px;
   position: relative;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-  line-height: 125%;
 }
+
 .modal-box h3,
-.modal-box p {
+.modal-box p,
+.modal-box ul {
   font-size: 15px;
   color: black;
   line-height: 1.2;
+  margin: 0 0 10px 0;
+  padding: 0;            
+}
+
+.modal-box h3 {
+  font-size: 18px;
+}
+
+.modal-box ul {
+  padding-left: 20px;  
+  margin-bottom: 0;
+}
+
+.modal-box li {
+  margin-bottom: 4px;
 }
 
 /* making an accordion for the stats testing results */
@@ -580,18 +596,19 @@ button {
 <!--  https://www.w3schools.com/js/js_project_modal_popup.asp -->
 <div id="modal" class="modal-overlay">
   <div class="modal-box">
-    <button id="closeBtn" class="panel-x" type="button" aria-label="Close">✕</button>    
-    <h3 style="font-size:18px;">Applying Geographical Information Systems (GIS) to Allotments in Edinburgh</h3>
+    <button id="closeBtn" class="panel-x" type="button" aria-label="Close">✕</button>
+    <h3 style="text-align:center;">Allotments & Health in Edinburgh</h3>
     <p>
-    As MSc Student in GIS and Earth Observation, we conducted a GIS study of allotments in relation to the Scottish Index of 
-    Multiple Deprivation (SIMD), primarily focusing on health. 
-    <br><strong> Explore our website to find:</strong></p>
-    <ul style="line-height:1.2; padding:-1;">
-         <li> An <strong>interactive map</strong> showing City of Edinburgh Council owned allotments & SIMD data analysis. </li>
-         <li> Our <strong>fieldwork results</strong>, by clicking on an orange allotment marker on the map. </li>
-         <li> Our <strong>findings</strong>, workflow, and statistical analysis. </li>
-         <li> Our <strong>database</strong>, with information on SIMD zones and allotments, which can be searched and results can be downloaded in CSV or PDF form. </li>
-         <li> <strong>Further readings</strong> on health and allotments.</li>
+      This website explores a GIS study of City of Edinburgh Council owned allotments
+      in relation to the Scottish Index of Multiple Deprivation (SIMD), primarily focusing on health.
+    </p>
+    <p><strong>Explore our website to find:</strong></p>
+    <ul>
+      <li>An <strong>interactive map</strong> showing City of Edinburgh Council owned allotments &amp; SIMD data analysis.</li>
+      <li>Our <strong>fieldwork results</strong>, by clicking on an orange allotment marker on the map.</li>
+      <li>Our <strong>findings</strong>, workflow, and statistical analysis.</li>
+      <li>Our <strong>database</strong>, with information on SIMD zones and allotments, which can be searched and results can be downloaded in CSV or PDF form.</li>
+      <li><strong>Further readings</strong> on health and allotments.</li>
     </ul>
   </div>
 </div>
@@ -600,7 +617,7 @@ button {
 <div id="top_bar">
   <header>
     <h1>GREENSPACES, HEALTH, & ALLOTMENTS</h1>
-    <p>Edinburgh | GIS & Earth Observation | Group 6</p>
+    <p>The University of Edinburgh | MSc GIS & Earth Observation</p>
   </header>
   <button class="tablink"
     onclick="openPage('MapTab', this)"
@@ -881,16 +898,16 @@ button {
     <div class="accordion-panel">
     <p style="line-height:1.5">
     Significance of the 
-    emergencies by employment rank (Figure 5), emergencies by income rank (Figure 6)), 
+    emergencies by employment rank (Figure 5), emergencies by income rank (Figure 6), 
     prescription percentages by employment rank (Figure 7), 
     and prescripton percentages by income rank (Figure 8). 
     <br> <br>
     The blue represents individual points and the solid red line represents a 
-    LOESS (locally estimated scatterplot smoothing) 
+    LOESS (Locally Estimated Scatterplot Smoothing) 
     trend curve, with the shaded band indicating the 
     95% confidence interval.
     <br> <br>
-    Overall, there is a negative relationshio shown between the health metrics of emergencies and prescription percentages.
+    Overall, there is a negative relationship shown between the health metrics of emergencies and prescription percentages.
     Income and employment are strongly correlated with each health indicies. 
     <div class="figure-row">
     <figure>
@@ -917,19 +934,28 @@ button {
     </div>
 
   <div>
-
     <br>
     <h1>WORKFLOW</h1>
     <br> 
     <p style="line-height:1.5">
     This project was completed as a result of multiple different workstreams and data analysis. 
-    Our primary datasets are the Scottish Index of Multiple Deprivation (SIMD), 
-    the City of Edinburgh Open Space Audit (2021), and satellite data acquired from ____. 
     Data was primarily stored in an Oracle Database and analysed in ArcGIS Pro and RStudio.  
     <br> <br> 
-    <figure style="margin-left: auto;margin-right: auto;"> 
-    <img src="photos/workflow.png" alt="Project workflow diagram" style="width:90%;">
-    </figure>
+    <figure style="margin: 0; text-align: center;">
+    <img src="photos/workflow.png" alt="Project workflow diagram" style="width: 90%;">
+    </figure>   
+    <br>
+    <p style="line-height:1.5">
+    <strong>Data Citations:</strong>
+    </p>
+    <p style="line-height:1.8; font-size:15px;">
+    City of Edinburgh Council (2022) Open Space Audit 2016, The City of Edinburgh Council. Available at: https://data.edinburghcouncilmaps.info/datasets/0645deebb7604f5b82a5d1bbbfc444c8_15/explore?location=55.934257%2C-3.252173%2C0.00 (Accessed: October 25, 2026).
+    <br>
+    Ordnance Survey (2024). OS terrain 50 | data products. [online] Ordnance Survey. Available at: https://www.ordnancesurvey.co.uk/products/os-terrain-50.
+    <br>
+    Scottish Government (2020) Scottish Index of Multiple Deprivation, The Scottish Government. Available at: https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/#data (Accessed: October 25, 2026).
+    <br>
+    </p>
   </div>
   </div>   
 </div>
