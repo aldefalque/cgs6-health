@@ -62,7 +62,7 @@ header {
 }
 
 h1 {
-  font-size: 30px;
+  font-size: 45px;
   position: relative;
   text-align: center;
   margin: 0 20px;
@@ -733,7 +733,7 @@ button {
 <div id="Findings" class="tabcontent">
     <h1>KEY TAKEAWAYS</h1>
     <p style="line-height:1.5">
-    In the fieldwork portion of this project, we had casual conversations with anonymous individuals, which has enlightened our research; The conversations 
+    In the fieldwork portion of this project, we had casual conversations with anonymous individuals, which has enlightened our research; the conversations 
     revealed the <strong>physical and mental health benefits</strong> they have reaped and how being able to care for an allotment has improved their lives. 
     </p>
     <br>
@@ -747,21 +747,23 @@ button {
     <p style="line-height:1.5"> 
     While the GIS data does not explicitly showcase these findings, 
     considering the human element of allotment-use is important. 
-    <br> Throughout our studies, we found that allotment access is a complex issue. 
+    <br><br>
+    Throughout our studies, we found that allotment access is a complex issue. 
     Simply living near an allotment is likely not enough to improve your mental or physical health. 
     It is also more complex when it considering who uses allotments, 
     as it is not always those who are closest to them. 
-    <br>Allotment use and access is also a problem of availability, cost, waitlists, and time.
-    <br>
+    <br< <br>
+    Allotment use and access is also a problem of availability, cost, waitlists, and time.
+    <br><br>
     In some instances, SIMD zones surrounding allotments have poor health metrics. 
     This is something that should be considered when 
     considering <strong>how allotments are allocated, managed, and distributed 
-    throughout the city</strong>. 
-    <br> 
+    throughout the city.</strong>. 
+    <br><br>
     <str>Further studies could explore the domains of other specific health data that 
     we did not have access to, 
     such as individual health outcomes and longitudinal 
-    studies of communities (relating to allotment and non-allotment holders)
+    studies of communities (relating to allotment and non-allotment holders).
     </p>
     <div style="display:flex; gap:1rem; justify-content:center; text-align:center;">    <figure style="width:30%; margin:0;">
         <img src="photos/03_prestonfield_park/IMG_1128.jpeg" alt="Entrance at Prestonfield Park" style="width:100%; height:auto;">
@@ -782,7 +784,13 @@ button {
 <!-- accordion adapted from W3 schools -->
     <h1>STATISTICAL TESTING </h1>
     <br>
-
+    <p style="line-height:1.5">
+    Various methods of statistical testing were applied to understand our data more.
+    The statistical analysis was conducted in RStudio, using the tidyverse package. 
+    <br>
+    <strong>Click on the statisitcal tests below to learn more about our results.</strong>
+    <br>
+    <div>
 <!-- Matched boxplot analysis accordion -->
     <button class="accordion">MATCHED BOXPLOT ANALYSIS</button>
     <div class="accordion-panel">
@@ -790,7 +798,7 @@ button {
     These boxplots were created with the number of sites matched in each rank (e.g. number of allotment SIMD zones 
     matched with the number of SIMD zones outside of allotment access). 
     <br> <br>
-    There was not a different found between presence of allotments, nor per rank on either health indicies. 
+    There was not a difference found between presence of allotments, nor per rank on either health indicies. 
     Subsamples were run 1000 times.  
     <div class="figure-row">
     <figure>
@@ -813,7 +821,7 @@ button {
     <br>
     <p style="line-height:1.5">
     The results from running subsamples 1000 times: 
-    18 and 23% of subsamples have a significant p value < 0.05, 
+    18% and 23% of subsamples have a significant p value < 0.05, 
     indicating no consistent difference between SIMD datazones with and without allotments. 
     </p>
     <br>
@@ -853,7 +861,7 @@ button {
     Additionally, allotments are distributed relatively evenly between employment and income ranks
     <br> <br>
     The 10 sites we visited are evenly distributed (shown via hotspot analysis as well)
-    and the statistical tests show that this is reflective of the other 27 sites. 
+    and the statistical tests show that this is reflective of the 37 total sites. 
     </p>
     <div class="figure-row">
     <figure>
@@ -909,18 +917,21 @@ button {
     </div>
 
   <div>
-  <br>
-    <h1>WORKFLOW</h1> 
+
+    <br>
+    <h1>WORKFLOW</h1>
+    <br> 
+    <p style="line-height:1.5">
+    This project was completed as a result of multiple different workstreams and data analysis. 
+    Our primary datasets are the Scottish Index of Multiple Deprivation (SIMD), 
+    the City of Edinburgh Open Space Audit (2021), and satellite data acquired from ____. 
+    Data was primarily stored in an Oracle Database and analysed in ArcGIS Pro and RStudio.  
+    <br> <br> 
     <figure style="margin-left: auto;margin-right: auto;"> 
     <img src="photos/workflow.png" alt="Project workflow diagram" style="width:90%;">
     </figure>
-    <br> 
-    <p style="line-height:1.5">
-    This is our workflow that we followed throughout our project. Each member took on different tasks and followed our project
-    management guidelines. </p>
   </div>
-
-    
+  </div>   
 </div>
 
 <!-- SEARCH TAB -->
