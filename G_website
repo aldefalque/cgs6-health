@@ -62,19 +62,18 @@ header {
 }
 
 h1 {
-  font-size: 45px;
+  font-size: 35px;
   position: relative;
   text-align: center;
   margin: 0 20px;
 }
 
 p {
-  font-size: 20px;
-  margin: 0 20px;
+  font-size: 18px;
+  margin: 0 40px;
   color: black;
   padding: 5px;
 }
-
 
 h2 {
   font-size: 18px;
@@ -448,7 +447,7 @@ button {
   font-weight: 600;
   width: 100%;
   text-align: left;
-  font-size: 20px;
+  font-size: 18px;
   border: none;
   outline: none;
   transition: 0.4s;
@@ -585,7 +584,6 @@ button {
 .stats-table th {
   background: #f2f2f2;
   }
-
 
 </style>
 </head>
@@ -755,7 +753,7 @@ button {
     </p>
     <br>
     <p>In conversations with anonymous individuals, we found:</p>
-    <ul style="font-size: 20px; line-height: 1.5; margin: 8px 20px; padding-left: 40px; color: black;">    
+    <ul style="font-size: 18px; line-height: 1.5; margin: 8px 20px; padding-left: 50px; color: black;">    
     <li> Members use their allotment to grow food for themselves, families, and other community members. Some allotments have communal areas for leaving surplus produce. </li>
     <li><strong>Allotments can be used to enrich social lives </strong> in times of poor mental health or sadness. </li> 
     <li> Not all individuals live near the allotment they use. </li> 
