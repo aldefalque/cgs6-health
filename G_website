@@ -884,9 +884,9 @@ button {
     <div class="accordion-panel">
     <p style="line-height:1.5">
     Significance of the
-    emergencies by employment rank (Figure 5), emergencies by income rank (Figure 6),
-    prescription percentages by employment rank (Figure 7),
-    and prescripton percentages by income rank (Figure 8).
+    emergencies by income rank (Figure 5), emergencies by employment rank (Figure 6),
+    prescription percentages by income rank (Figure 7),
+    and prescripton percentages by employment rank (Figure 8).
     <br> <br>
     The blue represents individual points and the solid red line represents a
     LOESS (Locally Estimated Scatterplot Smoothing)
@@ -897,24 +897,24 @@ button {
     Income and employment are strongly correlated with each health indicies.
     <div class="figure-row">
     <figure>
-    <img src="stats_photos/Emergency_emp.jpeg" alt="Emergency & Employment Rank Correlation">
-    <figcaption>Fig.5 - Emergency Stays in Hospital & Employment Rank Spearman's Rank Correlation.</figcaption>
+    <img src="stats_photos/Emergency_emp.jpeg" alt="Emergency & Income Rank Correlation">
+    <figcaption>Fig.5 - Emergency Stays in Hospital & Income Rank Spearman's Rank Correlation.</figcaption>
     </figure>
     <br>
     <figure>
-    <img src="stats_photos/Emergency_emp3.jpeg" alt="Emergency & Income Rank Correlation">
-    <figcaption>Fig.6 - Emergency Stays in Hospital & Income Rank Spearman's Rank Correlation.</figcaption>
+    <img src="stats_photos/Emergency_emp3.jpeg" alt="Emergency & Employment Rank Correlation">
+    <figcaption>Fig.6 - Emergency Stays in Hospital & Employment Rank Spearman's Rank Correlation.</figcaption>
     </figure>
     </div>
     <br>
     <div class="figure-row">
     <figure>
-    <img src="stats_photos/Health_emp.jpeg" alt="Health & Employment Correlation">
-    <figcaption>Fig.7 - Depression & Anxiety Medication (%) & Employment Spearman's Rank Correlation.</figcaption>
+    <img src="stats_photos/Health_inctry.jpeg" alt="Prescription (%) & Income Rank Correlation">
+    <figcaption>Fig.7 - Depression, Anxiety, & Psychosis Medication (%) & Income Rank Spearman's Rank Correlation.</figcaption>
     </figure>
     <figure>
-    <img src="stats_photos/Health_inctry.jpeg" alt="Emergency & Employment Rank Correlation">
-    <figcaption>Fig.8 - Emergency Stays in Hospital & Employment Rank Spearman's Rank Correlation.</figcaption>
+    <img src="stats_photos/Health_emp.jpeg" alt="Presciption (%) & Employment Correlation">
+    <figcaption>Fig.8 - Depression, Anxiety, & Psychosis Medication (%) & Employment Spearman's Rank Correlation.</figcaption>
     </figure>
     </div>
     </div>
