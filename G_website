@@ -752,7 +752,7 @@ button {
     <br><br>
     Throughout our studies, we found that allotment access is a complex issue.
     Simply living near an allotment is likely not enough to improve your mental or physical health.
-    It is also more complex when it considering who uses allotments,
+    It is also more complex when considering who uses allotments,
     as it is not always those who are closest to them.
     <br< <br>
     Allotment use and access is also a problem of availability, cost, waitlists, and time.
@@ -760,7 +760,7 @@ button {
     In some instances, SIMD zones surrounding allotments have poor health metrics.
     This is something that should be considered when
     considering <strong>how allotments are allocated, managed, and distributed
-    throughout the city.</strong>.
+    throughout the city.</strong>
     <br><br>
     Further studies could explore the domains of other specific health data that
     we did not have access to,
@@ -859,7 +859,7 @@ button {
     <button class="accordion">VIOLIN PLOTS</button>
     <div class="accordion-panel">
     <p style="line-height:1.5">
-    The Violin plots support hotspot analysis for income and employment ranks.
+    The violin plots support hotspot analysis for income and employment ranks.
     They also show that allotments and non-allotments are distributed similarly in Edinburgh.
     Additionally, allotments are distributed relatively evenly between employment and income ranks
     <br> <br>
