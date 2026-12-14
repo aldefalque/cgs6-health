@@ -30,7 +30,6 @@ print('''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 <style>
-
 /* WEBSITE STYLING */
 
 * {
@@ -62,7 +61,7 @@ header {
 }
 
 h1 {
-  font-size: 35px;
+  font-size: 30px;
   position: relative;
   text-align: center;
   margin: 0 20px;
@@ -172,11 +171,6 @@ button {
   padding: 7px 9px;
 }
 
-#close {
-  float: right;
-  background: #eff2f7;
-}
-
 /* closing panel */
 .panel-x {
   float: right;
@@ -259,7 +253,7 @@ button {
 .figure-row {
   display: flex;
   gap: 1em;
-  margin:auto;
+  margin: auto;
   width: 90%;
 }
 .figure-row figure {
@@ -272,14 +266,12 @@ button {
   height: auto;
 }
 
-/*  TOP NAVIGATION BAR */
+/* TOP NAVIGATION BAR */
 #top_bar {
   display: flex;
   align-items: center;
-  gap: 0;
   padding: 0 20px;
   background: #14590f;
-  border-bottom: none;
   position: relative;
   z-index: 900;
 }
@@ -308,8 +300,6 @@ button {
 }
 
 #top_bar .tablink {
-  float: none;
-  width: auto;
   background: transparent;
   border-radius: 0;
   font-size: 20px;
@@ -327,7 +317,7 @@ button {
   border-bottom: 3px solid white;
 }
 
-/* AL - HOTSPOT LEGEND */
+/* Hotspot legend styling */
 .hotspot-legend {
   background: white;
   padding: 12px 15px;
@@ -366,7 +356,7 @@ button {
   }
 }
 
-/* AL - ALLOTMENT INFORMATION PANEL */
+/* Allotment information panel styling */
 
 #sitebody summary {
   cursor: pointer;
@@ -420,7 +410,7 @@ button {
   color: black;
   line-height: 1.2;
   margin: 0 0 10px 0;
-  padding: 0;            
+  padding: 0;
 }
 
 .modal-box h3 {
@@ -428,7 +418,7 @@ button {
 }
 
 .modal-box ul {
-  padding-left: 20px;  
+  padding-left: 20px;
   margin-bottom: 0;
 }
 
@@ -524,7 +514,7 @@ button {
   border-radius: 2px;
 }
 .dual-track { left: 0; right: 0; background: #d8dde6; }
-.dual-fill  { background: #14590f; }
+.dual-fill { background: #14590f; }
 
 /* both inputs sit on top of each other; only the thumbs catch the mouse */
 .filterpanel .dual-range input[type=range] {
@@ -584,14 +574,12 @@ button {
 .stats-table th {
   background: #f2f2f2;
   }
-
 </style>
 </head>
 
 <body>
-
 <!-- adding a modal popup to open the website to explain what it is, adapted from W3 Schools -->
-<!--  https://www.w3schools.com/js/js_project_modal_popup.asp -->
+<!-- https://www.w3schools.com/js/js_project_modal_popup.asp -->
 <div id="modal" class="modal-overlay">
   <div class="modal-box">
     <button id="closeBtn" class="panel-x" type="button" aria-label="Close">✕</button>
@@ -626,7 +614,7 @@ button {
     onclick="openPage('Query', this)">SEARCH</button>
   <button class="tablink"
     onclick="openPage('Citations', this)">FURTHER READING</button>
-<button class="tablink" id="openBtn" type="button">ABOUT</button>
+  <button class="tablink" id="openBtn" type="button">ABOUT</button>
 </div>
 
 <!-- MAP TAB -->
@@ -644,10 +632,9 @@ button {
   </p>
 </aside>
 
-
 <!-- Details panel that will pop up when the studied allotments will be clicked on (orange ones) -->
 <aside id="details" class="panel">
-  <button id="close" class="panel-x" type="button" aria-label="Close">✕</button>    
+  <button id="close" class="panel-x" type="button" aria-label="Close">✕</button>
   <h2 id="sitename"></h2>
     <div id="sitebody"></div>
     <button type="button" id="reportbtn"
@@ -695,11 +682,11 @@ button {
 
 <!-- allotment layers, with only the study allotments checked at first -->
       <hr>
-      <strong> Allotments</strong><br>
+      <strong>Allotments</strong><br>
       <label>
         <input type="checkbox" id="allotmentsToggle" checked>
         Study Allotments
-      </label> <br>
+      </label><br>
 
       <label>
         <input type="checkbox" id="otherAllotmentsToggle">
@@ -748,39 +735,40 @@ button {
 <div id="Findings" class="tabcontent">
     <h1>KEY TAKEAWAYS</h1>
     <p style="line-height:1.5">
-    In the fieldwork portion of this project, we had casual conversations with anonymous individuals, which has enlightened our research; the conversations 
-    revealed the <strong>physical and mental health benefits</strong> they have reaped and how being able to care for an allotment has improved their lives. 
+    In the fieldwork portion of this project, we had casual conversations with anonymous individuals, which has enlightened our research; the conversations
+    revealed the <strong>physical and mental health benefits</strong> they have reaped and how being able to care for an allotment has improved their lives.
     </p>
     <br>
     <p>In conversations with anonymous individuals, we found:</p>
-    <ul style="font-size: 18px; line-height: 1.5; margin: 8px 20px; padding-left: 50px; color: black;">    
+    <ul style="font-size: 18px; line-height: 1.5; margin: 8px 20px; padding-left: 50px; color: black;">
     <li> Members use their allotment to grow food for themselves, families, and other community members. Some allotments have communal areas for leaving surplus produce. </li>
-    <li><strong>Allotments can be used to enrich social lives </strong> in times of poor mental health or sadness. </li> 
-    <li> Not all individuals live near the allotment they use. </li> 
-    <li> Allotments provide valuable mental and physical health benefits </li>
-    </ul> 
-    <p style="line-height:1.5"> 
-    While the GIS data does not explicitly showcase these findings, 
-    considering the human element of allotment-use is important. 
+    <li><strong>Allotments can be used to enrich social lives </strong> in times of poor mental health or sadness. </li>
+    <li> Not all individuals live near the allotment they use. </li>
+    <li> Allotments provide valuable mental and physical health benefits. </li>
+    </ul>
+    <p style="line-height:1.5">
+    While the GIS data does not explicitly showcase these findings,
+    considering the human element of allotment-use is important.
     <br><br>
-    Throughout our studies, we found that allotment access is a complex issue. 
-    Simply living near an allotment is likely not enough to improve your mental or physical health. 
-    It is also more complex when it considering who uses allotments, 
-    as it is not always those who are closest to them. 
+    Throughout our studies, we found that allotment access is a complex issue.
+    Simply living near an allotment is likely not enough to improve your mental or physical health.
+    It is also more complex when it considering who uses allotments,
+    as it is not always those who are closest to them.
     <br< <br>
     Allotment use and access is also a problem of availability, cost, waitlists, and time.
     <br><br>
-    In some instances, SIMD zones surrounding allotments have poor health metrics. 
-    This is something that should be considered when 
-    considering <strong>how allotments are allocated, managed, and distributed 
-    throughout the city.</strong>. 
+    In some instances, SIMD zones surrounding allotments have poor health metrics.
+    This is something that should be considered when
+    considering <strong>how allotments are allocated, managed, and distributed
+    throughout the city.</strong>.
     <br><br>
-    <str>Further studies could explore the domains of other specific health data that 
-    we did not have access to, 
-    such as individual health outcomes and longitudinal 
+    Further studies could explore the domains of other specific health data that
+    we did not have access to,
+    such as individual health outcomes and longitudinal
     studies of communities (relating to allotment and non-allotment holders).
     </p>
-    <div style="display:flex; gap:1rem; justify-content:center; text-align:center;">    <figure style="width:30%; margin:0;">
+    <div style="display:flex; gap:1rem; justify-content:center; text-align:center;">
+    <figure style="width:30%; margin:0;">
         <img src="photos/03_prestonfield_park/IMG_1128.jpeg" alt="Entrance at Prestonfield Park" style="width:100%; height:auto;">
         <figcaption>Image 1: Entrance to Prestonfield Park, where members have moved planters and created a welcoming path.</figcaption>
     </figure>
@@ -801,7 +789,7 @@ button {
     <br>
     <p style="line-height:1.5">
     Various methods of statistical testing were applied to understand our data more.
-    The statistical analysis was conducted in RStudio, using the tidyverse package. 
+    The statistical analysis was conducted in RStudio, using the tidyverse package.
     <br>
     <strong>Click on the statisitcal tests below to learn more about our results.</strong>
     <br>
@@ -810,34 +798,34 @@ button {
     <button class="accordion">MATCHED BOXPLOT ANALYSIS</button>
     <div class="accordion-panel">
     <p style="line-height:1.5">
-    These boxplots were created with the number of sites matched in each rank (e.g. number of allotment SIMD zones 
-    matched with the number of SIMD zones outside of allotment access). 
+    These boxplots were created with the number of sites matched in each rank (e.g. number of allotment SIMD zones
+    matched with the number of SIMD zones outside of allotment access).
     <br> <br>
-    There was not a difference found between presence of allotments, nor per rank on either health indicies. 
-    Subsamples were run 1000 times.  
+    There was not a difference found between presence of allotments, nor per rank on either health indicies.
+    Subsamples were run 1000 times.
     <div class="figure-row">
     <figure>
     <img src="stats_photos/mental_health_matched.png" alt="Mental Health & Allotment Boxplot Matched Analysis">
     <figcaption>Fig.1 - Percentage of Prescribed Depression & Anxiety Medication by Allotment Prescence (Matched Sites).
-    Boxplots showing the median and interquartile range (IQR), 
-    overlaid with jittered points of the 
-    prescribed for zones with and without allotments per health rank. 
+    Boxplots showing the median and interquartile range (IQR),
+    overlaid with jittered points of the
+    prescribed for zones with and without allotments per health rank.
     </figcaption>
     </figure>
     <figure>
     <img src="stats_photos/Emergencies_matched.png" alt="Emergencies & Allotment Boxplot Matched Analysis">
-    <figcaption>Fig.2 - Emergency Stays in Hospital by Allotment Presence (Matched Sites): 
-    Boxplots showing the median and interquartile range (IQR), 
-    overlaid with jittered points of the emergencies for 
+    <figcaption>Fig.2 - Emergency Stays in Hospital by Allotment Presence (Matched Sites):
+    Boxplots showing the median and interquartile range (IQR),
+    overlaid with jittered points of the emergencies for
     zones with and without allotments per health rank.
 </figcaption>
     </figure>
     </div>
     <br>
     <p style="line-height:1.5">
-    The results from running subsamples 1000 times: 
-    18% and 23% of subsamples have a significant p value < 0.05, 
-    indicating no consistent difference between SIMD datazones with and without allotments. 
+    The results from running subsamples 1000 times:
+    18% and 23% of subsamples have a significant p value < 0.05,
+    indicating no consistent difference between SIMD datazones with and without allotments.
     </p>
     <br>
 <table class="stats-table">
@@ -867,16 +855,16 @@ button {
     <br>
     </div>
 
-<!-- Violin plots accordion --> 
+<!-- Violin plots accordion -->
     <button class="accordion">VIOLIN PLOTS</button>
     <div class="accordion-panel">
     <p style="line-height:1.5">
-    The Violin plots support hotspot analysis for income and employment ranks. 
-    They also show that allotments and non-allotments are distributed similarly in Edinburgh. 
+    The Violin plots support hotspot analysis for income and employment ranks.
+    They also show that allotments and non-allotments are distributed similarly in Edinburgh.
     Additionally, allotments are distributed relatively evenly between employment and income ranks
     <br> <br>
     The 10 sites we visited are evenly distributed (shown via hotspot analysis as well)
-    and the statistical tests show that this is reflective of the 37 total sites. 
+    and the statistical tests show that this is reflective of the 37 total sites.
     </p>
     <div class="figure-row">
     <figure>
@@ -895,18 +883,18 @@ button {
     <button class="accordion">SPEARMAN'S RANK CORRELATIONS</button>
     <div class="accordion-panel">
     <p style="line-height:1.5">
-    Significance of the 
-    emergencies by employment rank (Figure 5), emergencies by income rank (Figure 6), 
-    prescription percentages by employment rank (Figure 7), 
-    and prescripton percentages by income rank (Figure 8). 
+    Significance of the
+    emergencies by employment rank (Figure 5), emergencies by income rank (Figure 6),
+    prescription percentages by employment rank (Figure 7),
+    and prescripton percentages by income rank (Figure 8).
     <br> <br>
-    The blue represents individual points and the solid red line represents a 
-    LOESS (Locally Estimated Scatterplot Smoothing) 
-    trend curve, with the shaded band indicating the 
+    The blue represents individual points and the solid red line represents a
+    LOESS (Locally Estimated Scatterplot Smoothing)
+    trend curve, with the shaded band indicating the
     95% confidence interval.
     <br> <br>
     Overall, there is a negative relationship shown between the health metrics of emergencies and prescription percentages.
-    Income and employment are strongly correlated with each health indicies. 
+    Income and employment are strongly correlated with each health indicies.
     <div class="figure-row">
     <figure>
     <img src="stats_photos/Emergency_emp.jpeg" alt="Emergency & Employment Rank Correlation">
@@ -934,28 +922,30 @@ button {
   <div>
     <br>
     <h1>WORKFLOW</h1>
-    <br> 
+    <br>
     <p style="line-height:1.5">
-    This project was completed as a result of multiple different workstreams and data analysis. 
-    Data was primarily stored in an Oracle Database and analysed in ArcGIS Pro and RStudio.  
-    <br> <br> 
+    This project was completed as a result of multiple different workstreams and data analysis.
+    Data was primarily stored in an Oracle Database and analysed in ArcGIS Pro and RStudio.
+    <br> <br>
     <figure style="margin: 0; text-align: center;">
     <img src="photos/workflow.png" alt="Project workflow diagram" style="width: 90%;">
-    </figure>   
+    </figure>
     <br>
     <p style="line-height:1.5">
     <strong>Data Citations:</strong>
     </p>
     <p style="line-height:1.8; font-size:15px;">
-    City of Edinburgh Council (2022) Open Space Audit 2016, The City of Edinburgh Council. Available at: https://data.edinburghcouncilmaps.info/datasets/0645deebb7604f5b82a5d1bbbfc444c8_15/explore?location=55.934257%2C-3.252173%2C0.00 (Accessed: October 25, 2026).
+    City of Edinburgh Council (2022) Open Space Audit 2016, The City of Edinburgh Council. Available at: https://data.edinburghcouncilmaps.info/datasets/0645deebb7604f5b82a5d1bbbfc444c8_15/explore?location=55.934257%2C-3.252173%2C0.00 
+    <br>
+    Copernicus Data Space Ecosystem (2026) Copernicus Browser: Sentinel-2 L2A imagery. Available at: https://browser.dataspace.copernicus.eu/ 
     <br>
     Ordnance Survey (2024). OS terrain 50 | data products. [online] Ordnance Survey. Available at: https://www.ordnancesurvey.co.uk/products/os-terrain-50.
     <br>
-    Scottish Government (2020) Scottish Index of Multiple Deprivation, The Scottish Government. Available at: https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/#data (Accessed: October 25, 2026).
+    Scottish Government (2020) Scottish Index of Multiple Deprivation, The Scottish Government. Available at: https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/#data 
     <br>
     </p>
   </div>
-  </div>   
+  </div>
 </div>
 
 <!-- SEARCH TAB -->
@@ -1022,12 +1012,10 @@ print('''
 
 <!-- end of HTML -->
 <script>
-
 const OUTLINE_ZOOM = 14;
 const $ = selector => document.querySelector(selector);
 
-
-// Javascript for the modal popup when the website opens. Adapted from W3 schools 
+// Javascript for the modal popup when the website opens. Adapted from W3 schools
 const modal = document.getElementById("modal");
 const openBtn = document.getElementById("openBtn");
 const closeBtn = document.getElementById("closeBtn");
@@ -1043,14 +1031,14 @@ function closeModal() {
 openBtn.addEventListener("click", openModal);
 closeBtn.addEventListener("click", closeModal);
 
-// Close the modal box when clicking outside of it 
+// Close the modal box when clicking outside of it
 modal.addEventListener("click", function (event) {
   if (event.target === modal) {
     closeModal();
   }
 });
 
-// Can also close the modal box when clicking escape  
+// Can also close the modal box when clicking escape
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") {
     closeModal();
@@ -1082,22 +1070,17 @@ for (i = 0; i < acc.length; i++) {
 
 // Website tab functionality
 // Adapted from W3Schools and edited with Claude Sonnet 5.5
-
 function openPage(pageName, elmnt) {
   var i, tabcontent, tablinks;
-
   tabcontent = document.getElementsByClassName("tabcontent");
-
   for (i = 0; i < tabcontent.length; i++) {
     tabcontent[i].style.display = "none";
   }
-
   tablinks = document.getElementsByClassName("tablink");
   for (i = 0; i < tablinks.length; i++) {
     tablinks[i].classList.remove("active");
   }
   document.getElementById(pageName).style.display = "block";
-
   elmnt.classList.add("active");
 }
 
@@ -1105,7 +1088,6 @@ function openPage(pageName, elmnt) {
 document.getElementById("defaultOpen").click();
 
 // Embedding the citations.txt file
-
 fetch("citations.txt", { cache: "no-store" })
   .then(r => r.text())
   .then(text => {
@@ -1151,7 +1133,6 @@ fetch("citations.txt", { cache: "no-store" })
     label.append(cb, " " + name);
     box.append(label);
   });
-
   const boxes = () => Array.from(box.querySelectorAll("input[type=checkbox]"));
   document.getElementById("pdfall").addEventListener("click", () => boxes().forEach(cb => cb.checked = true));
   document.getElementById("pdfnone").addEventListener("click", () => boxes().forEach(cb => cb.checked = false));
@@ -1200,16 +1181,13 @@ fetch("citations.txt", { cache: "no-store" })
     const sel = getSelection();
     if (!sel) return;
     const { chosen, rows } = sel;
-
     if (!window.jspdf || !window.jspdf.jsPDF) {
       msg.textContent = "PDF library did not load. Check your internet connection.";
       return;
     }
-
     const doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
     doc.setFontSize(14);
     doc.text("Edinburgh Allotments & Health - Group 6", 40, 30);
-
     doc.autoTable({
       head: [chosen.map(i => headers[i])],
       body: rows,
@@ -1219,14 +1197,13 @@ fetch("citations.txt", { cache: "no-store" })
       horizontalPageBreak: true,
       horizontalPageBreakRepeat: 0
     });
-
     doc.save("group6_search_results.pdf");
     msg.textContent = "Downloaded " + rows.length + " records (PDF).";
   });
 })();
 
-// key for characters 
-// Setting popups up 
+// key for characters
+// Setting popups up
 const ESCAPES = {
   '&': '&amp;',
   '<': '&lt;',
@@ -1256,15 +1233,12 @@ function photoGallery(photos = []) {
   if (!photos.length) {
     return '<p class="muted">Photos not available.</p>';
   }
-
   const links = photos.map(url => {
     const href = encodeURI(url);
-
     return `<a href="${href}" target="_blank" rel="noopener">
       <img loading="lazy" src="${href}" alt="Field photograph">
     </a>`;
   });
-
   return `<div class="gallery">${links.join('')}</div>`;
 }
 
@@ -1278,13 +1252,12 @@ function popupHTML(p, { withHint = false } = {}) {
 }
 
 // Loading basemap & map layers
-
 // setting initial map view
 const map = L.map('map', {
   zoomControl: false
 }).setView([55.95, -3.21], 12);
 
-// adding zoom control 
+// adding zoom control
 L.control.zoom({
   position: 'bottomright'
 }).addTo(map);
@@ -1293,7 +1266,7 @@ L.control.zoom({
 map.createPane('hotspots');
 map.getPane('hotspots').style.zIndex = 350;
 
-// loading basemaps, adding attributions to appear 
+// loading basemaps, adding attributions to appear
 const basemaps = {
   street: L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -1318,7 +1291,6 @@ let activeBasemap = basemaps.satellite.addTo(map);
 document.querySelectorAll('input[name=basemap]').forEach(input => {
   input.addEventListener('change', e => {
     map.removeLayer(activeBasemap);
-
     activeBasemap = basemaps[e.target.value]
       .addTo(map)
       .bringToBack();
@@ -1326,7 +1298,6 @@ document.querySelectorAll('input[name=basemap]').forEach(input => {
 });
 
 // General SIMD Layer, edited with Claude Sonnet 5.5
-
 map.createPane('simdzones');
 map.getPane('simdzones').style.zIndex = 330;
 
@@ -1337,7 +1308,7 @@ const SIMD_LABEL = 'SIMD Health Quintiles';
 // used https://colorbrewer2.org/#type=sequential&scheme=GnBu&n=5 to help select colour gradient for SIMD layer and have a colourblind friendly palette
 const SIMD_COLOURS = ['#810f7c', '#8856a7', '#8c96c6', '#b3cde3', '#edf8fb'];
 
-// creating constant for legend values 
+// creating constant for legend values
 const SIMD_LABELS = [
   '1 (Most Deprived 20%)',
   '2',
@@ -1363,7 +1334,7 @@ function simdStyle(feature) {
   };
 }
 
-//creating the legend for general SIMD layer 
+//creating the legend for general SIMD layer
 function buildSimdLegend() {
   let html = '<strong>' + escapeHTML(SIMD_LABEL) + '</strong><br>';
   SIMD_COLOURS.forEach((c, i) => {
@@ -1389,9 +1360,9 @@ const simdLegendHTML = buildSimdLegend();
 const FILTER_VARS = {
   Hlth_Quintile: 'SIMD health quintile (1 = most deprived)',
   HlthRank: 'Health Ranking (1 = most deprived)',
-  Rankv2:        'Overall SIMD rank (1 = most deprived)',
-  HlthDprsPc:    'Prescriptions for anxiety, depression or psychosis (%)',
-  HlthEmergS:    'Emergency admissions ratio'
+  Rankv2: 'Overall SIMD rank (1 = most deprived)',
+  HlthDprsPc: 'Prescriptions for anxiety, depression or psychosis (%)',
+  HlthEmergS: 'Emergency admissions ratio'
 };
 
 let simdData = null;
@@ -1412,7 +1383,6 @@ function numVal(props, field) {
   if (cleaned === '') return NaN;
   return Number(cleaned);
 }
-
 
 // work out the min, max and step for every variable from the loaded data
 function computeFilterRanges(data) {
@@ -1497,13 +1467,12 @@ function updateFilterText() {
   const a = (sel[0] - r.min) / span;
   const b = (sel[1] - r.min) / span;
   const fill = document.getElementById('filterfill');
-  fill.style.left  = 'calc(8px + (100% - 16px) * ' + a + ')';
+  fill.style.left = 'calc(8px + (100% - 16px) * ' + a + ')';
   fill.style.right = 'calc(8px + (100% - 16px) * ' + (1 - b) + ')';
 
   // if both handles are stacked at the right end, put the "min" one on top so it can still be dragged left
   filterMinSlider.style.zIndex = a > 0.5 ? 3 : 1;
   filterMaxSlider.style.zIndex = 2;
-
   if (simdData) {
     const shown = simdData.features.filter(f => passesFilter(f.properties || {})).length;
     document.getElementById('filtercount').textContent =
@@ -1554,7 +1523,6 @@ function quintilesSelected() {
 function buildSimdLayer() {
   if (!simdData) return;
   if (simdLayer) map.removeLayer(simdLayer);
-
   simdLayer = L.geoJSON(simdData, {
     style: simdStyle,
     pane: 'simdzones',
@@ -1564,8 +1532,8 @@ function buildSimdLayer() {
       l.bindPopup(
         '<b>' + escapeHTML(s.DZName || 'Data zone') + '</b><br>' +
         escapeHTML(SIMD_LABEL) + ': ' + escapeHTML(s[SIMD_FIELD]) + '<br>' +
-        'SIMD rank: ' + escapeHTML(s.Rankv2) + '<br>' +
-        'Prescribed drugs for anxiety, depression or psychosis: ' + escapeHTML(s.HlthDprsPc) + '%<br>' +
+        'Overall SIMD rank: ' + escapeHTML(s.Rankv2) + '<br>' +
+        'Prescribed drugs for anxiety, depression or psychosis: ' + escapeHTML(s.HlthDprsPc) + '<br>' +
         'Emergency admissions ratio: ' + escapeHTML(s.HlthEmergS)
       );
       l.on({
@@ -1574,7 +1542,6 @@ function buildSimdLayer() {
       });
     }
   });
-
   if (quintilesSelected()) simdLayer.addTo(map);
 }
 
@@ -1590,7 +1557,6 @@ fetch('GEOJSON/simd_edi_condensed.geojson', { cache: "no-store" })
     if (quintilesSelected()) simdLegend.addTo(map);
   })
   .catch(err => console.error('Failed to load SIMD layer:', err));
-
 
 // Show or hide the Health Quintiles data zone layer and its legend (Claude Sonnet 5.5)
 // and allow users to close it by clicking 'x'
@@ -1613,7 +1579,6 @@ document.getElementById('filterclose').addEventListener('click', () => {
   });
   updateFilterSliders();
   buildSimdLayer();
-
   document.getElementById('filterpanel').style.display = 'none';
   document.getElementById('filterreopen').style.display = 'inline-block';
 });
@@ -1629,7 +1594,7 @@ document.getElementById('aboutclose').addEventListener('click', () => {
 });
 
 // SIMD hotspot analysis layer loading
-// creating a variable with all hotspot files in one  
+// creating a variable with all hotspot files in one
 const hotspotFiles = {
   health: 'GEOJSON/healthranks.geojson',
   income: 'GEOJSON/incomeranks.geojson',
@@ -1673,53 +1638,37 @@ Object.entries(hotspotFiles).forEach(([name, file]) => {
 });
 
 // Legend for the hotspots
-
 const hotspotLegend = L.control({
   position: 'bottomright'
 });
 
 hotspotLegend.onAdd = function () {
   const div = L.DomUtil.create('div', 'hotspot-legend');
-
   return div;
 };
 
 function updateLegend(type) {
   hotspotLegend.remove();
-
   if (type === 'none') return;
-
   hotspotLegend.addTo(map);
-
   const title = type.charAt(0).toUpperCase() + type.slice(1);
-
   hotspotLegend.getContainer().innerHTML = `
-
     <strong>SIMD ${title} Deprivation</strong><br>
-
     <i style="background:#b2182b"></i>
     Greater deprivation (99%)<br>
-
     <i style="background:#d6604d"></i>
     Greater deprivation (95%)<br>
-
     <i style="background:#f4a582"></i>
     Greater deprivation (90%)<br>
-
     <i style="background:#ffffff"></i>
     Not significant<br>
-
     <i style="background:#92c5de"></i>
     Lower deprivation (90%)<br>
-
     <i style="background:#4393c3"></i>
     Lower deprivation (95%)<br>
-
     <i style="background:#2166ac"></i>
     Lower deprivation (99%)<br>
-
     <small>Confidence levels – Getis-Ord Gi*</small>
-
   `;
 }
 
@@ -1728,18 +1677,14 @@ let activeHotspot = null;
 document.querySelectorAll('input[name="hotspot"]').forEach(button => {
   button.addEventListener('change', () => {
     if (activeHotspot) map.removeLayer(activeHotspot);
-
     activeHotspot = hotspotLayers[button.value] || null;
-
     if (activeHotspot) {
       activeHotspot.addTo(map);
-
       activeBasemap.bringToBack();
     }
 
     // Health Quintiles is in the same group, so it shows only when it is the one clicked
     showQuintiles(button.value === 'quintiles');
-
     updateLegend(button.value === 'quintiles' ? 'none' : button.value);
   });
 });
@@ -1768,284 +1713,242 @@ const MARKER_STYLE = {
   fillOpacity: 0.98
 };
 
-// adding features to make allotments a checkbox layer 
+// adding features to make allotments a checkbox layer
 let allotmentsVisible = true;
 
 const markers = L.layerGroup();
 
 fetch('GEOJSON/allotments.geojson', { cache: "no-store" })
-.then(r => r.json())
-.then(allotments => {
-const layer = L.geoJSON(allotments, {
-  style: BASE_STYLE,
-  onEachFeature: (feature, l) => {
-    const p = feature.properties || {};
-
-    const center = l.getBounds().getCenter();
-
-    p.lat = center.lat.toFixed(6);
-
-    p.lon = center.lng.toFixed(6);
-
-    // Polygon popup and hover events
-
-    l.bindPopup(popupHTML(p, { withHint: true }));
-
-    l.on({
-      click: () => showSite(p),
-      mouseover: () => l.setStyle(HOVER_STYLE),
-      mouseout: () => layer.resetStyle(l)
-    });
-
-    // Point markers for zoomed-out view
-
-    L.circleMarker(center, MARKER_STYLE)
-      .bindTooltip(p.NAME || 'Allotment', {
-        direction: 'top',
-        offset: [0, -10]
-      })
-      .bindPopup(popupHTML(p))
-      .on('click', () => showSite(p))
-      .addTo(markers);
-  }
-});
-
-// Other allotments, non-study sites, with a pop up, but no side panel, and different styling
-// both allotment layers can be shown at once
-
-const OTHER_STYLE = { color: '#7fb3d5', weight: 3, fillColor: '#5499c7', fillOpacity: 0.3 };
-
-const OTHER_MARKER_STYLE = {
-  radius: 8,
-  color: '#fff',
-  weight: 2,
-  fillColor: '#4DC1EF',
-  fillOpacity: 0.95
-};
-
-let otherVisible = false;
-let otherLayer = null;
-const otherMarkers = L.layerGroup();
-
-function updateOtherDisplay() {
-  if (!otherLayer) return;
-
-  const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
-
-  const show = zoomedOut ? otherMarkers : otherLayer;
-
-  const hide = zoomedOut ? otherLayer : otherMarkers;
-
-  if (map.hasLayer(hide)) map.removeLayer(hide);
-
-  if (!otherVisible) {
-    if (map.hasLayer(show)) map.removeLayer(show);
-    return;
-  }
-
-  if (!map.hasLayer(show)) show.addTo(map);
-}
-
-fetch('GEOJSON/other_allotments.geojson', { cache: "no-store" })
   .then(r => r.json())
-  .then(data => {
-    otherLayer = L.geoJSON(data, {
-      style: OTHER_STYLE,
-      onEachFeature: (feature, l) => {
-        const p = feature.properties || {};
+  .then(allotments => {
+  const layer = L.geoJSON(allotments, {
+    style: BASE_STYLE,
+    onEachFeature: (feature, l) => {
+      const p = feature.properties || {};
+      const center = l.getBounds().getCenter();
+      p.lat = center.lat.toFixed(6);
+      p.lon = center.lng.toFixed(6);
 
-        const c = l.getBounds().getCenter();
+      // Polygon popup and hover events
+      l.bindPopup(popupHTML(p, { withHint: true }));
+      l.on({
+        click: () => showSite(p),
+        mouseover: () => l.setStyle(HOVER_STYLE),
+        mouseout: () => layer.resetStyle(l)
+      });
 
-        const lat = c.lat.toFixed(6);
-        const lon = c.lng.toFixed(6);
+      // Point markers for zoomed-out view
+      L.circleMarker(center, MARKER_STYLE)
+        .bindTooltip(p.NAME || 'Allotment', {
+          direction: 'top',
+          offset: [0, -10]
+        })
+        .bindPopup(popupHTML(p))
+        .on('click', () => showSite(p))
+        .addTo(markers);
+    }
+  });
 
-        const popup = '<b>' + escapeHTML(p.NAME || 'Other allotment') + '</b><br>' +
-            (p.NP_Name ? escapeHTML(p.NP_Name) + '<br>' : '') +
-            'Centre: ' + lat + ', ' + lon +
-            '<br><small>This site was not visited as part of our fieldwork.</small>';        // Outline: small popup and hover only, no side panel
-        l.bindPopup(popup);
+  // Other allotments, non-study sites, with a pop up, but no side panel, and different styling
+  // both allotment layers can be shown at once
+  const OTHER_STYLE = { color: '#7fb3d5', weight: 3, fillColor: '#5499c7', fillOpacity: 0.3 };
+  const OTHER_MARKER_STYLE = {
+    radius: 8,
+    color: '#fff',
+    weight: 2,
+    fillColor: '#4DC1EF',
+    fillOpacity: 0.95
+  };
+  let otherVisible = false;
+  let otherLayer = null;
+  const otherMarkers = L.layerGroup();
+  function updateOtherDisplay() {
+    if (!otherLayer) return;
+    const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
+    const show = zoomedOut ? otherMarkers : otherLayer;
+    const hide = zoomedOut ? otherLayer : otherMarkers;
+    if (map.hasLayer(hide)) map.removeLayer(hide);
+    if (!otherVisible) {
+      if (map.hasLayer(show)) map.removeLayer(show);
+      return;
+    }
+    if (!map.hasLayer(show)) show.addTo(map);
+  }
+  fetch('GEOJSON/other_allotments.geojson', { cache: "no-store" })
+    .then(r => r.json())
+    .then(data => {
+      otherLayer = L.geoJSON(data, {
+        style: OTHER_STYLE,
+        onEachFeature: (feature, l) => {
+          const p = feature.properties || {};
+          const c = l.getBounds().getCenter();
+          const lat = c.lat.toFixed(6);
+          const lon = c.lng.toFixed(6);
 
-        l.on({
-          mouseover: () => l.setStyle(HOVER_STYLE),
-          mouseout: () => otherLayer.resetStyle(l)
-        });
+          // Outline: small popup and hover only, no side panel
+          const popup = '<b>' + escapeHTML(p.NAME || 'Other allotment') + '</b><br>' +
+              (p.NP_Name ? escapeHTML(p.NP_Name) + '<br>' : '') +
+              'Centre: ' + lat + ', ' + lon +
+              '<br><small>This site was not visited as part of our fieldwork.</small>';
+          l.bindPopup(popup);
+          l.on({
+            mouseover: () => l.setStyle(HOVER_STYLE),
+            mouseout: () => otherLayer.resetStyle(l)
+          });
 
-        // Marker for the zoomed-out view
-        L.circleMarker(c, OTHER_MARKER_STYLE)
-          .bindTooltip(p.NAME || 'Other allotment', {
-            direction: 'top',
-            offset: [0, -10]
-          })
-          .bindPopup(popup)
-          .addTo(otherMarkers);
-      }
-    });
-
+          // Marker for the zoomed-out view
+          L.circleMarker(c, OTHER_MARKER_STYLE)
+            .bindTooltip(p.NAME || 'Other allotment', {
+              direction: 'top',
+              offset: [0, -10]
+            })
+            .bindPopup(popup)
+            .addTo(otherMarkers);
+        }
+      });
+      updateOtherDisplay();
+    })
+    .catch(err => console.error('Failed to load other allotments:', err));
+  map.on('zoomend', updateOtherDisplay);
+  document.getElementById('otherAllotmentsToggle').addEventListener('change', e => {
+    otherVisible = e.target.checked;
     updateOtherDisplay();
-  })
-  .catch(err => console.error('Failed to load other allotments:', err));
+  });
 
-map.on('zoomend', updateOtherDisplay);
-
-document.getElementById('otherAllotmentsToggle').addEventListener('change', e => {
-  otherVisible = e.target.checked;
-
-  updateOtherDisplay();
-});
-
-// Study allotment information panel that appears on click (of the orange allotments)
-function showSite(p) {
+  // Study allotment information panel that appears on click (of the orange allotments)
+  function showSite(p) {
     currentSite = p;
-
-  $('#details').style.display = 'block';
-  $('#mapwrap').classList.add('details-open');
-  $('#sitename').textContent = p.NAME;
-
-  const sections = [
-    section('Allotment information',
-      line('Neighbourhood', p.NP_Name) +
-      line('Site centre', `${p.lat}, ${p.lon}`) +
-      line('Area', `${Number(p.Area_ha).toFixed(2)} ha`) +
-      (String(p.Comments ?? '').trim()
-        ? line('Site notes', p.Comments)
-        : ''),
-      true
-    ),
-    // FIELDWORK PHOTOGRAPHS
-
-    section(
-      `Fieldwork photographs (${p.photos?.length || 0})`,
-      photoGallery(p.photos)
-    ),
-    // SIMD DATA
-
-    section('Sampled SIMD data zone',
-      line('Data zone', p.datazone) +
-      line('Data-zone name', p.datazone_name) +
-      line('Overall SIMD rank',
-        p.simd_rank?.toLocaleString('en-GB')) +
-      line('SIMD decile', `${p.simd_decile} / 10`) +
-      section('Health deprivation',
-        line('Health rank',
-          p.health_rank?.toLocaleString('en-GB')) +
-        line('Prescribed medication', `${p.prescriptions}%`) +
-        line('Emergency admissions ratio',
-          p.emergency_admissions),
+    $('#details').style.display = 'block';
+    $('#mapwrap').classList.add('details-open');
+    $('#sitename').textContent = p.NAME;
+    const sections = [
+      section('Allotment information',
+        line('Neighbourhood', p.NP_Name) +
+        line('Site centre', `${p.lat}, ${p.lon}`) +
+        line('Area', `${Number(p.Area_ha).toFixed(2)} ha`) +
+        (String(p.Comments ?? '').trim()
+          ? line('Site notes', p.Comments)
+          : ''),
         true
-      ) +
-      section('Income deprivation',
-        line('Income rank',
-          p.income_rank?.toLocaleString('en-GB')) +
-        line('Income deprivation rate', p.income_rate)
-      ) +
-      section('Employment deprivation',
-        line('Employment rank',
-          p.employment_rank?.toLocaleString('en-GB')) +
-        line('Employment deprivation rate', p.employment_rate)
-      ) +
-      '<p class="note">SIMD ranks range from 1 (most deprived) to 6,976 (least deprived) across Scotland. Values relate to the sampled data zone rather than the allotment itself.</p>',
-      true
-    ),
-    // EARTH OBSERVATION FINDINGS
-
-    section('Earth observation findings',
-      '<p class="note">Topographic statistics calculated within 300 m allotment buffers using a 50 m elevation raster.</p>' +
-      section('Topographic characteristics',
-        line('Mean elevation',
-          `${p.elevation_mean?.toFixed(2)} m`) +
-        line('Mean slope',
-          `${p.slope_mean?.toFixed(2)}°`) +
-        line('Maximum slope',
-          `${p.slope_max?.toFixed(2)}°`) +
-        line('Mean aspect',
-          `${p.aspect_mean?.toFixed(1)}°`) +
-        line('Mean-facing direction', ({
-          N: 'North (N)',
-          NE: 'North-east (NE)',
-          E: 'East (E)',
-          SE: 'South-east (SE)',
-          S: 'South (S)',
-          SW: 'South-west (SW)',
-          W: 'West (W)',
-          NW: 'North-west (NW)'
-        })[p.aspect_direction] || 'Not recorded') +
-        line('Circular standard deviation',
-          `${p.aspect_circular_sd?.toFixed(1)}°`) +
-        '<p class="note">Aspect indicates the direction of the terrain slope. Higher aspect dispersion indicates greater variation in slope orientation.</p>',
+      ),
+      // FIELDWORK PHOTOGRAPHS
+      section(
+        `Fieldwork photographs (${p.photos?.length || 0})`,
+        photoGallery(p.photos)
+      ),
+      // SIMD DATA
+      section('Sampled SIMD data zone',
+        line('Data zone', p.datazone) +
+        line('Data-zone name', p.datazone_name) +
+        line('Overall SIMD rank',
+          p.simd_rank?.toLocaleString('en-GB')) +
+        line('SIMD decile', `${p.simd_decile} / 10`) +
+        section('Health deprivation',
+          line('Health rank',
+            p.health_rank?.toLocaleString('en-GB')) +
+          line('Prescribed medication', `${p.prescriptions}%`) +
+          line('Emergency admissions ratio',
+            p.emergency_admissions),
+          true
+        ) +
+        section('Income deprivation',
+          line('Income rank',
+            p.income_rank?.toLocaleString('en-GB')) +
+          line('Income deprivation rate', p.income_rate)
+        ) +
+        section('Employment deprivation',
+          line('Employment rank',
+            p.employment_rank?.toLocaleString('en-GB')) +
+          line('Employment deprivation rate', p.employment_rate)
+        ) +
+        '<p class="note">SIMD ranks range from 1 (most deprived) to 6,976 (least deprived) across Scotland. Values relate to the sampled data zone rather than the allotment itself.</p>',
         true
-      ) +
-      // NDVI RESULTS
-
-      section('Vegetation characteristics (NDVI)',
-        line('Peak mean NDVI',
-          p.ndvi_peak_mean?.toFixed(3)) +
-        '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
-          `<div style="background:#287448;width:${Math.max(0, p.ndvi_peak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
-        '</div>' +
-        line('Off-peak mean NDVI',
-          p.ndvi_offpeak_mean?.toFixed(3)) +
-        '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
-          `<div style="background:#a5bd91;width:${Math.max(0, p.ndvi_offpeak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
-        '</div>' +
-        line('Seasonal NDVI amplitude',
-          p.ndvi_amplitude?.toFixed(3)) +
-        line('Peak standard deviation',
-          p.ndvi_peak_std?.toFixed(3)) +
-        line('Off-peak standard deviation',
-          p.ndvi_offpeak_std?.toFixed(3)) +
-        '<p class="note">NDVI statistics calculated within 300 m allotment buffers using 10 m raster cells. Seasonal amplitude represents peak mean NDVI minus off-peak mean NDVI.</p>'
-      )
-    ),
-  ];
-
-  $('#sitebody').innerHTML = sections.join('');
-}
-
-// Zoom dependent allotment display
-
-function updateSiteDisplay() {
-  const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
-
-  const show = zoomedOut ? markers : layer;
-
-  const hide = zoomedOut ? layer : markers;
-
-  if (map.hasLayer(hide)) map.removeLayer(hide);
-
-  // Allotments switched off: remove whichever one is showing
-  if (!allotmentsVisible) {
-    if (map.hasLayer(show)) map.removeLayer(show);
-    $('#zoomhint').textContent = '';
-    return;
+      ),
+      // EARTH OBSERVATION FINDINGS
+      section('Earth observation findings',
+        '<p class="note">Topographic statistics calculated within 300 m allotment buffers using a 50 m elevation raster.</p>' +
+        section('Topographic characteristics',
+          line('Mean elevation',
+            `${p.elevation_mean?.toFixed(2)} m`) +
+          line('Mean slope',
+            `${p.slope_mean?.toFixed(2)}°`) +
+          line('Maximum slope',
+            `${p.slope_max?.toFixed(2)}°`) +
+          line('Mean aspect',
+            `${p.aspect_mean?.toFixed(1)}°`) +
+          line('Mean-facing direction', ({
+            N: 'North (N)',
+            NE: 'North-east (NE)',
+            E: 'East (E)',
+            SE: 'South-east (SE)',
+            S: 'South (S)',
+            SW: 'South-west (SW)',
+            W: 'West (W)',
+            NW: 'North-west (NW)'
+          })[p.aspect_direction] || 'Not recorded') +
+          line('Circular standard deviation',
+            `${p.aspect_circular_sd?.toFixed(1)}°`) +
+          '<p class="note">Aspect indicates the direction of the terrain slope. Higher aspect dispersion indicates greater variation in slope orientation.</p>',
+          true
+        ) +
+        // NDVI RESULTS
+        section('Vegetation characteristics (NDVI)',
+          line('Peak mean NDVI',
+            p.ndvi_peak_mean?.toFixed(3)) +
+          '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
+            `<div style="background:#287448;width:${Math.max(0, p.ndvi_peak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
+          '</div>' +
+          line('Off-peak mean NDVI',
+            p.ndvi_offpeak_mean?.toFixed(3)) +
+          '<div style="background:#edf0ed;border-radius:4px;height:10px;margin:5px 0 10px;">' +
+            `<div style="background:#a5bd91;width:${Math.max(0, p.ndvi_offpeak_mean)*100}%;height:10px;border-radius:4px;"></div>` +
+          '</div>' +
+          line('Seasonal NDVI amplitude',
+            p.ndvi_amplitude?.toFixed(3)) +
+          line('Peak standard deviation',
+            p.ndvi_peak_std?.toFixed(3)) +
+          line('Off-peak standard deviation',
+            p.ndvi_offpeak_std?.toFixed(3)) +
+          '<p class="note">NDVI statistics calculated within 300 m allotment buffers using 10 m raster cells. Seasonal amplitude represents peak mean NDVI minus off-peak mean NDVI.</p>'
+        )
+      ),
+    ];
+    $('#sitebody').innerHTML = sections.join('');
   }
 
-  if (!map.hasLayer(show)) show.addTo(map);
+  // Zoom dependent allotment display
+  function updateSiteDisplay() {
+    const zoomedOut = map.getZoom() < OUTLINE_ZOOM;
+    const show = zoomedOut ? markers : layer;
+    const hide = zoomedOut ? layer : markers;
+    if (map.hasLayer(hide)) map.removeLayer(hide);
 
-  $('#zoomhint').textContent = zoomedOut
-    ? 'Zoom in to see allotment boundaries'
-    : 'Showing allotment boundaries';
-}
-
-map.on('zoomend', updateSiteDisplay);
-
-updateSiteDisplay();
-
-document.getElementById('allotmentsToggle').addEventListener('change', e => {
-  allotmentsVisible = e.target.checked;
-
+    // Allotments switched off: remove whichever one is showing
+    if (!allotmentsVisible) {
+      if (map.hasLayer(show)) map.removeLayer(show);
+      $('#zoomhint').textContent = '';
+      return;
+    }
+    if (!map.hasLayer(show)) show.addTo(map);
+    $('#zoomhint').textContent = zoomedOut
+      ? 'Zoom in to see allotment boundaries'
+      : 'Showing allotment boundaries';
+  }
+  map.on('zoomend', updateSiteDisplay);
   updateSiteDisplay();
-});
+  document.getElementById('allotmentsToggle').addEventListener('change', e => {
+    allotmentsVisible = e.target.checked;
+    updateSiteDisplay();
+  });
 
-// Closing the allotment information panel
+  // Closing the allotment information panel
+  $('#close').addEventListener('click', () => {
+    $('#details').style.display = 'none';
+    $('#mapwrap').classList.remove('details-open');
+  });
 
-$('#close').addEventListener('click', () => {
-  $('#details').style.display = 'none';
-
-  $('#mapwrap').classList.remove('details-open');
-});
-
-// Initial map view
-map.fitBounds(layer.getBounds().pad(0.12));
+  // Initial map view
+  map.fitBounds(layer.getBounds().pad(0.12));
 }).catch(e => console.error(e));
 
 // Getting a pdf of the sampled SIMD zone report & allotment information //
@@ -2067,19 +1970,15 @@ function num(v, digits, suffix) {
 
 function downloadSiteReport(p) {
   if (!p) return;
-
   if (!window.jspdf || !window.jspdf.jsPDF) {
     alert('PDF library did not load. Check your internet connection.');
     return;
   }
-
   const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
   const left = 40;
-
   doc.setFontSize(18);
   doc.setTextColor(20, 89, 15);
   doc.text(txt(p.NAME), left, 50);
-
   doc.setFontSize(10);
   doc.setTextColor(100);
   doc.text(
@@ -2087,9 +1986,7 @@ function downloadSiteReport(p) {
     new Date().toLocaleDateString('en-GB'),
     left, 68
   );
-
   let y = 85;
-
   function addTable(title, rows) {
     doc.autoTable({
       head: [[{ content: title, colSpan: 2 }]],
@@ -2103,7 +2000,6 @@ function downloadSiteReport(p) {
     });
     y = doc.lastAutoTable.finalY + 16;
   }
-
   addTable('Allotment information', [
     ['Neighbourhood', txt(p.NP_Name)],
     ['Site centre', txt(p.lat) + ', ' + txt(p.lon)],
@@ -2111,7 +2007,6 @@ function downloadSiteReport(p) {
     ['Site notes', txt(p.Comments)],
     ['Fieldwork photographs', String(p.photos ? p.photos.length : 0)]
   ]);
-
   addTable('Sampled SIMD data zone', [
     ['Data zone', txt(p.datazone)],
     ['Data-zone name', txt(p.datazone_name)],
@@ -2125,7 +2020,6 @@ function downloadSiteReport(p) {
     ['Employment rank', num(p.employment_rank)],
     ['Employment deprivation rate', txt(p.employment_rate)]
   ]);
-
   addTable('Topographic characteristics (300 m buffer, 50 m raster)', [
     ['Mean elevation', num(p.elevation_mean, 2, ' m')],
     ['Mean slope', num(p.slope_mean, 2, ' deg')],
@@ -2134,7 +2028,6 @@ function downloadSiteReport(p) {
     ['Mean-facing direction', txt(p.aspect_direction)],
     ['Circular standard deviation', num(p.aspect_circular_sd, 1, ' deg')]
   ]);
-
   addTable('Vegetation characteristics (NDVI, 300 m buffer, 10 m raster)', [
     ['Peak mean NDVI', num(p.ndvi_peak_mean, 3)],
     ['Off-peak mean NDVI', num(p.ndvi_offpeak_mean, 3)],
@@ -2142,7 +2035,6 @@ function downloadSiteReport(p) {
     ['Peak standard deviation', num(p.ndvi_peak_std, 3)],
     ['Off-peak standard deviation', num(p.ndvi_offpeak_std, 3)]
   ]);
-
   doc.setFontSize(8);
   doc.setTextColor(100);
   const note = doc.splitTextToSize(
@@ -2151,10 +2043,8 @@ function downloadSiteReport(p) {
     'Seasonal NDVI amplitude is peak mean NDVI minus off-peak mean NDVI.',
     515
   );
-
   if (y > 780) { doc.addPage(); y = 50; }
   doc.text(note, left, y);
-
   const safeName = txt(p.NAME).replace(/[^a-z0-9]+/gi, '_');
   doc.save('site_report_' + safeName + '.pdf');
 }
@@ -2162,9 +2052,7 @@ function downloadSiteReport(p) {
 document.getElementById('reportbtn').addEventListener('click', () => {
   downloadSiteReport(currentSite);
 });
-
 </script>
-
 </body>
 </html>
 ''')
